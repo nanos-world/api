@@ -127,6 +127,131 @@
 			"efficiency": "fast"
 		},
 		{
+			"name": "PlayCameraShake",
+			"description": "Shakes the local camera with a procedural noise or wave, optionally attenuated by the distance from the camera to a location",
+			"description_details": "<code>CameraShakeType.Noise</code> is a smooth random tremor, different every time, good for explosions and rumble. <code>CameraShakeType.Wave</code> moves each axis back and forth in a regular wave, and as it starts from zero by default it always kicks the camera to the same side first, good for recoil and impacts.<br/><br/>Without a <code>location</code> the shake plays at full strength. With one, it is at full strength inside <code>inner_radius</code> and fades to nothing at <code>outer_radius</code>, measured once when the shake starts. Use a <code>duration</code> of 0 to shake until <code>StopCameraShakes</code> is called.",
+			"authority": "client",
+			"parameters": [
+				{
+					"type": "CameraShakeType",
+					"name": "type",
+					"description": "The kind of movement"
+				},
+				{
+					"type": "float",
+					"name": "duration",
+					"description": "Duration in seconds, 0 or less to shake until stopped"
+				},
+				{
+					"type": "Vector",
+					"name": "location_amplitude",
+					"description": "How much the camera moves on each of its local axes (X is forward)"
+				},
+				{
+					"type": "Rotator",
+					"name": "rotation_amplitude",
+					"description": "How much the camera rotates on each axis, in degrees"
+				},
+				{
+					"type": "Vector",
+					"name": "location_frequency",
+					"default": "Vector(10, 10, 10)",
+					"description": "How fast each location axis moves. Cycles per second for Wave"
+				},
+				{
+					"type": "Rotator",
+					"name": "rotation_frequency",
+					"default": "Rotator(10, 10, 10)",
+					"description": "How fast each rotation axis moves. Cycles per second for Wave"
+				},
+				{
+					"type": "float",
+					"name": "blend_in_time",
+					"default": "0.1",
+					"description": "Time in seconds to reach the full shake"
+				},
+				{
+					"type": "float",
+					"name": "blend_out_time",
+					"default": "0.2",
+					"description": "Time in seconds to fade the shake out at the end"
+				},
+				{
+					"type": "float",
+					"name": "fov_amplitude",
+					"default": "0",
+					"description": "How much the FOV changes, in degrees"
+				},
+				{
+					"type": "float",
+					"name": "fov_frequency",
+					"default": "10",
+					"description": "How fast the FOV changes. Cycles per second for Wave"
+				},
+				{
+					"type": "boolean",
+					"name": "random_start",
+					"default": "false",
+					"description": "Wave only: starts each axis at a random point of the wave instead of zero. Noise always starts random"
+				},
+				{
+					"type": "Vector",
+					"name": "location",
+					"default": "nil",
+					"description": "The epicenter of the shake. Leave it out to shake at full strength"
+				},
+				{
+					"type": "float",
+					"name": "inner_radius",
+					"default": "0",
+					"description": "Cameras inside this radius of the location get the full shake"
+				},
+				{
+					"type": "float",
+					"name": "outer_radius",
+					"default": "2000",
+					"description": "Cameras outside this radius of the location are not affected"
+				},
+				{
+					"type": "float",
+					"name": "falloff",
+					"default": "1",
+					"description": "Exponent of the fade between the inner and outer radius, 1 is linear"
+				}
+			],
+			"examples": [
+				{
+					"title": "A tremor near an explosion",
+					"content": [
+						"-- Shakes for 1 second, at full strength within 5 meters of the explosion and fading up to 30 meters",
+						"Client.PlayCameraShake(CameraShakeType.Noise, 1, Vector(5, 5, 10), Rotator(3, 3, 1), Vector(15, 15, 15), Rotator(15, 15, 15), 0.05, 0.5, nil, nil, nil, Vector(0, 0, 100), 500, 3000)"
+					]
+				},
+				{
+					"title": "A kick when taking a hit",
+					"content": [
+						"-- Always pitches the camera to the same side first",
+						"Client.PlayCameraShake(CameraShakeType.Wave, 0.25, Vector(), Rotator(5, 1, 2.5), nil, Rotator(3, 5, 3), 0.02, 0.2)"
+					]
+				}
+			],
+			"efficiency": "moderate"
+		},
+		{
+			"name": "StopCameraShakes",
+			"description": "Stops all Camera Shakes started with <code>PlayCameraShake</code>",
+			"authority": "client",
+			"parameters": [
+				{
+					"type": "boolean",
+					"name": "immediately",
+					"default": "false",
+					"description": "Whether to stop right away instead of blending out"
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
 			"name": "GetConnectedServerIP",
 			"category": "Session",
 			"description": "Gets the current connected server IP:Port",
@@ -618,6 +743,11 @@
 							"name": "CameraBending",
 							"type": "integer",
 							"description": "Camera bending intensity (0-100)"
+						},
+						{
+							"name": "CameraShake",
+							"type": "integer",
+							"description": "Camera shake intensity (0-100)"
 						},
 						{
 							"name": "EnableCustomLoadingScreen",

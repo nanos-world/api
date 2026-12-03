@@ -719,7 +719,7 @@
 				{
 					"name": "recoil",
 					"type": "float",
-					"description": "0 means no Recoil, default is 1"
+					"description": "0 means no Recoil, default is 1. The camera shake of each shot gets stronger with it"
 				}
 			],
 			"efficiency": "fast"
