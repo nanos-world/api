@@ -303,7 +303,7 @@
 				{
 					"type": "integer",
 					"name": "dimension",
-					"description": "The dimension to search in",
+					"description": "The dimension to search in (pass 0 for all dimensions)",
 					"default": "0"
 				}
 			],
