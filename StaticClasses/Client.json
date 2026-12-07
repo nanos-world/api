@@ -895,34 +895,14 @@
 							"description": "Whether DLSS Ray Reconstruction is enabled"
 						},
 						{
-							"name": "CEFSharedTexture",
+							"name": "CEFGPUAcceleration",
 							"type": "boolean",
-							"description": "Whether WebUIs use a shared texture (experimental)"
-						},
-						{
-							"name": "CEFUseHardwareAcceleration",
-							"type": "boolean",
-							"description": "Whether WebUIs use hardware acceleration (experimental)"
-						},
-						{
-							"name": "CEFUseMessageLoopSchedule",
-							"type": "boolean",
-							"description": "Whether WebUIs use a scheduled message loop"
-						},
-						{
-							"name": "CEFUseExternalBeginFrame",
-							"type": "boolean",
-							"description": "Whether WebUIs use an external begin frame"
-						},
-						{
-							"name": "CEFMaxFrameRate",
-							"type": "integer",
-							"description": "WebUI frame rate limit"
+							"description": "Whether WebUIs render on the GPU and share their texture with the game"
 						},
 						{
 							"name": "CEFMaxResolution",
 							"type": "integer",
-							"description": "WebUI resolution limit, or 0 for unlimited"
+							"description": "WebUI resolution limit: 0 unlimited, 1 4K, 2 1440p, 3 1080p, 4 720p, 5 480p"
 						},
 						{
 							"name": "ScreenResolution",
