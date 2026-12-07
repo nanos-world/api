@@ -139,7 +139,7 @@
 			"name": "DrawMaterial",
 			"category": "Drawing",
 			"description": "Draws a Material on the Canvas",
-			"description_details": "This method can only be called from inside <code>Update</code> event<br/><br/><strong>Note:</strong> Due how Unreal handles Render Targets, drawing material on Canvas result on a weird translucent effect. Hope in the future to be improved",
+			"description_details": "This method can only be called from inside <code>Update</code> event<br/><br/><strong>Note:</strong> The material must use the <code>Masked</code> blend mode with <i>Used with Editor Compositing</i> enabled, its Opacity Mask becomes the Canvas opacity. Translucent materials don't write opacity into the Canvas, so they don't show up",
 			"parameters": [
 				{
 					"type": "MaterialPath",
