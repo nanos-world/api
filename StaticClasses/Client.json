@@ -999,6 +999,19 @@
 			]
 		},
 		{
+			"name": "PostTick",
+			"description": "Called Every Frame after all ticks and the camera update. Do not abuse",
+			"description_details": "Use it for what reads the camera of the current frame, like <code>Viewport.ProjectWorldToScreen()</code> or placing things on screen over other entities: in <code>Tick</code> the camera is still the one from the previous frame, so they lag one frame behind while the camera moves<br/><br/>Changes to the camera made here only take effect in the next frame, so camera manipulation still belongs in <code>Tick</code>",
+			"authority": "client",
+			"arguments": [
+				{
+					"type": "float",
+					"name": "delta_time",
+					"description": "Seconds since the last frame"
+				}
+			]
+		},
+		{
 			"name": "PackageLoad",
 			"description": "Triggered when any package is loaded",
 			"authority": "client",
