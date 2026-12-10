@@ -433,7 +433,7 @@
 			"authority": "both",
 			"parameters": [
 				{
-					"type": "string|table",
+					"type": "string",
 					"name": "path_filter",
 					"default": "",
 					"description": "Path filter"
