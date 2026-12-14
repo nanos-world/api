@@ -238,6 +238,7 @@
 			"category": "Content",
 			"authority": "client",
 			"description": "Spawns a Sound entity that plays this WebUI audio",
+			"description_details": "A WebUI is silent unless a Sound is spawned with this method",
 			"parameters": [
 				{
 					"type": "Vector",

@@ -253,6 +253,21 @@
 			}
 		]
 	},
+	"CameraShakeType": {
+		"description": "Kinds of movement of a Camera Shake",
+		"enums": [
+			{
+				"key": "Noise",
+				"value": "0",
+				"description": "Smooth random tremor, different every time (explosions, rumble)"
+			},
+			{
+				"key": "Wave",
+				"value": "1",
+				"description": "Regular back and forth on each axis, a directional kick when it starts from zero (recoil, impacts, sway)"
+			}
+		]
+	},
 	"CCDMode": {
 		"description": "Continuous Collision Detection mode, which prevents fast objects from passing through others",
 		"enums": [

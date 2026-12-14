@@ -68,6 +68,20 @@
 			"efficiency": "moderate"
 		},
 		{
+			"name": "SetEscapeMenuStoreVisibility",
+			"category": "Interface",
+			"description": "Shows or hides the Store tab in the Escape Menu",
+			"description_details": "The tab is visible by default on servers with Tebex enabled. Scripts can still open a Tebex checkout while the Store is hidden",
+			"authority": "client",
+			"parameters": [
+				{
+					"type": "boolean",
+					"name": "visible"
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
 			"name": "ShowNotification",
 			"category": "Interface",
 			"description": "Shows a notification using the built-in notification system",
@@ -108,6 +122,131 @@
 				{
 					"type": "float",
 					"description": "Near Clip Plane value"
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"name": "PlayCameraShake",
+			"description": "Shakes the local camera with a procedural noise or wave, optionally attenuated by the distance from the camera to a location",
+			"description_details": "<code>CameraShakeType.Noise</code> is a smooth random tremor, different every time, good for explosions and rumble. <code>CameraShakeType.Wave</code> moves each axis back and forth in a regular wave, and as it starts from zero by default it always kicks the camera to the same side first, good for recoil and impacts.<br/><br/>Without a <code>location</code> the shake plays at full strength. With one, it is at full strength inside <code>inner_radius</code> and fades to nothing at <code>outer_radius</code>, measured once when the shake starts. Use a <code>duration</code> of 0 to shake until <code>StopCameraShakes</code> is called.",
+			"authority": "client",
+			"parameters": [
+				{
+					"type": "CameraShakeType",
+					"name": "type",
+					"description": "The kind of movement"
+				},
+				{
+					"type": "float",
+					"name": "duration",
+					"description": "Duration in seconds, 0 or less to shake until stopped"
+				},
+				{
+					"type": "Vector",
+					"name": "location_amplitude",
+					"description": "How much the camera moves on each of its local axes (X is forward)"
+				},
+				{
+					"type": "Rotator",
+					"name": "rotation_amplitude",
+					"description": "How much the camera rotates on each axis, in degrees"
+				},
+				{
+					"type": "Vector",
+					"name": "location_frequency",
+					"default": "Vector(10, 10, 10)",
+					"description": "How fast each location axis moves. Cycles per second for Wave"
+				},
+				{
+					"type": "Rotator",
+					"name": "rotation_frequency",
+					"default": "Rotator(10, 10, 10)",
+					"description": "How fast each rotation axis moves. Cycles per second for Wave"
+				},
+				{
+					"type": "float",
+					"name": "blend_in_time",
+					"default": "0.1",
+					"description": "Time in seconds to reach the full shake"
+				},
+				{
+					"type": "float",
+					"name": "blend_out_time",
+					"default": "0.2",
+					"description": "Time in seconds to fade the shake out at the end"
+				},
+				{
+					"type": "float",
+					"name": "fov_amplitude",
+					"default": "0",
+					"description": "How much the FOV changes, in degrees"
+				},
+				{
+					"type": "float",
+					"name": "fov_frequency",
+					"default": "10",
+					"description": "How fast the FOV changes. Cycles per second for Wave"
+				},
+				{
+					"type": "boolean",
+					"name": "random_start",
+					"default": "false",
+					"description": "Wave only: starts each axis at a random point of the wave instead of zero. Noise always starts random"
+				},
+				{
+					"type": "Vector",
+					"name": "location",
+					"default": "nil",
+					"description": "The epicenter of the shake. Leave it out to shake at full strength"
+				},
+				{
+					"type": "float",
+					"name": "inner_radius",
+					"default": "0",
+					"description": "Cameras inside this radius of the location get the full shake"
+				},
+				{
+					"type": "float",
+					"name": "outer_radius",
+					"default": "2000",
+					"description": "Cameras outside this radius of the location are not affected"
+				},
+				{
+					"type": "float",
+					"name": "falloff",
+					"default": "1",
+					"description": "Exponent of the fade between the inner and outer radius, 1 is linear"
+				}
+			],
+			"examples": [
+				{
+					"title": "A tremor near an explosion",
+					"content": [
+						"-- Shakes for 1 second, at full strength within 5 meters of the explosion and fading up to 30 meters",
+						"Client.PlayCameraShake(CameraShakeType.Noise, 1, Vector(5, 5, 10), Rotator(3, 3, 1), Vector(15, 15, 15), Rotator(15, 15, 15), 0.05, 0.5, nil, nil, nil, Vector(0, 0, 100), 500, 3000)"
+					]
+				},
+				{
+					"title": "A kick when taking a hit",
+					"content": [
+						"-- Always pitches the camera to the same side first",
+						"Client.PlayCameraShake(CameraShakeType.Wave, 0.25, Vector(), Rotator(5, 1, 2.5), nil, Rotator(3, 5, 3), 0.02, 0.2)"
+					]
+				}
+			],
+			"efficiency": "moderate"
+		},
+		{
+			"name": "StopCameraShakes",
+			"description": "Stops all Camera Shakes started with <code>PlayCameraShake</code>",
+			"authority": "client",
+			"parameters": [
+				{
+					"type": "boolean",
+					"name": "immediately",
+					"default": "false",
+					"description": "Whether to stop right away instead of blending out"
 				}
 			],
 			"efficiency": "fast"
@@ -606,6 +745,11 @@
 							"description": "Camera bending intensity (0-100)"
 						},
 						{
+							"name": "CameraShake",
+							"type": "integer",
+							"description": "Camera shake intensity (0-100)"
+						},
+						{
 							"name": "EnableCustomLoadingScreen",
 							"type": "boolean",
 							"description": "Whether Packages are allowed to display a custom loading screen"
@@ -751,34 +895,14 @@
 							"description": "Whether DLSS Ray Reconstruction is enabled"
 						},
 						{
-							"name": "CEFSharedTexture",
+							"name": "CEFGPUAcceleration",
 							"type": "boolean",
-							"description": "Whether WebUIs use a shared texture (experimental)"
-						},
-						{
-							"name": "CEFUseHardwareAcceleration",
-							"type": "boolean",
-							"description": "Whether WebUIs use hardware acceleration (experimental)"
-						},
-						{
-							"name": "CEFUseMessageLoopSchedule",
-							"type": "boolean",
-							"description": "Whether WebUIs use a scheduled message loop"
-						},
-						{
-							"name": "CEFUseExternalBeginFrame",
-							"type": "boolean",
-							"description": "Whether WebUIs use an external begin frame"
-						},
-						{
-							"name": "CEFMaxFrameRate",
-							"type": "integer",
-							"description": "WebUI frame rate limit"
+							"description": "Whether WebUIs render on the GPU and share their texture with the game"
 						},
 						{
 							"name": "CEFMaxResolution",
 							"type": "integer",
-							"description": "WebUI resolution limit, or 0 for unlimited"
+							"description": "WebUI resolution limit: 0 unlimited, 1 4K, 2 1440p, 3 1080p, 4 720p, 5 480p"
 						},
 						{
 							"name": "ScreenResolution",
@@ -865,6 +989,19 @@
 		{
 			"name": "Tick",
 			"description": "Called Every Frame. Do not abuse",
+			"authority": "client",
+			"arguments": [
+				{
+					"type": "float",
+					"name": "delta_time",
+					"description": "Seconds since the last frame"
+				}
+			]
+		},
+		{
+			"name": "PostTick",
+			"description": "Called Every Frame after all ticks and the camera update. Do not abuse",
+			"description_details": "Use it for what reads the camera of the current frame, like <code>Viewport.ProjectWorldToScreen()</code> or placing things on screen over other entities: in <code>Tick</code> the camera is still the one from the previous frame, so they lag one frame behind while the camera moves<br/><br/>Changes to the camera made here only take effect in the next frame, so camera manipulation still belongs in <code>Tick</code>",
 			"authority": "client",
 			"arguments": [
 				{
