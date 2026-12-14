@@ -24,19 +24,19 @@
 				{
 					"type": "ParticlePath",
 					"name": "asset",
-					"description": "The asset to use"
+					"description": "The Niagara or Cascade system to load asynchronously on the client"
 				},
 				{
 					"type": "boolean",
 					"name": "auto_destroy",
 					"default": "true",
-					"description": "Whether to destroy it after it finishes playing"
+					"description": "Releases the entity after spawning and lets the effect finish independently. Set to <code>false</code> to keep the entity and receive <code>AssetLoad</code> reliably"
 				},
 				{
 					"type": "boolean",
 					"name": "auto_activate",
 					"default": "true",
-					"description": "Whether to start playing immediately"
+					"description": "Whether to start playing as soon as the system and its initial material parameters are ready"
 				},
 				{
 					"type": "SpawnMode",
@@ -82,13 +82,13 @@
 		},
 		{
 			"name": "IsActive",
-			"description": "Returns if this Particle is active",
+			"description": "Returns the requested activation state, even while the system is loading",
 			"authority": "both",
 			"return": [
 				{
 					"type": "boolean",
 					"name": "is_active",
-					"description": "Whether this Particle is active"
+					"description": "Whether the Particle has been requested to play"
 				}
 			],
 			"relations": {
@@ -97,6 +97,19 @@
 					"Deactivate"
 				]
 			},
+			"efficiency": "fast"
+		},
+		{
+			"name": "IsAssetLoaded",
+			"description": "Checks whether the requested particle system loaded successfully. This does not wait for material or texture parameters",
+			"authority": "client",
+			"return": [
+				{
+					"type": "boolean",
+					"name": "loaded",
+					"description": "False while loading or if the requested system failed to load, even when the error effect is visible"
+				}
+			],
 			"efficiency": "fast"
 		},
 		{
@@ -263,6 +276,25 @@
 				}
 			],
 			"efficiency": "moderate"
+		}
+	],
+	"events": [
+		{
+			"name": "AssetLoad",
+			"authority": "client",
+			"description": "Triggered on the first tick after the particle system finishes loading, including cached systems. Set <code>auto_destroy</code> to <code>false</code> and subscribe immediately after construction. Material and texture parameters load independently",
+			"arguments": [
+				{
+					"type": "Particle",
+					"name": "self",
+					"description": "The Particle that finished loading"
+				},
+				{
+					"type": "boolean",
+					"name": "success",
+					"description": "Whether the requested system loaded successfully"
+				}
+			]
 		}
 	]
 }

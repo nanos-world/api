@@ -208,6 +208,7 @@
 			"authority": "client",
 			"name": "SetLookupTable",
 			"description": "Set Post Process Lookup Table (LUT) Texture",
+			"description_details": "The texture loads in the background and is applied once it is ready. A later call or an empty path discards a texture still loading",
 			"parameters": [
 				{
 					"type": "ImagePath",
@@ -215,12 +216,13 @@
 					"description": "The new Post Process Lookup Table (LUT) Texture"
 				}
 			],
-			"efficiency": "slow"
+			"efficiency": "fast"
 		},
 		{
 			"authority": "client",
 			"name": "SetMaterial",
 			"description": "Sets a Post Process Material",
+			"description_details": "The material loads in the background and is applied once it is ready. If it fails to load, the error is logged instead of raised, and the current material is kept. A later call or <code>RemoveMaterial()</code> discards a material still loading",
 			"parameters": [
 				{
 					"type": "MaterialPath",
@@ -228,7 +230,7 @@
 					"description": "The Material Asset to set as Post Process"
 				}
 			],
-			"efficiency": "slow"
+			"efficiency": "fast"
 		},
 		{
 			"authority": "client",

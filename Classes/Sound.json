@@ -19,7 +19,7 @@
 				{
 					"type": "SoundPath",
 					"name": "asset",
-					"description": "The Sound Asset to load"
+					"description": "The Sound asset or file to load asynchronously. You can attach and configure the Sound immediately. With <code>auto_play</code> enabled, playback starts once the audio is ready"
 				},
 				{
 					"type": "boolean",
@@ -147,7 +147,7 @@
 			"name": "Play",
 			"category": "Playback",
 			"authority": "client",
-			"description": "Starts the sound",
+			"description": "Starts the Sound. While loading, the latest Play or FadeIn request determines how playback starts",
 			"parameters": [
 				{
 					"type": "float",
@@ -312,14 +312,14 @@
 			"name": "Stop",
 			"category": "Playback",
 			"authority": "client",
-			"description": "Stops the sound",
+			"description": "Stops playback. While loading, this cancels pending playback, including automatic playback",
 			"efficiency": "fast"
 		},
 		{
 			"name": "StopDelayed",
 			"category": "Playback",
 			"authority": "client",
-			"description": "Stops the sound after the provided delay",
+			"description": "Stops the Sound after the provided delay. If the delay expires while loading, pending playback never starts",
 			"parameters": [
 				{
 					"type": "float",
@@ -354,7 +354,21 @@
 			"name": "IsPlaying",
 			"category": "Playback",
 			"authority": "client",
-			"description": "Gets if the sound is playing",
+			"description": "Returns whether the Sound is playing. Returns false while loading",
+			"efficiency": "fast"
+		},
+		{
+			"return": [
+				{
+					"type": "boolean",
+					"name": "loaded",
+					"description": "Whether the audio is ready for playback"
+				}
+			],
+			"name": "IsAssetLoaded",
+			"category": "Playback",
+			"authority": "client",
+			"description": "Checks whether the Sound has loaded successfully without waiting for it",
 			"efficiency": "fast"
 		},
 		{
@@ -368,8 +382,9 @@
 			"name": "GetDuration",
 			"category": "Playback",
 			"authority": "client",
-			"description": "Gets the duration of the Sound",
-			"efficiency": "fast"
+			"description": "Gets the duration of the Sound in seconds",
+			"description_details": "Calling this while loading blocks the game thread until the audio is ready or the load fails. To avoid waiting, check <code>IsAssetLoaded()</code> or call this from the <code>AssetLoad</code> event after a successful load",
+			"efficiency": "blocking"
 		},
 		{
 			"return": [
@@ -468,6 +483,25 @@
 			"authority": "client",
 			"efficiency": "fast",
 			"description": "Gets the asset path of this Sound"
+		}
+	],
+	"events": [
+		{
+			"name": "AssetLoad",
+			"authority": "client",
+			"description": "Triggered on the first tick after the audio finishes loading, including cached sounds. Subscribe immediately after construction to receive the result",
+			"arguments": [
+				{
+					"type": "Sound",
+					"name": "self",
+					"description": "The Sound that finished loading"
+				},
+				{
+					"type": "boolean",
+					"name": "success",
+					"description": "Whether the audio loaded successfully. A failed Sound is scheduled for destruction"
+				}
+			]
 		}
 	]
 }

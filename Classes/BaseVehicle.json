@@ -14,7 +14,7 @@
 			"name": "AddSkeletalMeshAttached",
 			"category": "Attachments",
 			"description": "Attaches a Skeletal Mesh as master pose to this entity",
-			"description_details": "Spawns and attaches a SkeletalMesh to this entity, the SkeletalMesh must have the same skeleton used by this Actor's mesh, and will follow all animations from it. Uses a custom ID to be used for removing/customizing it afterwards",
+			"description_details": "Spawns and attaches a SkeletalMesh to this entity, the SkeletalMesh must have the same skeleton used by this Actor's mesh, and will follow all animations from it. The client loads the mesh in the background if it is not cached. You can use its ID immediately to customize, replace or remove it. <code>GetSocketTransform</code> returns <code>nil</code> until the attachment is ready",
 			"last_compatibility_version": "1.144",
 			"parameters": [
 				{
@@ -82,7 +82,7 @@
 			"name": "AddStaticMeshAttached",
 			"category": "Attachments",
 			"description": "Attaches a Static Mesh to this entity",
-			"description_details": "Spawns and attaches a StaticMesh to this Vehicle in a Socket with a relative location and rotation. Uses a custom ID to be used for removing/customizing it afterwards",
+			"description_details": "Spawns and attaches a StaticMesh to this Vehicle in a Socket with a relative location and rotation. The client loads the mesh in the background if it is not cached. You can use its ID immediately to customize, replace or remove it. <code>GetSocketTransform</code> returns <code>nil</code> until the attachment is ready",
 			"parameters": [
 				{
 					"type": "string",
