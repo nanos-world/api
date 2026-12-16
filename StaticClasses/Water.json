@@ -55,7 +55,7 @@
 			"authority": "client",
 			"name": "SetWaveSettings",
 			"description": "Changes the waves of the level's Water Bodies, only the keys passed are changed",
-			"description_details": "The waves are regenerated at once, without a transition, and the visuals and the buoyancy change together. Only Water Bodies with Gerstner Waves using the default (simple) generator are affected.<br/><br/>This is local to the client calling it: call it on every client (for example from a Server event, also for players who join later) so everyone sees and floats on the same waves",
+			"description_details": "The waves are regenerated at once, without a transition, and the visuals and the buoyancy change together. Only Water Bodies with Gerstner Waves using the default (simple) generator are affected. Water Bodies that use the same Water Waves Asset share their waves, so changing one changes all of them, tag or not.<br/><br/>This is local to the client calling it: call it on every client (for example from a Server event, also for players who join later) so everyone sees and floats on the same waves",
 			"parameters": [
 				{
 					"type": "table",
