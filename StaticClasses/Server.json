@@ -995,6 +995,19 @@
 			"efficiency": "fast"
 		},
 		{
+			"name": "GetUptime",
+			"category": "Diagnostics",
+			"description": "Gets the server clock: seconds since the server started, the same clock <code>Client.GetServerUptime()</code> returns on every client",
+			"authority": "server",
+			"return": [
+				{
+					"type": "float",
+					"description": "the server time in seconds"
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
 			"name": "IsAnnounced",
 			"category": "Network",
 			"description": "Returns if the Server is announced in the Master List",

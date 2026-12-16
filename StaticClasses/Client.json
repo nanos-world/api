@@ -464,6 +464,19 @@
 			"efficiency": "fast"
 		},
 		{
+			"name": "GetServerUptime",
+			"category": "Diagnostics",
+			"description": "Gets the server clock: seconds since the server started, the same value <code>Server.GetUptime()</code> returns",
+			"authority": "client",
+			"return": [
+				{
+					"type": "float?",
+					"description": "the server time in seconds"
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
 			"name": "GetLogLevel",
 			"category": "Diagnostics",
 			"description": "Returns the current log level",
