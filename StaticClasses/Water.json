@@ -1,0 +1,106 @@
+{
+	"name": "Water",
+	"description": "Query the water surface and change the waves of the level's Water Bodies",
+	"authority": "client",
+	"static_functions": [
+		{
+			"authority": "client",
+			"name": "GetSurfaceInfo",
+			"description": "Gets the water surface above or below a location, waves included, the same surface the buoyancy floats on",
+			"description_details": "Returns <code>nil</code> when there is no Water Body within 10 km above or below the location, or the location is inside a Water Body Exclusion Volume",
+			"parameters": [
+				{
+					"type": "Vector",
+					"name": "location",
+					"description": "The location to query"
+				}
+			],
+			"return": [
+				{
+					"type": "table?",
+					"description": "The water surface information",
+					"table_properties": [
+						{ "name": "location", "type": "Vector", "description": "The point on the water surface" },
+						{ "name": "normal", "type": "Vector", "description": "The water surface normal" },
+						{ "name": "velocity", "type": "Vector", "description": "The water flow velocity (rivers)" },
+						{ "name": "depth", "type": "float", "description": "The water depth, from the surface to the bottom" },
+						{ "name": "immersion_depth", "type": "float", "description": "How far the location is under the surface, negative when above it" }
+					]
+				}
+			],
+			"efficiency": "moderate"
+		},
+		{
+			"authority": "client",
+			"name": "GetWaveSettings",
+			"description": "Gets the wave settings of the first Water Body found",
+			"description_details": "Only Water Bodies with Gerstner Waves using the default (simple) generator are considered. Returns <code>nil</code> when none is found",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "water_body_tag",
+					"default": "nil",
+					"description": "Only considers Water Bodies with this Actor Tag"
+				}
+			],
+			"return": [
+				{
+					"type": "table?",
+					"description": "The wave settings, with the same keys as <code>SetWaveSettings</code>"
+				}
+			],
+			"efficiency": "moderate"
+		},
+		{
+			"authority": "client",
+			"name": "SetWaveSettings",
+			"description": "Changes the waves of the level's Water Bodies, only the keys passed are changed",
+			"description_details": "The waves are regenerated at once, without a transition, and the visuals and the buoyancy change together. Only Water Bodies with Gerstner Waves using the default (simple) generator are affected.<br/><br/>This is local to the client calling it: call it on every client (for example from a Server event, also for players who join later) so everyone sees and floats on the same waves",
+			"parameters": [
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "The wave settings to change",
+					"table_properties": [
+						{ "name": "num_waves", "type": "integer", "description": "Number of waves" },
+						{ "name": "seed", "type": "integer", "description": "Random seed of the waves" },
+						{ "name": "randomness", "type": "float", "description": "Randomness of the waves, from 0 to 1" },
+						{ "name": "min_wavelength", "type": "float", "description": "Shortest wavelength" },
+						{ "name": "max_wavelength", "type": "float", "description": "Longest wavelength" },
+						{ "name": "wavelength_falloff", "type": "float", "description": "How the wavelengths are distributed between min and max" },
+						{ "name": "min_amplitude", "type": "float", "description": "Lowest amplitude" },
+						{ "name": "max_amplitude", "type": "float", "description": "Highest amplitude" },
+						{ "name": "amplitude_falloff", "type": "float", "description": "How the amplitudes are distributed between min and max" },
+						{ "name": "wind_angle", "type": "float", "description": "Direction the waves travel to, in degrees" },
+						{ "name": "direction_spread", "type": "float", "description": "Angular spread of the wave directions, in degrees" },
+						{ "name": "small_wave_steepness", "type": "float", "description": "Steepness of the smaller waves, from 0 to 1" },
+						{ "name": "large_wave_steepness", "type": "float", "description": "Steepness of the larger waves, from 0 to 1" },
+						{ "name": "steepness_falloff", "type": "float", "description": "How the steepness is distributed between small and large waves" }
+					]
+				},
+				{
+					"type": "string",
+					"name": "water_body_tag",
+					"default": "nil",
+					"description": "Only changes Water Bodies with this Actor Tag"
+				}
+			],
+			"efficiency": "slow"
+		},
+		{
+			"authority": "client",
+			"name": "RecomputeWaves",
+			"description": "Regenerates the waves of the level's Water Bodies with Gerstner Waves, custom Blueprint generators included",
+			"description_details": "Only needed for a custom wave generator made in Blueprint: change its variables, then call this to apply them (Blueprint cannot regenerate the waves). <code>SetWaveSettings</code> already does it for the default generator. Local to the client calling it",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "water_body_tag",
+					"default": "nil",
+					"description": "Only regenerates Water Bodies with this Actor Tag"
+				}
+			],
+			"efficiency": "slow"
+		}
+	]
+}

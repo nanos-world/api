@@ -57,7 +57,8 @@
 		"Tebex": "Tebex.json",
 		"Timer": "Timer.json",
 		"Trace": "Trace.json",
-		"Viewport": "Viewport.json"
+		"Viewport": "Viewport.json",
+		"Water": "Water.json"
 	},
 	"StandardLibraries": {
 		"math": "math.json",
