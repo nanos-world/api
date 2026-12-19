@@ -320,8 +320,8 @@
 		},
 		{
 			"name": "IsLoaded",
-			"description": "Returns if an Asset is already loaded and cached",
-			"description_details": "An Asset counts as loaded once an entity, an attached mesh or <code>Assets.LoadAsync</code> loaded it during this session, as the type it was loaded as",
+			"description": "Returns if an Asset is currently loaded in memory",
+			"description_details": "An Asset counts as loaded while something keeps it in memory: an entity or attached mesh using it, <code>Assets.LoadAsync</code>, the map or another asset referencing it. An Asset nothing uses anymore is unloaded a while after, except the ones loaded with <code>Assets.LoadAsync</code>",
 			"authority": "client",
 			"parameters": [
 				{
@@ -346,7 +346,7 @@
 		{
 			"name": "LoadAsync",
 			"description": "Loads an Asset in the background, so spawning or attaching it later does not freeze the game",
-			"description_details": "Preload assets before you need them to avoid stalls when spawning effects or waiting for attached meshes to appear. Attached meshes already load in the background, but preloading lets you control when to add them<br/><br/>The asset stays loaded and cached afterwards. Loading the same asset again while it is still loading waits for the same request. The callback always runs on a later tick, never inside this call, even when the asset was already loaded",
+			"description_details": "Preload assets before you need them to avoid stalls when spawning effects or waiting for attached meshes to appear. Attached meshes already load in the background, but preloading lets you control when to add them<br/><br/>The asset stays loaded until disconnecting or <code>Assets.Unload</code>, even when nothing uses it. Loading the same asset again while it is still loading waits for the same request. The callback always runs on a later tick, never inside this call, even when the asset was already loaded",
 			"authority": "client",
 			"parameters": [
 				{
@@ -401,6 +401,63 @@
 				{
 					"title": "Precaches a Static Mesh",
 					"content": "Assets.Precache(\"my-asset-pack::SM_MyStaticMesh\", AssetType.StaticMesh)"
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"name": "Unprecache",
+			"description": "Removes an Asset added with <code>Assets.Precache</code>, so the next Players joining no longer load it during their loading screen",
+			"description_details": "Players already connected are not affected. An asset still used by a spawned entity keeps being loaded by joining Players, as the loading screen also loads the assets of every entity alive",
+			"authority": "server",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "asset_path",
+					"description": "The Asset Key"
+				}
+			],
+			"return": [
+				{
+					"type": "boolean",
+					"description": "If the asset was precached and is now removed"
+				}
+			],
+			"examples": [
+				{
+					"title": "Precaches the assets of the current round only",
+					"content": "Assets.Unprecache(\"my-asset-pack::SM_OldRoundProp\")\nAssets.Precache(\"my-asset-pack::SM_NewRoundProp\", AssetType.StaticMesh)"
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"name": "Unload",
+			"description": "Releases an Asset preloaded with <code>Assets.LoadAsync</code>, so it can be unloaded from memory",
+			"description_details": "The asset is not unloaded right away: it is freed a while after, once nothing uses it anymore. An asset still in use (e.g. by a Character or an attached mesh) stays loaded until it is no longer used, so releasing it is always safe<br/><br/>Assets loaded by entities or attached meshes are already unloaded on their own when nothing uses them, only assets loaded with <code>Assets.LoadAsync</code> need this",
+			"authority": "client",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "asset_path",
+					"description": "The asset reference in the format <code>asset-pack::AssetKey</code>"
+				},
+				{
+					"type": "AssetType",
+					"name": "asset_type",
+					"description": "The Asset Type"
+				}
+			],
+			"return": [
+				{
+					"type": "boolean",
+					"description": "If the asset was preloaded with <code>Assets.LoadAsync</code> and is now released"
+				}
+			],
+			"examples": [
+				{
+					"title": "Preloads meshes while editing a character, then releases the ones not picked",
+					"content": "local hair_meshes = { \"my-asset-pack::SK_Hair_01\", \"my-asset-pack::SK_Hair_02\", \"my-asset-pack::SK_Hair_03\" }\n\n-- Preloads every option when opening the editor\nfor _, mesh in ipairs(hair_meshes) do\n\tAssets.LoadAsync(mesh, AssetType.SkeletalMesh)\nend\n\n-- Releases them all when done, the one attached to the Character stays loaded while it is used\nfor _, mesh in ipairs(hair_meshes) do\n\tAssets.Unload(mesh, AssetType.SkeletalMesh)\nend"
 				}
 			],
 			"efficiency": "fast"
