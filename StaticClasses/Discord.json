@@ -19,36 +19,45 @@
 		{
 			"name": "SetActivity",
 			"description": "Communicates with Discord and sets a custom user status",
+			"last_compatibility_version": "1.177",
 			"authority": "client",
+			"efficiency": "fast",
 			"parameters": [
 				{
-					"type": "string",
-					"name": "state",
-					"description": "First line of the status"
-				},
-				{
-					"type": "string",
-					"name": "details",
-					"description": "Second line of the status"
-				},
-				{
-					"type": "string",
-					"name": "large_image",
-					"description": "Asset key of the large image, configured in your Discord application"
-				},
-				{
-					"type": "string",
-					"name": "large_text",
-					"description": "Tooltip of the large image"
-				},
-				{
-					"type": "boolean",
-					"name": "reset_time",
-					"description": "Whether or not to reset current activity elapsed time",
-					"default": "false"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "state",
+							"type": "string",
+							"description": "First line of the status"
+						},
+						{
+							"name": "details",
+							"type": "string",
+							"description": "Second line of the status"
+						},
+						{
+							"name": "large_image",
+							"type": "string",
+							"description": "Asset key of the large image, configured in your Discord application"
+						},
+						{
+							"name": "large_text",
+							"type": "string",
+							"description": "Tooltip of the large image"
+						},
+						{
+							"name": "reset_time",
+							"type": "boolean",
+							"default": "false",
+							"description": "Whether or not to reset current activity elapsed time"
+						}
+					]
 				}
-			],
-			"efficiency": "fast"
+			]
 		}
 	]
 }

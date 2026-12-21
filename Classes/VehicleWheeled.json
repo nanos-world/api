@@ -30,70 +30,78 @@
 					"description": "The asset to use"
 				},
 				{
-					"type": "CollisionType",
-					"name": "collision_type",
-					"default": "CollisionType.Auto",
-					"description": "Collision profile of this Actor"
-				},
-				{
-					"type": "boolean",
-					"name": "gravity_enabled",
-					"default": "true",
-					"description": "Whether gravity affects this Actor"
-				},
-				{
-					"type": "boolean",
-					"name": "auto_unflip",
-					"default": "true",
-					"description": "Auto rotates the vehicle if flipped"
-				},
-				{
-					"type": "SoundPath",
-					"name": "engine_sound",
-					"default": "nanos-world::A_Vehicle_Engine_01",
-					"description": "Sound played while the engine runs"
-				},
-				{
-					"type": "SoundPath",
-					"name": "horn_sound",
-					"default": "nanos-world::A_Vehicle_Horn_Toyota",
-					"description": "Sound played when honking"
-				},
-				{
-					"type": "SoundPath",
-					"name": "brake_sound",
-					"default": "nanos-world::A_Vehicle_Brake",
-					"description": "Sound played when braking"
-				},
-				{
-					"type": "SoundPath",
-					"name": "engine_start_sound",
-					"default": "nanos-world::A_Car_Engine_Start",
-					"description": "Sound played when starting the engine"
-				},
-				{
-					"type": "SoundPath",
-					"name": "vehicle_door_sound",
-					"default": "nanos-world::A_Vehicle_Door",
-					"description": "Sound played when entering or leaving"
-				},
-				{
-					"type": "boolean",
-					"name": "auto_start_engine",
-					"default": "true",
-					"description": "Whether the engine starts when a driver enters"
-				},
-				{
-					"type": "BlueprintPath",
-					"name": "custom_animation_blueprint",
-					"default": "",
-					"description": "Animation Blueprint to drive the vehicle mesh"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "collision_type",
+							"type": "CollisionType",
+							"default": "CollisionType.Auto",
+							"description": "Collision profile of this Actor"
+						},
+						{
+							"name": "gravity_enabled",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether gravity affects this Actor"
+						},
+						{
+							"name": "auto_unflip",
+							"type": "boolean",
+							"default": "true",
+							"description": "Auto rotates the vehicle if flipped"
+						},
+						{
+							"name": "engine_sound",
+							"type": "SoundPath",
+							"default": "nanos-world::A_Vehicle_Engine_01",
+							"description": "Sound played while the engine runs"
+						},
+						{
+							"name": "horn_sound",
+							"type": "SoundPath",
+							"default": "nanos-world::A_Vehicle_Horn_Toyota",
+							"description": "Sound played when honking"
+						},
+						{
+							"name": "brake_sound",
+							"type": "SoundPath",
+							"default": "nanos-world::A_Vehicle_Skid",
+							"description": "Sound played when braking"
+						},
+						{
+							"name": "engine_start_sound",
+							"type": "SoundPath",
+							"default": "nanos-world::A_Car_Engine_Start",
+							"description": "Sound played when starting the engine"
+						},
+						{
+							"name": "vehicle_door_sound",
+							"type": "SoundPath",
+							"default": "nanos-world::A_Vehicle_Door",
+							"description": "Sound played when entering or leaving"
+						},
+						{
+							"name": "auto_start_engine",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether the engine starts when a driver enters"
+						},
+						{
+							"name": "custom_animation_blueprint",
+							"type": "BlueprintPath",
+							"default": "",
+							"description": "Animation Blueprint to drive the vehicle mesh"
+						},
+						{
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+						}
+					]
 				}
 			]
 		}
@@ -197,167 +205,323 @@
 		},
 		{
 			"authority": "server",
+			"name": "GetEngineSetup",
+			"category": "Engine",
+			"description": "Gets the engine setup",
+			"description_details": "Returns every setting, with the same keys SetEngineSetup takes, so it can be changed and passed back to SetEngineSetup",
+			"return": [
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "max_torque",
+							"type": "integer",
+							"description": "Max Engine Torque (Nm) is multiplied by TorqueCurve"
+						},
+						{
+							"name": "max_rpm",
+							"type": "integer",
+							"description": "Maximum revolutions per minute of the engine"
+						},
+						{
+							"name": "idle_rpm",
+							"type": "integer",
+							"description": "Idle RMP of engine then in neutral/stationary"
+						},
+						{
+							"name": "brake_effect",
+							"type": "float",
+							"description": "Braking effect from engine, when throttle released"
+						},
+						{
+							"name": "rev_up_moi",
+							"type": "integer",
+							"description": "Affects how fast the engine RPM speed up"
+						},
+						{
+							"name": "rev_down_rate",
+							"type": "integer",
+							"description": "Affects how fast the engine RPM slows down"
+						},
+						{
+							"name": "torque_curve",
+							"type": "table",
+							"description": "Map defining the torque [Normalized 0..1] for a given RPM"
+						}
+					]
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"authority": "server",
 			"name": "SetEngineSetup",
 			"category": "Engine",
 			"description": "Configures the Vehicle Engine (Torque, RPM, Braking)",
+			"last_compatibility_version": "1.177",
+			"efficiency": "moderate",
 			"parameters": [
 				{
-					"type": "integer",
-					"name": "max_torque",
-					"default": "700",
-					"description": "Max Engine Torque (Nm) is multiplied by TorqueCurve"
-				},
-				{
-					"type": "integer",
-					"name": "max_rpm",
-					"default": "5700",
-					"description": "Maximum revolutions per minute of the engine"
-				},
-				{
-					"type": "integer",
-					"name": "idle_rpm",
-					"default": "1200",
-					"description": "Idle RMP of engine then in neutral/stationary"
-				},
-				{
-					"type": "float",
-					"name": "brake_effect",
-					"default": "0.05",
-					"description": "Braking effect from engine, when throttle released"
-				},
-				{
-					"type": "integer",
-					"name": "rev_up_moi",
-					"default": "5",
-					"description": "Affects how fast the engine RPM speed up"
-				},
-				{
-					"type": "integer",
-					"name": "rev_down_rate",
-					"default": "600",
-					"description": "Affects how fast the engine RPM slows down"
-				},
-				{
 					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetEngineSetup returns",
 					"table_properties": [
 						{
-							"name": "rpm",
-							"type": "float"
+							"name": "max_torque",
+							"type": "integer",
+							"description": "Max Engine Torque (Nm) is multiplied by TorqueCurve"
 						},
 						{
-							"name": "torque",
-							"type": "float"
+							"name": "max_rpm",
+							"type": "integer",
+							"description": "Maximum revolutions per minute of the engine"
+						},
+						{
+							"name": "idle_rpm",
+							"type": "integer",
+							"description": "Idle RMP of engine then in neutral/stationary"
+						},
+						{
+							"name": "brake_effect",
+							"type": "float",
+							"description": "Braking effect from engine, when throttle released"
+						},
+						{
+							"name": "rev_up_moi",
+							"type": "integer",
+							"description": "Affects how fast the engine RPM speed up"
+						},
+						{
+							"name": "rev_down_rate",
+							"type": "integer",
+							"description": "Affects how fast the engine RPM slows down"
+						},
+						{
+							"name": "torque_curve",
+							"type": "table",
+							"description": "Map defining the torque [Normalized 0..1] for a given RPM",
+							"table_properties": [
+								{
+									"name": "rpm",
+									"type": "float"
+								},
+								{
+									"name": "torque",
+									"type": "float"
+								}
+							]
 						}
-					],
-					"name": "torque_curve",
-					"default": "{\n\t0: 0.0,\n\tmax_rpm * 0.2: 0.9,\n\tmax_rpm * 0.4: 1.0,\n\tmax_rpm * 0.8: 0.8,\n\tmax_rpm: 0.0\n}",
-					"description": "Map defining the torque [Normalized 0..1] for a given RPM"
+					]
+				}
+			]
+		},
+		{
+			"authority": "server",
+			"name": "GetAerodynamicsSetup",
+			"category": "Handling",
+			"description": "Gets the aerodynamics setup",
+			"description_details": "Returns every setting, with the same keys SetAerodynamicsSetup takes, so it can be changed and passed back to SetAerodynamicsSetup",
+			"return": [
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "mass",
+							"type": "integer",
+							"description": "Mass of the vehicle chassis"
+						},
+						{
+							"name": "drag_coefficient",
+							"type": "float",
+							"description": "Force resisting forward motion at speed"
+						},
+						{
+							"name": "vehicle_chassis_width",
+							"type": "integer",
+							"description": "Chassis width used for drag force computation (cm)"
+						},
+						{
+							"name": "vehicle_chassis_height",
+							"type": "integer",
+							"description": "Chassis height used for drag force computation (cm)"
+						},
+						{
+							"name": "vehicle_downforce_coefficient",
+							"type": "float",
+							"description": "Force pressing vehicle into ground at speed"
+						},
+						{
+							"name": "center_of_mass_override",
+							"type": "Vector",
+							"description": "Overrides the center of mass. Good for curves stabilization. Ideally the Z should be the same as the wheels radius"
+						}
+					]
 				}
 			],
-			"efficiency": "moderate"
+			"efficiency": "fast"
 		},
 		{
 			"authority": "server",
 			"name": "SetAerodynamicsSetup",
 			"category": "Handling",
 			"description": "Configures the Vehicle Aerodynamics Settings",
+			"last_compatibility_version": "1.177",
+			"efficiency": "moderate",
 			"parameters": [
 				{
-					"type": "integer",
-					"name": "mass",
-					"default": "1500",
-					"description": "Mass of the vehicle chassis"
-				},
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetAerodynamicsSetup returns",
+					"table_properties": [
+						{
+							"name": "mass",
+							"type": "integer",
+							"description": "Mass of the vehicle chassis"
+						},
+						{
+							"name": "drag_coefficient",
+							"type": "float",
+							"description": "Force resisting forward motion at speed"
+						},
+						{
+							"name": "vehicle_chassis_width",
+							"type": "integer",
+							"description": "Chassis width used for drag force computation (cm)"
+						},
+						{
+							"name": "vehicle_chassis_height",
+							"type": "integer",
+							"description": "Chassis height used for drag force computation (cm)"
+						},
+						{
+							"name": "vehicle_downforce_coefficient",
+							"type": "float",
+							"description": "Force pressing vehicle into ground at speed"
+						},
+						{
+							"name": "center_of_mass_override",
+							"type": "Vector",
+							"description": "Overrides the center of mass. Good for curves stabilization. Ideally the Z should be the same as the wheels radius"
+						}
+					]
+				}
+			]
+		},
+		{
+			"authority": "server",
+			"name": "GetTransmissionSetup",
+			"category": "Engine",
+			"description": "Gets the transmission setup",
+			"description_details": "Returns every setting, with the same keys SetTransmissionSetup takes, so it can be changed and passed back to SetTransmissionSetup",
+			"return": [
 				{
-					"type": "float",
-					"name": "drag_coefficient",
-					"default": "0.3",
-					"description": "Force resisting forward motion at speed"
-				},
-				{
-					"type": "integer",
-					"name": "vehicle_chassis_width",
-					"default": "180",
-					"description": "Chassis width used for drag force computation (cm)"
-				},
-				{
-					"type": "integer",
-					"name": "vehicle_chassis_height",
-					"default": "140",
-					"description": "Chassis height used for drag force computation (cm)"
-				},
-				{
-					"type": "float",
-					"name": "vehicle_downforce_coefficient",
-					"default": "0.3",
-					"description": "Force pressing vehicle into ground at speed"
-				},
-				{
-					"type": "Vector",
-					"name": "center_of_mass_override",
-					"default": "Vector(0, 0, 50)",
-					"description": "Overrides the center of mass. Good for curves stabilization. Ideally the Z should be the same as the wheels radius"
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "transmission_final_ratio",
+							"type": "float",
+							"description": "The final gear ratio multiplies the transmission gear ratios"
+						},
+						{
+							"name": "transmission_change_up_rpm",
+							"type": "integer",
+							"description": "Engine Revs at which gear up change occurs"
+						},
+						{
+							"name": "transmission_change_down_rpm",
+							"type": "integer",
+							"description": "Engine Revs at which gear down change occurs"
+						},
+						{
+							"name": "transmission_gear_change_time",
+							"type": "float",
+							"description": "Time it takes to switch gears (seconds)"
+						},
+						{
+							"name": "transmission_efficiency",
+							"type": "float",
+							"description": "Mechanical frictional losses mean transmission might operate at 0.94 (94% efficiency)"
+						},
+						{
+							"name": "forward_gear_ratios",
+							"type": "float[]",
+							"description": "List of forward gear ratios"
+						},
+						{
+							"name": "reverse_gear_ratios",
+							"type": "float[]",
+							"description": "List of reverse gear ratios"
+						}
+					]
 				}
 			],
-			"efficiency": "moderate"
+			"efficiency": "fast"
 		},
 		{
 			"authority": "server",
 			"name": "SetTransmissionSetup",
 			"category": "Engine",
 			"description": "Configures the Vehicle Transmission",
+			"last_compatibility_version": "1.177",
+			"efficiency": "moderate",
 			"parameters": [
 				{
-					"type": "float",
-					"name": "transmission_final_ratio",
-					"default": "3.08",
-					"description": "The final gear ratio multiplies the transmission gear ratios"
-				},
-				{
-					"type": "integer",
-					"name": "transmission_change_up_rpm",
-					"default": "4500",
-					"description": "Engine Revs at which gear up change occurs"
-				},
-				{
-					"type": "integer",
-					"name": "transmission_change_down_rpm",
-					"default": "2000",
-					"description": "Engine Revs at which gear down change occurs"
-				},
-				{
-					"type": "float",
-					"name": "transmission_gear_change_time",
-					"default": "0.4",
-					"description": "Time it takes to switch gears (seconds)"
-				},
-				{
-					"type": "float",
-					"name": "transmission_efficiency",
-					"default": "0.9",
-					"description": "Mechanical frictional losses mean transmission might operate at 0.94 (94% efficiency)"
-				},
-				{
-					"type": "float[]",
-					"name": "forward_gear_ratios",
-					"default": "{\n\t2.85,\n\t2.02,\n\t1.35,\n\t1.0\n}",
-					"description": "List of forward gear ratios"
-				},
-				{
-					"type": "float[]",
-					"name": "reverse_gear_ratios",
-					"default": "{ 2.86 }",
-					"description": "List of reverse gear ratios"
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetTransmissionSetup returns",
+					"table_properties": [
+						{
+							"name": "transmission_final_ratio",
+							"type": "float",
+							"description": "The final gear ratio multiplies the transmission gear ratios"
+						},
+						{
+							"name": "transmission_change_up_rpm",
+							"type": "integer",
+							"description": "Engine Revs at which gear up change occurs"
+						},
+						{
+							"name": "transmission_change_down_rpm",
+							"type": "integer",
+							"description": "Engine Revs at which gear down change occurs"
+						},
+						{
+							"name": "transmission_gear_change_time",
+							"type": "float",
+							"description": "Time it takes to switch gears (seconds)"
+						},
+						{
+							"name": "transmission_efficiency",
+							"type": "float",
+							"description": "Mechanical frictional losses mean transmission might operate at 0.94 (94% efficiency)"
+						},
+						{
+							"name": "forward_gear_ratios",
+							"type": "float[]",
+							"description": "List of forward gear ratios"
+						},
+						{
+							"name": "reverse_gear_ratios",
+							"type": "float[]",
+							"description": "List of reverse gear ratios"
+						}
+					]
 				}
-			],
-			"efficiency": "moderate"
+			]
 		},
 		{
 			"authority": "server",
 			"name": "SetWheel",
 			"category": "Wheels",
-			"description": "Configures a Vehicle Wheel",
-			"description_details": "Wheels can be updated in runtime by calling SetWheel again, you can for example change the suspension high or disable a wheel totally by toggling affected_by_engine off or setting radius to 0",
+			"description": "Configures a Vehicle Wheel, passing only the settings you want to change in a table",
+			"description_details": "On an existing wheel, only the keys passed change and the rest keeps its current value. On a new wheel, the keys left out use their default value. Setting a wheel also repairs a flat tire<br/><br/>Wheels can be updated in runtime by calling SetWheel again, you can for example change the suspension height or disable a wheel totally by setting is_affected_by_engine to false or radius to 0",
+			"last_compatibility_version": "1.177",
 			"parameters": [
 				{
 					"type": "integer",
@@ -365,168 +529,347 @@
 					"description": "Index of the wheel (0-N). Set it in ASC order"
 				},
 				{
-					"type": "string",
-					"name": "bone_name",
-					"description": "Name of the bone to attach this wheel to"
-				},
-				{
-					"type": "integer",
-					"name": "radius",
-					"default": "32",
-					"description": "Radius of the wheel"
-				},
-				{
-					"type": "integer",
-					"name": "width",
-					"default": "20",
-					"description": "Width of the wheel"
-				},
-				{
-					"type": "integer",
-					"name": "max_steer_angle",
-					"default": "50",
-					"description": "Steer angle in degrees for this wheel"
-				},
-				{
-					"type": "Vector",
-					"name": "offset",
-					"default": "Vector(0, 0, 0)",
-					"description": "If bone_name is specified, offset the wheel from the bone's location. Otherwise this offsets the wheel from the vehicle's origin"
-				},
-				{
-					"type": "boolean",
-					"name": "is_affected_by_engine",
-					"default": "true",
-					"description": "Whether engine should power this wheel"
-				},
-				{
-					"type": "boolean",
-					"name": "is_affected_by_brake",
-					"default": "true",
-					"description": "Whether brake should affect this wheel"
-				},
-				{
-					"type": "boolean",
-					"name": "is_affected_by_handbrake",
-					"default": "true",
-					"description": "Whether handbrake should affect this wheel"
-				},
-				{
-					"type": "boolean",
-					"name": "has_abs_enabled",
-					"default": "false",
-					"description": "Advanced Braking System Enabled"
-				},
-				{
-					"type": "boolean",
-					"name": "has_traction_control_enabled",
-					"default": "false",
-					"description": "Straight Line Traction Control Enabled"
-				},
-				{
-					"type": "integer",
-					"name": "max_brake_torque",
-					"default": "1500",
-					"description": "Max brake torque for this wheel (Nm)"
-				},
-				{
-					"type": "integer",
-					"name": "max_handbrake_torque",
-					"default": "3000",
-					"description": "Max handbrake brake torque for this wheel (Nm). A handbrake should have a stronger brake torque than the brake"
-				},
-				{
-					"type": "integer",
-					"name": "cornering_stiffness",
-					"default": "1000",
-					"description": "Tyre Cornering Ability"
-				},
-				{
-					"type": "float",
-					"name": "side_slip_modifier",
-					"default": "1.0",
-					"description": "Wheel Lateral Skid Grip Loss, lower number less grip on skid"
-				},
-				{
-					"type": "float",
-					"name": "friction_force_multiplier",
-					"default": "2.0",
-					"description": "Friction Force Multiplier"
-				},
-				{
-					"type": "float",
-					"name": "slip_threshold",
-					"default": "20.0",
-					"description": "Wheel Longitudinal Slip Threshold"
-				},
-				{
-					"type": "float",
-					"name": "skid_threshold",
-					"default": "20.0",
-					"description": "Wheel Lateral Skid Threshold"
-				},
-				{
-					"type": "float",
-					"name": "suspension_spring_rate",
-					"default": "250.0",
-					"description": "Spring Force (N/m)"
-				},
-				{
-					"type": "float",
-					"name": "suspension_spring_preload",
-					"default": "50.0",
-					"description": "Spring Preload (N/m)"
-				},
-				{
-					"type": "float",
-					"name": "suspension_max_raise",
-					"default": "10.0",
-					"description": "How far the wheel can go above the resting position"
-				},
-				{
-					"type": "float",
-					"name": "suspension_max_drop",
-					"default": "10.0",
-					"description": "How far the wheel can drop below the resting position"
-				},
-				{
-					"type": "float",
-					"name": "suspension_smoothing",
-					"default": "0.0",
-					"description": "Smooth suspension [0-off, 10-max] - Warning might cause momentary visual inter-penetration of the wheel against objects/terrain"
-				},
-				{
-					"type": "float",
-					"name": "suspension_damping_ratio",
-					"default": "0.5",
-					"description": "Suspension damping, larger value causes the suspension to come to rest faster [range 0 to 1]"
-				},
-				{
-					"type": "float",
-					"name": "suspension_wheel_load_ratio",
-					"default": "0.5",
-					"description": "Amount wheel load effects wheel friction. <br/> - At 0 wheel friction is completely independent of the loading on the wheel (This is artificial as it always assumes even balance between all wheels) <br/> - At 1 wheel friction is based on the force pressing wheel into the ground. This is more realistic. <br/> - Lower value cures lift off over-steer, generally makes vehicle easier to handle under extreme motions"
-				},
-				{
-					"type": "Vector",
-					"name": "suspension_axis",
-					"default": "Vector(0, 0, -1)",
-					"description": "Local body direction in which where suspension forces are applied (typically along -Z-axis)"
-				},
-				{
-					"type": "Vector",
-					"name": "suspension_force_offset",
-					"default": "Vector(0, 0, 0)",
-					"description": "Vertical offset from where suspension forces are applied (along Z-axis)"
-				},
-				{
-					"type": "SuspensionSweepShape",
-					"name": "suspension_sweep_shape",
-					"default": "SuspensionSweepShape.Raycast",
-					"description": "Wheel suspension trace type, defaults to ray trace"
+					"type": "table",
+					"name": "settings",
+					"description": "Settings of the wheel, uses the same keys returned by GetWheel",
+					"table_properties": [
+						{
+							"name": "bone_name",
+							"type": "string",
+							"description": "Name of the bone to attach this wheel to"
+						},
+						{
+							"name": "radius",
+							"type": "integer",
+							"default": "32",
+							"description": "Radius of the wheel"
+						},
+						{
+							"name": "width",
+							"type": "integer",
+							"default": "20",
+							"description": "Width of the wheel"
+						},
+						{
+							"name": "max_steer_angle",
+							"type": "integer",
+							"default": "50",
+							"description": "Steer angle in degrees for this wheel"
+						},
+						{
+							"name": "offset",
+							"type": "Vector",
+							"default": "Vector(0, 0, 0)",
+							"description": "If bone_name is specified, offset the wheel from the bone's location. Otherwise this offsets the wheel from the vehicle's origin"
+						},
+						{
+							"name": "is_affected_by_engine",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether engine should power this wheel"
+						},
+						{
+							"name": "is_affected_by_brake",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether brake should affect this wheel"
+						},
+						{
+							"name": "is_affected_by_handbrake",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether handbrake should affect this wheel"
+						},
+						{
+							"name": "has_abs_enabled",
+							"type": "boolean",
+							"default": "false",
+							"description": "Advanced Braking System Enabled"
+						},
+						{
+							"name": "has_traction_control_enabled",
+							"type": "boolean",
+							"default": "false",
+							"description": "Straight Line Traction Control Enabled"
+						},
+						{
+							"name": "max_brake_torque",
+							"type": "integer",
+							"default": "1500",
+							"description": "Max brake torque for this wheel (Nm)"
+						},
+						{
+							"name": "max_handbrake_torque",
+							"type": "integer",
+							"default": "3000",
+							"description": "Max handbrake brake torque for this wheel (Nm). A handbrake should have a stronger brake torque than the brake"
+						},
+						{
+							"name": "cornering_stiffness",
+							"type": "integer",
+							"default": "1000",
+							"description": "Tyre Cornering Ability"
+						},
+						{
+							"name": "side_slip_modifier",
+							"type": "float",
+							"default": "1.0",
+							"description": "Wheel Lateral Skid Grip Loss, lower number less grip on skid"
+						},
+						{
+							"name": "friction_force_multiplier",
+							"type": "float",
+							"default": "2.0",
+							"description": "Friction Force Multiplier"
+						},
+						{
+							"name": "slip_threshold",
+							"type": "float",
+							"default": "20.0",
+							"description": "Wheel Longitudinal Slip Threshold"
+						},
+						{
+							"name": "skid_threshold",
+							"type": "float",
+							"default": "20.0",
+							"description": "Wheel Lateral Skid Threshold"
+						},
+						{
+							"name": "suspension_spring_rate",
+							"type": "float",
+							"default": "250.0",
+							"description": "Spring Force (N/m)"
+						},
+						{
+							"name": "suspension_spring_preload",
+							"type": "float",
+							"default": "50.0",
+							"description": "Spring Preload (N/m)"
+						},
+						{
+							"name": "suspension_max_raise",
+							"type": "float",
+							"default": "10.0",
+							"description": "How far the wheel can go above the resting position"
+						},
+						{
+							"name": "suspension_max_drop",
+							"type": "float",
+							"default": "10.0",
+							"description": "How far the wheel can drop below the resting position"
+						},
+						{
+							"name": "suspension_smoothing",
+							"type": "float",
+							"default": "0.0",
+							"description": "Smooth suspension [0-off, 10-max], might cause momentary visual inter-penetration of the wheel against objects/terrain"
+						},
+						{
+							"name": "suspension_damping_ratio",
+							"type": "float",
+							"default": "0.5",
+							"description": "Suspension damping, larger value causes the suspension to come to rest faster [range 0 to 1]"
+						},
+						{
+							"name": "suspension_wheel_load_ratio",
+							"type": "float",
+							"default": "0.5",
+							"description": "Amount wheel load effects wheel friction: at 0 friction ignores the load, at 1 it follows the force pressing the wheel into the ground (more realistic), lower values cure lift off over-steer"
+						},
+						{
+							"name": "suspension_axis",
+							"type": "Vector",
+							"default": "Vector(0, 0, -1)",
+							"description": "Local body direction in which where suspension forces are applied (typically along -Z-axis)"
+						},
+						{
+							"name": "suspension_force_offset",
+							"type": "Vector",
+							"default": "Vector(0, 0, 0)",
+							"description": "Vertical offset from where suspension forces are applied (along Z-axis)"
+						},
+						{
+							"name": "suspension_sweep_shape",
+							"type": "SuspensionSweepShape",
+							"default": "SuspensionSweepShape.Raycast",
+							"description": "Wheel suspension trace type"
+						}
+					]
 				}
 			],
 			"efficiency": "moderate"
+		},
+		{
+			"authority": "both",
+			"name": "GetWheel",
+			"category": "Wheels",
+			"description": "Gets the settings of a Vehicle Wheel",
+			"description_details": "Returns every setting, with the same keys SetWheel takes, so it can be changed and passed back to SetWheel",
+			"parameters": [
+				{
+					"type": "integer",
+					"name": "index",
+					"description": "Index of the wheel (0-N)"
+				}
+			],
+			"return": [
+				{
+					"type": "table?",
+					"name": "settings",
+					"description": "Settings of the wheel, or nil if there is no wheel at this index",
+					"table_properties": [
+						{
+							"name": "bone_name",
+							"type": "string",
+							"description": "Name of the bone to attach this wheel to"
+						},
+						{
+							"name": "radius",
+							"type": "integer",
+							"description": "Radius of the wheel"
+						},
+						{
+							"name": "width",
+							"type": "integer",
+							"description": "Width of the wheel"
+						},
+						{
+							"name": "max_steer_angle",
+							"type": "integer",
+							"description": "Steer angle in degrees for this wheel"
+						},
+						{
+							"name": "offset",
+							"type": "Vector",
+							"description": "If bone_name is specified, offset the wheel from the bone's location. Otherwise this offsets the wheel from the vehicle's origin"
+						},
+						{
+							"name": "is_affected_by_engine",
+							"type": "boolean",
+							"description": "Whether engine should power this wheel"
+						},
+						{
+							"name": "is_affected_by_brake",
+							"type": "boolean",
+							"description": "Whether brake should affect this wheel"
+						},
+						{
+							"name": "is_affected_by_handbrake",
+							"type": "boolean",
+							"description": "Whether handbrake should affect this wheel"
+						},
+						{
+							"name": "has_abs_enabled",
+							"type": "boolean",
+							"description": "Advanced Braking System Enabled"
+						},
+						{
+							"name": "has_traction_control_enabled",
+							"type": "boolean",
+							"description": "Straight Line Traction Control Enabled"
+						},
+						{
+							"name": "max_brake_torque",
+							"type": "integer",
+							"description": "Max brake torque for this wheel (Nm)"
+						},
+						{
+							"name": "max_handbrake_torque",
+							"type": "integer",
+							"description": "Max handbrake brake torque for this wheel (Nm). A handbrake should have a stronger brake torque than the brake"
+						},
+						{
+							"name": "cornering_stiffness",
+							"type": "integer",
+							"description": "Tyre Cornering Ability"
+						},
+						{
+							"name": "side_slip_modifier",
+							"type": "float",
+							"description": "Wheel Lateral Skid Grip Loss, lower number less grip on skid"
+						},
+						{
+							"name": "friction_force_multiplier",
+							"type": "float",
+							"description": "Friction Force Multiplier"
+						},
+						{
+							"name": "slip_threshold",
+							"type": "float",
+							"description": "Wheel Longitudinal Slip Threshold"
+						},
+						{
+							"name": "skid_threshold",
+							"type": "float",
+							"description": "Wheel Lateral Skid Threshold"
+						},
+						{
+							"name": "suspension_spring_rate",
+							"type": "float",
+							"description": "Spring Force (N/m)"
+						},
+						{
+							"name": "suspension_spring_preload",
+							"type": "float",
+							"description": "Spring Preload (N/m)"
+						},
+						{
+							"name": "suspension_max_raise",
+							"type": "float",
+							"description": "How far the wheel can go above the resting position"
+						},
+						{
+							"name": "suspension_max_drop",
+							"type": "float",
+							"description": "How far the wheel can drop below the resting position"
+						},
+						{
+							"name": "suspension_smoothing",
+							"type": "float",
+							"description": "Smooth suspension [0-off, 10-max], might cause momentary visual inter-penetration of the wheel against objects/terrain"
+						},
+						{
+							"name": "suspension_damping_ratio",
+							"type": "float",
+							"description": "Suspension damping, larger value causes the suspension to come to rest faster [range 0 to 1]"
+						},
+						{
+							"name": "suspension_wheel_load_ratio",
+							"type": "float",
+							"description": "Amount wheel load effects wheel friction: at 0 friction ignores the load, at 1 it follows the force pressing the wheel into the ground (more realistic), lower values cure lift off over-steer"
+						},
+						{
+							"name": "suspension_axis",
+							"type": "Vector",
+							"description": "Local body direction in which where suspension forces are applied (typically along -Z-axis)"
+						},
+						{
+							"name": "suspension_force_offset",
+							"type": "Vector",
+							"description": "Vertical offset from where suspension forces are applied (along Z-axis)"
+						},
+						{
+							"name": "suspension_sweep_shape",
+							"type": "SuspensionSweepShape",
+							"description": "Wheel suspension trace type"
+						}
+					]
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"authority": "both",
+			"name": "GetWheelCount",
+			"category": "Wheels",
+			"description": "Gets how many wheels this Vehicle has",
+			"return": [
+				{
+					"type": "integer",
+					"name": "count"
+				}
+			],
+			"efficiency": "fast"
 		},
 		{
 			"authority": "server",

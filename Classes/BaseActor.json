@@ -78,8 +78,16 @@
 			"name": "AttachTo",
 			"category": "Attachments",
 			"description": "Attaches this Actor to any other Actor, optionally at a specific bone",
+			"last_compatibility_version": "1.177",
 			"authority": "authority",
 			"efficiency": "moderate",
+			"return": [
+				{
+					"type": "boolean",
+					"name": "attached_successfully",
+					"description": "if it was attached successfully"
+				}
+			],
 			"parameters": [
 				{
 					"type": "Actor",
@@ -99,23 +107,24 @@
 					"description": "Which bone to attach to. If empty it will be attached to the Actor, otherwise to the Mesh at the bone/socket"
 				},
 				{
-					"type": "float",
-					"name": "lifespan_when_detached",
-					"default": "-1",
-					"description": "Seconds before destroying this Actor when detached, setting it to 0 will automatically destroy this actor when detached, setting it to 10 will destroy this after 10 seconds when detached"
-				},
-				{
-					"type": "boolean",
-					"name": "use_absolute_rotation",
-					"default": "false",
-					"description": "Whether to force attached object to use absolute rotation (will not follow parent)"
-				}
-			],
-			"return": [
-				{
-					"type": "boolean",
-					"name": "attached_successfully",
-					"description": "if it was attached successfully"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "lifespan_when_detached",
+							"type": "float",
+							"default": "-1",
+							"description": "Seconds before destroying this Actor when detached, setting it to 0 will automatically destroy this actor when detached, setting it to 10 will destroy this after 10 seconds when detached"
+						},
+						{
+							"name": "use_absolute_rotation",
+							"type": "boolean",
+							"default": "false",
+							"description": "Whether to force attached object to use absolute rotation (will not follow parent)"
+						}
+					]
 				}
 			]
 		},

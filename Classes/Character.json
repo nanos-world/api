@@ -27,43 +27,52 @@
 				{
 					"type": "SkeletalMeshPath",
 					"name": "skeletal_mesh_asset",
+					"default": "nanos-world::SK_Mannequin",
 					"description": "The Skeletal Mesh asset to use"
 				},
 				{
-					"type": "CollisionType",
-					"name": "collision_type",
-					"default": "CollisionType.Auto",
-					"description": "Collision profile of this Actor"
-				},
-				{
-					"type": "boolean",
-					"name": "gravity_enabled",
-					"default": "true",
-					"description": "Whether gravity affects this Actor"
-				},
-				{
-					"type": "integer",
-					"name": "max_health",
-					"default": "100",
-					"description": "Current / Max Health"
-				},
-				{
-					"type": "SoundPath",
-					"name": "death_sound",
-					"default": "nanos-world::A_Male_01_Death",
-					"description": "Played when Character dies, pass an empty string for no sound"
-				},
-				{
-					"type": "SoundPath",
-					"name": "pain_sound",
-					"default": "nanos-world::A_Male_01_Pain",
-					"description": "Played when Character takes damage, pass an empty string for no sound"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "collision_type",
+							"type": "CollisionType",
+							"default": "CollisionType.Auto",
+							"description": "Collision profile of this Actor"
+						},
+						{
+							"name": "gravity_enabled",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether gravity affects this Actor"
+						},
+						{
+							"name": "max_health",
+							"type": "integer",
+							"default": "100",
+							"description": "Current / Max Health"
+						},
+						{
+							"name": "death_sound",
+							"type": "SoundPath",
+							"default": "nanos-world::A_Male_01_Death",
+							"description": "Played when Character dies, pass an empty string for no sound"
+						},
+						{
+							"name": "pain_sound",
+							"type": "SoundPath",
+							"default": "nanos-world::A_Male_01_Pain",
+							"description": "Played when Character takes damage, pass an empty string for no sound"
+						},
+						{
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+						}
+					]
 				}
 			]
 		}
@@ -187,6 +196,16 @@
 			"name": "PlayAnimation",
 			"category": "Animation",
 			"description": "Plays an Animation Montage on this character",
+			"last_compatibility_version": "1.177",
+			"relations": {
+				"etc": [
+					{
+						"label": "StopAnimation",
+						"url": "/docs/scripting-reference/classes/base-classes/pawn#function-stopanimation"
+					}
+				]
+			},
+			"efficiency": "slow",
 			"parameters": [
 				{
 					"type": "AnimationPath",
@@ -200,45 +219,44 @@
 					"description": "Which part of the body plays the animation"
 				},
 				{
-					"type": "boolean",
-					"name": "loop_indefinitely",
-					"default": "false",
-					"description": "Whether to keep looping until stopped"
-				},
-				{
-					"type": "float",
-					"name": "blend_in_time",
-					"default": "0.25",
-					"description": "Seconds to blend into the animation"
-				},
-				{
-					"type": "float",
-					"name": "blend_out_time",
-					"default": "0.25",
-					"description": "Pass it -1 to disable auto blend out and keep the animation running in last pose forever"
-				},
-				{
-					"type": "float",
-					"name": "play_rate",
-					"default": "1.0",
-					"description": "Speed multiplier of the animation"
-				},
-				{
-					"type": "boolean",
-					"name": "stop_all_montages",
-					"default": "false",
-					"description": "Stops all running Montages from the same Group"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "loop_indefinitely",
+							"type": "boolean",
+							"default": "false",
+							"description": "Whether to keep looping until stopped"
+						},
+						{
+							"name": "blend_in_time",
+							"type": "float",
+							"default": "0.25",
+							"description": "Seconds to blend into the animation"
+						},
+						{
+							"name": "blend_out_time",
+							"type": "float",
+							"default": "0.25",
+							"description": "Pass it -1 to disable auto blend out and keep the animation running in last pose forever"
+						},
+						{
+							"name": "play_rate",
+							"type": "float",
+							"default": "1.0",
+							"description": "Speed multiplier of the animation"
+						},
+						{
+							"name": "stop_all_montages",
+							"type": "boolean",
+							"default": "false",
+							"description": "Stops all running Montages from the same Group"
+						}
+					]
 				}
-			],
-			"relations": {
-				"etc": [
-					{
-						"label": "StopAnimation",
-						"url": "/docs/scripting-reference/classes/base-classes/pawn#function-stopanimation"
-					}
-				]
-			},
-			"efficiency": "slow"
+			]
 		},
 		{
 			"authority": "server",
@@ -303,54 +321,107 @@
 		},
 		{
 			"authority": "server",
-			"name": "SetAccelerationSettings",
+			"name": "GetAccelerationSettings",
 			"category": "Movement",
-			"description": "Sets the Movement Max Acceleration of this Character",
-			"parameters": [
+			"description": "Gets the acceleration settings",
+			"description_details": "Returns every setting, with the same keys SetAccelerationSettings takes, so it can be changed and passed back to SetAccelerationSettings",
+			"return": [
 				{
-					"type": "integer",
-					"name": "walking",
-					"default": "768",
-					"description": "Max acceleration while walking"
-				},
-				{
-					"type": "integer",
-					"name": "parachuting",
-					"default": "512",
-					"description": "Max acceleration while parachuting"
-				},
-				{
-					"type": "integer",
-					"name": "skydiving",
-					"default": "768",
-					"description": "Max acceleration while skydiving"
-				},
-				{
-					"type": "integer",
-					"name": "falling",
-					"default": "128",
-					"description": "Max air control acceleration while falling"
-				},
-				{
-					"type": "integer",
-					"name": "swimming",
-					"default": "256",
-					"description": "Max acceleration while swimming underwater"
-				},
-				{
-					"type": "integer",
-					"name": "swimming_surface",
-					"default": "256",
-					"description": "Max acceleration while swimming on the surface"
-				},
-				{
-					"type": "integer",
-					"name": "flying",
-					"default": "1024",
-					"description": "Max acceleration while flying"
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "walking",
+							"type": "integer",
+							"description": "Max acceleration while walking"
+						},
+						{
+							"name": "parachuting",
+							"type": "integer",
+							"description": "Max acceleration while parachuting"
+						},
+						{
+							"name": "skydiving",
+							"type": "integer",
+							"description": "Max acceleration while skydiving"
+						},
+						{
+							"name": "falling",
+							"type": "integer",
+							"description": "Max air control acceleration while falling"
+						},
+						{
+							"name": "swimming",
+							"type": "integer",
+							"description": "Max acceleration while swimming underwater"
+						},
+						{
+							"name": "swimming_surface",
+							"type": "integer",
+							"description": "Max acceleration while swimming on the surface"
+						},
+						{
+							"name": "flying",
+							"type": "integer",
+							"description": "Max acceleration while flying"
+						}
+					]
 				}
 			],
 			"efficiency": "fast"
+		},
+		{
+			"authority": "server",
+			"name": "SetAccelerationSettings",
+			"category": "Movement",
+			"description": "Sets the Movement Max Acceleration of this Character",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
+			"parameters": [
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetAccelerationSettings returns",
+					"table_properties": [
+						{
+							"name": "walking",
+							"type": "integer",
+							"description": "Max acceleration while walking"
+						},
+						{
+							"name": "parachuting",
+							"type": "integer",
+							"description": "Max acceleration while parachuting"
+						},
+						{
+							"name": "skydiving",
+							"type": "integer",
+							"description": "Max acceleration while skydiving"
+						},
+						{
+							"name": "falling",
+							"type": "integer",
+							"description": "Max air control acceleration while falling"
+						},
+						{
+							"name": "swimming",
+							"type": "integer",
+							"description": "Max acceleration while swimming underwater"
+						},
+						{
+							"name": "swimming_surface",
+							"type": "integer",
+							"description": "Max acceleration while swimming on the surface"
+						},
+						{
+							"name": "flying",
+							"type": "integer",
+							"description": "Max acceleration while flying"
+						}
+					]
+				}
+			]
 		},
 		{
 			"authority": "server",
@@ -724,9 +795,75 @@
 		},
 		{
 			"authority": "both",
+			"name": "GetPhysicalAnimationSettings",
+			"category": "Physics",
+			"description": "Gets the physical animation settings of a bone",
+			"description_details": "Returns every setting, with the same keys SetPhysicalAnimationSettings takes, so it can be changed and passed back to SetPhysicalAnimationSettings",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "bone",
+					"description": "The body we will be driving"
+				}
+			],
+			"return": [
+				{
+					"type": "table?",
+					"name": "settings",
+					"description": "Every setting, or nil if none was set",
+					"table_properties": [
+						{
+							"name": "include_self",
+							"type": "boolean",
+							"description": "Whether to modify the given body"
+						},
+						{
+							"name": "is_local_simulation",
+							"type": "boolean",
+							"description": "Whether the drive targets are in world space or local"
+						},
+						{
+							"name": "orientation_strength",
+							"type": "float",
+							"description": "The strength used to correct orientation error"
+						},
+						{
+							"name": "angular_velocity_strength",
+							"type": "float",
+							"description": "The strength used to correct angular velocity error"
+						},
+						{
+							"name": "position_strength",
+							"type": "float",
+							"description": "The strength used to correct linear position error. Only used for non-local simulation"
+						},
+						{
+							"name": "velocity_strength",
+							"type": "float",
+							"description": "The strength used to correct linear velocity error. Only used for non-local simulation"
+						},
+						{
+							"name": "max_linear_force",
+							"type": "float",
+							"description": "The max force used to correct linear errors"
+						},
+						{
+							"name": "max_angular_force",
+							"type": "float",
+							"description": "The max force used to correct angular errors"
+						}
+					]
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"authority": "both",
 			"name": "SetPhysicalAnimationSettings",
 			"category": "Physics",
 			"description": "Applies the physical animation settings to the body given",
+			"last_compatibility_version": "1.177",
+			"efficiency": "moderate",
 			"parameters": [
 				{
 					"type": "string",
@@ -734,53 +871,53 @@
 					"description": "The body we will be driving"
 				},
 				{
-					"type": "boolean",
-					"name": "include_self",
-					"description": "Whether to modify the given body"
-				},
-				{
-					"type": "boolean",
-					"name": "is_local_simulation",
-					"description": "Whether the drive targets are in world space or local"
-				},
-				{
-					"type": "float",
-					"name": "orientation_strength",
-					"default": "0",
-					"description": "The strength used to correct orientation error"
-				},
-				{
-					"type": "float",
-					"name": "angular_velocity_strength",
-					"default": "0",
-					"description": "The strength used to correct angular velocity error"
-				},
-				{
-					"type": "float",
-					"name": "position_strength",
-					"default": "0",
-					"description": "The strength used to correct linear position error. Only used for non-local simulation"
-				},
-				{
-					"type": "float",
-					"name": "velocity_strength",
-					"default": "0",
-					"description": "The strength used to correct linear velocity error. Only used for non-local simulation"
-				},
-				{
-					"type": "float",
-					"name": "max_linear_force",
-					"default": "0",
-					"description": "The max force used to correct linear errors"
-				},
-				{
-					"type": "float",
-					"name": "max_angular_force",
-					"default": "0",
-					"description": "The max force used to correct angular errors"
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetPhysicalAnimationSettings returns",
+					"table_properties": [
+						{
+							"name": "include_self",
+							"type": "boolean",
+							"description": "Whether to modify the given body"
+						},
+						{
+							"name": "is_local_simulation",
+							"type": "boolean",
+							"description": "Whether the drive targets are in world space or local"
+						},
+						{
+							"name": "orientation_strength",
+							"type": "float",
+							"description": "The strength used to correct orientation error"
+						},
+						{
+							"name": "angular_velocity_strength",
+							"type": "float",
+							"description": "The strength used to correct angular velocity error"
+						},
+						{
+							"name": "position_strength",
+							"type": "float",
+							"description": "The strength used to correct linear position error. Only used for non-local simulation"
+						},
+						{
+							"name": "velocity_strength",
+							"type": "float",
+							"description": "The strength used to correct linear velocity error. Only used for non-local simulation"
+						},
+						{
+							"name": "max_linear_force",
+							"type": "float",
+							"description": "The max force used to correct linear errors"
+						},
+						{
+							"name": "max_angular_force",
+							"type": "float",
+							"description": "The max force used to correct angular errors"
+						}
+					]
 				}
-			],
-			"efficiency": "moderate"
+			]
 		},
 		{
 			"authority": "both",

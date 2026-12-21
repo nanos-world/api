@@ -15,7 +15,13 @@
 			"category": "Attachments",
 			"description": "Attaches a Skeletal Mesh as master pose to this entity",
 			"description_details": "Spawns and attaches a SkeletalMesh to this entity, the SkeletalMesh must have the same skeleton used by this Actor's mesh, and will follow all animations from it. The client loads the mesh in the background if it is not cached. You can use its ID immediately to customize, replace or remove it. <code>GetSocketTransform</code> returns <code>nil</code> until the attachment is ready",
-			"last_compatibility_version": "1.144",
+			"last_compatibility_version": "1.177",
+			"relations": {
+				"functions": [
+					"RemoveSkeletalMeshAttached"
+				]
+			},
+			"efficiency": "slow",
 			"parameters": [
 				{
 					"type": "string",
@@ -34,48 +40,50 @@
 					"description": "Bone socket to attach to"
 				},
 				{
-					"type": "Vector",
-					"name": "relative_location",
-					"default": "Vector(0, 0, 0)",
-					"description": "Relative location"
-				},
-				{
-					"type": "Rotator",
-					"name": "relative_rotation",
-					"default": "Rotator(0, 0, 0)",
-					"description": "Relative rotation"
-				},
-				{
-					"type": "boolean",
-					"name": "use_parent_bounds",
-					"description": "If true, this component uses its parents bounds when attached. This can be a significant optimization with many components attached together",
-					"default": "true"
-				},
-				{
-					"type": "boolean",
-					"name": "use_base_leader_pose_component",
-					"description": "If true, this component will use the base leader pose component for copying its animation",
-					"default": "true"
-				},
-				{
-					"type": "AnimationPath",
-					"name": "animation_path",
-					"description": "Path to Animation asset to play on the Skeletal Mesh attached",
-					"default": ""
-				},
-				{
-					"type": "string",
-					"name": "attachable_id",
-					"description": "Optionally attaches this to another attached skeletal mesh (instead of attaching to the root component)",
-					"default": ""
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "relative_location",
+							"type": "Vector",
+							"default": "Vector(0, 0, 0)",
+							"description": "Relative location"
+						},
+						{
+							"name": "relative_rotation",
+							"type": "Rotator",
+							"default": "Rotator(0, 0, 0)",
+							"description": "Relative rotation"
+						},
+						{
+							"name": "use_parent_bounds",
+							"type": "boolean",
+							"default": "true",
+							"description": "If true, this component uses its parents bounds when attached. This can be a significant optimization with many components attached together"
+						},
+						{
+							"name": "use_base_leader_pose_component",
+							"type": "boolean",
+							"default": "true",
+							"description": "If true, this component will use the base leader pose component for copying its animation"
+						},
+						{
+							"name": "animation_path",
+							"type": "AnimationPath",
+							"default": "",
+							"description": "Path to Animation asset to play on the Skeletal Mesh attached"
+						},
+						{
+							"name": "attachable_id",
+							"type": "string",
+							"default": "",
+							"description": "Optionally attaches this to another attached skeletal mesh (instead of attaching to the root component)"
+						}
+					]
 				}
-			],
-			"relations": {
-				"functions": [
-					"RemoveSkeletalMeshAttached"
-				]
-			},
-			"efficiency": "slow"
+			]
 		},
 		{
 			"authority": "both",
@@ -83,6 +91,14 @@
 			"category": "Attachments",
 			"description": "Attaches a Static Mesh to this entity",
 			"description_details": "Spawns and attaches a StaticMesh to this Vehicle in a Socket with a relative location and rotation. The client loads the mesh in the background if it is not cached. You can use its ID immediately to customize, replace or remove it. <code>GetSocketTransform</code> returns <code>nil</code> until the attachment is ready",
+			"last_compatibility_version": "1.177",
+			"relations": {
+				"functions": [
+					"SetStaticMeshAttachedTransform",
+					"RemoveStaticMeshAttached"
+				]
+			},
+			"efficiency": "slow",
 			"parameters": [
 				{
 					"type": "string",
@@ -101,37 +117,38 @@
 					"description": "Bone socket to attach to"
 				},
 				{
-					"type": "Vector",
-					"name": "relative_location",
-					"default": "Vector(0, 0, 0)",
-					"description": "Relative location"
-				},
-				{
-					"type": "Rotator",
-					"name": "relative_rotation",
-					"default": "Rotator(0, 0, 0)",
-					"description": "Relative rotation"
-				},
-				{
-					"type": "boolean",
-					"name": "use_parent_bounds",
-					"description": "If true, this component uses its parents bounds when attached. This can be a significant optimization with many components attached together",
-					"default": "true"
-				},
-				{
-					"type": "string",
-					"name": "attachable_id",
-					"description": "Optionally attaches this to another attached static mesh (instead of attaching to the root component)",
-					"default": ""
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "relative_location",
+							"type": "Vector",
+							"default": "Vector(0, 0, 0)",
+							"description": "Relative location"
+						},
+						{
+							"name": "relative_rotation",
+							"type": "Rotator",
+							"default": "Rotator(0, 0, 0)",
+							"description": "Relative rotation"
+						},
+						{
+							"name": "use_parent_bounds",
+							"type": "boolean",
+							"default": "true",
+							"description": "If true, this component uses its parents bounds when attached. This can be a significant optimization with many components attached together"
+						},
+						{
+							"name": "attachable_id",
+							"type": "string",
+							"default": "",
+							"description": "Optionally attaches this to another attached static mesh (instead of attaching to the root component)"
+						}
+					]
 				}
-			],
-			"relations": {
-				"functions": [
-					"SetStaticMeshAttachedTransform",
-					"RemoveStaticMeshAttached"
-				]
-			},
-			"efficiency": "slow"
+			]
 		},
 		{
 			"authority": "both",
@@ -309,10 +326,61 @@
 		},
 		{
 			"authority": "server",
+			"name": "GetDoor",
+			"category": "Passengers",
+			"description": "Gets the door settings of a seat",
+			"description_details": "Returns every setting, with the same keys SetDoor takes, so it can be changed and passed back to SetDoor",
+			"parameters": [
+				{
+					"type": "integer",
+					"name": "seat_index",
+					"description": "Index of the seat, 0 is the driver"
+				}
+			],
+			"return": [
+				{
+					"type": "table?",
+					"name": "settings",
+					"description": "Every setting, or nil if none was set",
+					"table_properties": [
+						{
+							"name": "offset_location",
+							"type": "Vector",
+							"description": "Location of the door trigger relative to the vehicle"
+						},
+						{
+							"name": "seat_location",
+							"type": "Vector",
+							"description": "Location of the seat relative to the vehicle"
+						},
+						{
+							"name": "seat_rotation",
+							"type": "Rotator",
+							"description": "Rotation of the seat relative to the vehicle"
+						},
+						{
+							"name": "trigger_radius",
+							"type": "integer",
+							"description": "Radius of the trigger used to enter through this door"
+						},
+						{
+							"name": "leave_lateral_offset",
+							"type": "integer",
+							"description": "It's where the Character will be ejected when leaving it (e.g. -150 for left door or 150 for right door)"
+						}
+					]
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"authority": "server",
 			"name": "SetDoor",
 			"category": "Passengers",
 			"description": "Adds a Door to the Vehicle",
 			"description_details": "Adds a Door at offset_location from root which will pose the Character at seat_location with seat_rotation rotation",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
 			"parameters": [
 				{
 					"type": "integer",
@@ -320,38 +388,46 @@
 					"description": "Index of the seat, 0 is the driver"
 				},
 				{
-					"type": "Vector",
-					"name": "offset_location",
-					"description": "Location of the door trigger relative to the vehicle"
-				},
-				{
-					"type": "Vector",
-					"name": "seat_location",
-					"description": "Location of the seat relative to the vehicle"
-				},
-				{
-					"type": "Rotator",
-					"name": "seat_rotation",
-					"description": "Rotation of the seat relative to the vehicle"
-				},
-				{
-					"type": "integer",
-					"name": "trigger_radius",
-					"description": "Radius of the trigger used to enter through this door"
-				},
-				{
-					"type": "integer",
-					"name": "leave_lateral_offset",
-					"description": "It's where the Character will be ejected when leaving it (e.g. -150 for left door or 150 for right door)"
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetDoor returns",
+					"table_properties": [
+						{
+							"name": "offset_location",
+							"type": "Vector",
+							"description": "Location of the door trigger relative to the vehicle"
+						},
+						{
+							"name": "seat_location",
+							"type": "Vector",
+							"description": "Location of the seat relative to the vehicle"
+						},
+						{
+							"name": "seat_rotation",
+							"type": "Rotator",
+							"description": "Rotation of the seat relative to the vehicle"
+						},
+						{
+							"name": "trigger_radius",
+							"type": "integer",
+							"description": "Radius of the trigger used to enter through this door"
+						},
+						{
+							"name": "leave_lateral_offset",
+							"type": "integer",
+							"description": "It's where the Character will be ejected when leaving it (e.g. -150 for left door or 150 for right door)"
+						}
+					]
 				}
-			],
-			"efficiency": "fast"
+			]
 		},
 		{
 			"authority": "both",
 			"name": "PlayAnimation",
 			"category": "Animation",
 			"description": "Plays an Animation on this Vehicle",
+			"last_compatibility_version": "1.177",
+			"efficiency": "moderate",
 			"parameters": [
 				{
 					"type": "AnimationPath",
@@ -365,37 +441,44 @@
 					"description": "The Animation Slot to play it on"
 				},
 				{
-					"type": "boolean",
-					"name": "loop_indefinitely",
-					"default": "false",
-					"description": "This parameter is only used if the Vehicle has an Animation Blueprint"
-				},
-				{
-					"type": "float",
-					"name": "blend_in_time",
-					"default": "0.25",
-					"description": "This parameter is only used if the Vehicle has an Animation Blueprint"
-				},
-				{
-					"type": "float",
-					"name": "blend_out_time",
-					"default": "0.25",
-					"description": "This parameter is only used if the Vehicle has an Animation Blueprint"
-				},
-				{
-					"type": "float",
-					"name": "play_rate",
-					"default": "1.0",
-					"description": "This parameter is only used if the Vehicle has an Animation Blueprint"
-				},
-				{
-					"type": "boolean",
-					"name": "stop_all_montages",
-					"default": "false",
-					"description": "Stops all running Montages from the same Group. This parameter is only used if the Vehicle has an Animation Blueprint"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "loop_indefinitely",
+							"type": "boolean",
+							"default": "false",
+							"description": "This parameter is only used if the Vehicle has an Animation Blueprint"
+						},
+						{
+							"name": "blend_in_time",
+							"type": "float",
+							"default": "0.25",
+							"description": "This parameter is only used if the Vehicle has an Animation Blueprint"
+						},
+						{
+							"name": "blend_out_time",
+							"type": "float",
+							"default": "0.25",
+							"description": "This parameter is only used if the Vehicle has an Animation Blueprint"
+						},
+						{
+							"name": "play_rate",
+							"type": "float",
+							"default": "1.0",
+							"description": "This parameter is only used if the Vehicle has an Animation Blueprint"
+						},
+						{
+							"name": "stop_all_montages",
+							"type": "boolean",
+							"default": "false",
+							"description": "Stops all running Montages from the same Group. This parameter is only used if the Vehicle has an Animation Blueprint"
+						}
+					]
 				}
-			],
-			"efficiency": "moderate"
+			]
 		},
 		{
 			"authority": "both",

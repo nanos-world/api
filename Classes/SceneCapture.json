@@ -23,40 +23,48 @@
 					"description": "Rotation"
 				},
 				{
-					"type": "integer",
-					"name": "width",
-					"default": "128",
-					"description": "Width of the generated Texture (max is 4096)"
-				},
-				{
-					"type": "integer",
-					"name": "height",
-					"default": "128",
-					"description": "Height of the generated Texture (max is 4096)"
-				},
-				{
-					"type": "float",
-					"name": "render_rate",
-					"default": "0.033",
-					"description": "Render Rate (how frequent is the capture) - pass it -1 to disable auto-rendering, 0 to capture every frame"
-				},
-				{
-					"type": "float",
-					"name": "view_distance",
-					"default": "5000",
-					"description": "Maximum distance of capturing"
-				},
-				{
-					"type": "float",
-					"name": "fov_angle",
-					"default": "90",
-					"description": "FOV"
-				},
-				{
-					"type": "boolean",
-					"name": "enable_distance_optimization",
-					"default": "true",
-					"description": "Reduces the rendering frequency if the entities with this Material are too far or not visible. Disable it to always render at the render_rate"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "width",
+							"type": "integer",
+							"default": "128",
+							"description": "Width of the generated Texture (max is 4096)"
+						},
+						{
+							"name": "height",
+							"type": "integer",
+							"default": "128",
+							"description": "Height of the generated Texture (max is 4096)"
+						},
+						{
+							"name": "render_rate",
+							"type": "float",
+							"default": "0.033",
+							"description": "Render Rate (how frequent is the capture) - pass it -1 to disable auto-rendering, 0 to capture every frame"
+						},
+						{
+							"name": "view_distance",
+							"type": "float",
+							"default": "5000",
+							"description": "Maximum distance of capturing"
+						},
+						{
+							"name": "fov_angle",
+							"type": "float",
+							"default": "90",
+							"description": "FOV"
+						},
+						{
+							"name": "enable_distance_optimization",
+							"type": "boolean",
+							"default": "true",
+							"description": "Reduces the rendering frequency if the entities with this Material are too far or not visible. Disable it to always render at the render_rate"
+						}
+					]
 				}
 			]
 		}

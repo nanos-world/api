@@ -27,46 +27,54 @@
 					"description": "The text to display"
 				},
 				{
-					"type": "float",
-					"name": "word_size",
-					"default": "26",
-					"description": "Text size"
-				},
-				{
-					"type": "Color",
-					"name": "color",
-					"default": "Color.WHITE",
-					"description": "Color of the text"
-				},
-				{
-					"type": "TextRenderRenderingType",
-					"name": "rendering_type",
-					"description": "To make it unlit, always face the camera or always visible through walls",
-					"default": "TextRenderRenderingType.Lit"
-				},
-				{
-					"type": "TextRenderHorizontalAlignment",
-					"name": "horizontal_alignment",
-					"default": "TextRenderHorizontalAlignment.Center",
-					"description": "Horizontal alignment of the text"
-				},
-				{
-					"type": "TextRenderVerticalAlignment",
-					"name": "vertical_alignment",
-					"default": "TextRenderVerticalAlignment.Center",
-					"description": "Vertical alignment of the text"
-				},
-				{
-					"type": "string",
-					"name": "font_asset",
-					"description": "The font asset to use for the text. Note the font must be an offline cached, distance field font",
-					"default": ""
-				},
-				{
-					"type": "boolean",
-					"name": "cast_shadow",
-					"description": "Controls whether it should cast shadow or not",
-					"default": "false"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "word_size",
+							"type": "float",
+							"default": "26",
+							"description": "Text size"
+						},
+						{
+							"name": "color",
+							"type": "Color",
+							"default": "Color.WHITE",
+							"description": "Color of the text"
+						},
+						{
+							"name": "rendering_type",
+							"type": "TextRenderRenderingType",
+							"default": "TextRenderRenderingType.Lit",
+							"description": "To make it unlit, always face the camera or always visible through walls"
+						},
+						{
+							"name": "horizontal_alignment",
+							"type": "TextRenderHorizontalAlignment",
+							"default": "TextRenderHorizontalAlignment.Center",
+							"description": "Horizontal alignment of the text"
+						},
+						{
+							"name": "vertical_alignment",
+							"type": "TextRenderVerticalAlignment",
+							"default": "TextRenderVerticalAlignment.Center",
+							"description": "Vertical alignment of the text"
+						},
+						{
+							"name": "font_asset",
+							"type": "string",
+							"default": "",
+							"description": "The font asset to use for the text. Note the font must be an offline cached, distance field font"
+						},
+						{
+							"name": "cast_shadow",
+							"type": "boolean",
+							"default": "false",
+							"description": "Controls whether it should cast shadow or not"
+						}
+					]
 				}
 			]
 		}

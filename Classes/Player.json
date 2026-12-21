@@ -108,6 +108,8 @@
 			"category": "Camera",
 			"description": "Does a camera fade to/from a solid color",
 			"description_details": "Animates automatically",
+			"last_compatibility_version": "1.177",
+			"efficiency": "moderate",
 			"parameters": [
 				{
 					"name": "from_alpha",
@@ -130,19 +132,26 @@
 					"description": "Color to fade to/from"
 				},
 				{
-					"name": "should_fade_audio",
-					"type": "boolean",
-					"description": "True to fade audio volume along with the alpha of the solid color",
-					"default": "false"
-				},
-				{
-					"name": "hold_when_finished",
-					"type": "boolean",
-					"description": "True for fade to hold at the ToAlpha until explicitly stopped (e.g. with StopCameraFade)",
-					"default": "false"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "should_fade_audio",
+							"type": "boolean",
+							"default": "false",
+							"description": "True to fade audio volume along with the alpha of the solid color"
+						},
+						{
+							"name": "hold_when_finished",
+							"type": "boolean",
+							"default": "false",
+							"description": "True for fade to hold at the ToAlpha until explicitly stopped (e.g. with StopCameraFade)"
+						}
+					]
 				}
-			],
-			"efficiency": "moderate"
+			]
 		},
 		{
 			"authority": "both",

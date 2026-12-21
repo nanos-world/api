@@ -513,10 +513,26 @@
 					"type": "table[]",
 					"description": "The banned players",
 					"table_properties": [
-						{ "name": "steam_id", "type": "string", "description": "Steam ID (SteamID64)" },
-						{ "name": "name", "type": "string", "description": "Player name when banned, informative only" },
-						{ "name": "reason", "type": "string", "description": "Ban reason" },
-						{ "name": "banned_at", "type": "string", "description": "UTC date of the ban (e.g. 2026-11-20T15:04:05Z), empty if unknown" }
+						{
+							"name": "steam_id",
+							"type": "string",
+							"description": "Steam ID (SteamID64)"
+						},
+						{
+							"name": "name",
+							"type": "string",
+							"description": "Player name when banned, informative only"
+						},
+						{
+							"name": "reason",
+							"type": "string",
+							"description": "Ban reason"
+						},
+						{
+							"name": "banned_at",
+							"type": "string",
+							"description": "UTC date of the ban (e.g. 2026-11-20T15:04:05Z), empty if unknown"
+						}
 					]
 				}
 			],
@@ -595,10 +611,26 @@
 					"type": "table[]",
 					"description": "The held players",
 					"table_properties": [
-						{ "name": "steam_id", "type": "string", "description": "Steam ID (SteamID64)" },
-						{ "name": "account_id", "type": "string", "description": "nanos world account ID" },
-						{ "name": "name", "type": "string", "description": "Player name" },
-						{ "name": "ip", "type": "string", "description": "IP of the player" }
+						{
+							"name": "steam_id",
+							"type": "string",
+							"description": "Steam ID (SteamID64)"
+						},
+						{
+							"name": "account_id",
+							"type": "string",
+							"description": "nanos world account ID"
+						},
+						{
+							"name": "name",
+							"type": "string",
+							"description": "Player name"
+						},
+						{
+							"name": "ip",
+							"type": "string",
+							"description": "IP of the player"
+						}
 					]
 				}
 			],

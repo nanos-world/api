@@ -27,28 +27,36 @@
 					"description": "Size of the Trigger. If using <code>TriggerType.Sphere</code> it is treated as radius, otherwise as Vector extent"
 				},
 				{
-					"type": "TriggerType",
-					"name": "trigger_type",
-					"default": "TriggerType.Sphere",
-					"description": "Shape of the Trigger, sphere or box"
-				},
-				{
-					"type": "boolean",
-					"name": "is_visible",
-					"default": "false",
-					"description": "Useful for debugging"
-				},
-				{
-					"type": "Color",
-					"name": "color",
-					"default": "Color.RED",
-					"description": "Color to paint the Trigger bounds - if Visible"
-				},
-				{
-					"type": "string[]",
-					"name": "overlap_only_classes",
-					"default": "{}",
-					"description": "Filter Trigger to only overlap specific Classes. Leave it empty for all Classes"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "trigger_type",
+							"type": "TriggerType",
+							"default": "TriggerType.Sphere",
+							"description": "Shape of the Trigger, sphere or box"
+						},
+						{
+							"name": "is_visible",
+							"type": "boolean",
+							"default": "false",
+							"description": "Useful for debugging"
+						},
+						{
+							"name": "color",
+							"type": "Color",
+							"default": "Color.TRANSPARENT",
+							"description": "Color to paint the Trigger bounds - if Visible"
+						},
+						{
+							"name": "overlap_only_classes",
+							"type": "string[]",
+							"default": "{}",
+							"description": "Filter Trigger to only overlap specific Classes. Leave it empty for all Classes"
+						}
+					]
 				}
 			]
 		}

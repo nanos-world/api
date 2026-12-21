@@ -67,77 +67,95 @@
 			"authority": "client",
 			"name": "SetExposure",
 			"description": "Set Post Process Exposure Settings",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
 			"parameters": [
 				{
-					"type": "float",
-					"name": "exposure_compensation",
-					"default": "1",
-					"description": "Exposure bias, in EV"
-				},
-				{
-					"type": "float",
-					"name": "min_ev100",
-					"default": "-10",
-					"description": "Min auto exposure brightness, in EV100"
-				},
-				{
-					"type": "float",
-					"name": "max_ev100",
-					"default": "20",
-					"description": "Max auto exposure brightness, in EV100"
-				},
-				{
-					"type": "float",
-					"name": "low_percent",
-					"default": "10",
-					"description": "Histogram low percentage used by auto exposure"
-				},
-				{
-					"type": "float",
-					"name": "high_percent",
-					"default": "90",
-					"description": "Histogram high percentage used by auto exposure"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "exposure_compensation",
+							"type": "float",
+							"default": "1",
+							"description": "Exposure bias, in EV"
+						},
+						{
+							"name": "min_ev100",
+							"type": "float",
+							"default": "-10",
+							"description": "Min auto exposure brightness, in EV100"
+						},
+						{
+							"name": "max_ev100",
+							"type": "float",
+							"default": "20",
+							"description": "Max auto exposure brightness, in EV100"
+						},
+						{
+							"name": "low_percent",
+							"type": "float",
+							"default": "10",
+							"description": "Histogram low percentage used by auto exposure"
+						},
+						{
+							"name": "high_percent",
+							"type": "float",
+							"default": "90",
+							"description": "Histogram high percentage used by auto exposure"
+						}
+					]
 				}
-			],
-			"efficiency": "fast"
+			]
 		},
 		{
 			"authority": "client",
 			"name": "SetFilm",
 			"description": "Set Post Process Film Settings",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
 			"parameters": [
 				{
-					"type": "float",
-					"name": "slope",
-					"default": "0.8",
-					"description": "Steepness of the tonemapper S-curve"
-				},
-				{
-					"type": "float",
-					"name": "toe",
-					"default": "0.55",
-					"description": "Adjusts the dark tones"
-				},
-				{
-					"type": "float",
-					"name": "shoulder",
-					"default": "0.26",
-					"description": "Adjusts the bright tones"
-				},
-				{
-					"type": "float",
-					"name": "black_clip",
-					"default": "0",
-					"description": "Where the dark tones clip"
-				},
-				{
-					"type": "float",
-					"name": "white_clip",
-					"default": "0.3",
-					"description": "Where the bright tones clip"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "slope",
+							"type": "float",
+							"default": "0.8",
+							"description": "Steepness of the tonemapper S-curve"
+						},
+						{
+							"name": "toe",
+							"type": "float",
+							"default": "0.55",
+							"description": "Adjusts the dark tones"
+						},
+						{
+							"name": "shoulder",
+							"type": "float",
+							"default": "0.26",
+							"description": "Adjusts the bright tones"
+						},
+						{
+							"name": "black_clip",
+							"type": "float",
+							"default": "0",
+							"description": "Where the dark tones clip"
+						},
+						{
+							"name": "white_clip",
+							"type": "float",
+							"default": "0.3",
+							"description": "Where the bright tones clip"
+						}
+					]
 				}
-			],
-			"efficiency": "fast"
+			]
 		},
 		{
 			"authority": "client",

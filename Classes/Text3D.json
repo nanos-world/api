@@ -28,28 +28,36 @@
 					"description": "The text to display"
 				},
 				{
-					"type": "Vector",
-					"name": "scale",
-					"default": "Vector(1, 1, 1)",
-					"description": "Scale of the text"
-				},
-				{
-					"type": "Color",
-					"name": "color",
-					"default": "Color(1, 1, 1, 1)",
-					"description": "Color of the text"
-				},
-				{
-					"type": "FontType",
-					"name": "font_type",
-					"default": "FontType.Roboto",
-					"description": "Font to use"
-				},
-				{
-					"type": "Text3DAlignCamera",
-					"name": "align_camera",
-					"default": "Text3DAlignCamera.Unaligned",
-					"description": "Whether and how the text rotates to face the camera"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "scale",
+							"type": "Vector",
+							"default": "Vector(1, 1, 1)",
+							"description": "Scale of the text"
+						},
+						{
+							"name": "color",
+							"type": "Color",
+							"default": "Color(1, 1, 1, 1)",
+							"description": "Color of the text"
+						},
+						{
+							"name": "font_type",
+							"type": "FontType",
+							"default": "FontType.Roboto",
+							"description": "Font to use"
+						},
+						{
+							"name": "align_camera",
+							"type": "Text3DAlignCamera",
+							"default": "Text3DAlignCamera.Unaligned",
+							"description": "Whether and how the text rotates to face the camera"
+						}
+					]
 				}
 			]
 		}
@@ -69,42 +77,86 @@
 			"efficiency": "fast"
 		},
 		{
-			"name": "SetGlyphSettings",
 			"authority": "both",
-			"description": "Sets the Glyph representation settings to generate the 3D Mesh for this text render",
-			"parameters": [
+			"name": "GetGlyphSettings",
+			"description": "Gets the glyph settings",
+			"description_details": "Returns every setting, with the same keys SetGlyphSettings takes, so it can be changed and passed back to SetGlyphSettings",
+			"return": [
 				{
-					"type": "float",
-					"name": "extrude",
-					"default": "0",
-					"description": "Depth of the 3D letters"
-				},
-				{
-					"type": "float",
-					"name": "level",
-					"default": "0",
-					"description": "Size of the bevel"
-				},
-				{
-					"type": "Text3DBevelType",
-					"name": "bevel_type",
-					"default": "Text3DBevelType.Convex",
-					"description": "Shape of the bevel"
-				},
-				{
-					"type": "integer",
-					"name": "bevel_segments",
-					"default": "8",
-					"description": "Number of segments of the bevel, more looks smoother"
-				},
-				{
-					"type": "boolean",
-					"name": "outline",
-					"default": "false",
-					"description": "Whether to only generate the outline of the letters"
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "extrude",
+							"type": "float",
+							"description": "Depth of the 3D letters"
+						},
+						{
+							"name": "level",
+							"type": "float",
+							"description": "Size of the bevel"
+						},
+						{
+							"name": "bevel_type",
+							"type": "Text3DBevelType",
+							"description": "Shape of the bevel"
+						},
+						{
+							"name": "bevel_segments",
+							"type": "integer",
+							"description": "Number of segments of the bevel, more looks smoother"
+						},
+						{
+							"name": "outline",
+							"type": "boolean",
+							"description": "Whether to only generate the outline of the letters"
+						}
+					]
 				}
 			],
 			"efficiency": "fast"
+		},
+		{
+			"name": "SetGlyphSettings",
+			"authority": "both",
+			"description": "Sets the Glyph representation settings to generate the 3D Mesh for this text render",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
+			"parameters": [
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetGlyphSettings returns",
+					"table_properties": [
+						{
+							"name": "extrude",
+							"type": "float",
+							"description": "Depth of the 3D letters"
+						},
+						{
+							"name": "level",
+							"type": "float",
+							"description": "Size of the bevel"
+						},
+						{
+							"name": "bevel_type",
+							"type": "Text3DBevelType",
+							"description": "Shape of the bevel"
+						},
+						{
+							"name": "bevel_segments",
+							"type": "integer",
+							"description": "Number of segments of the bevel, more looks smoother"
+						},
+						{
+							"name": "outline",
+							"type": "boolean",
+							"description": "Whether to only generate the outline of the letters"
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "SetMaxSize",
@@ -146,42 +198,86 @@
 			"efficiency": "moderate"
 		},
 		{
-			"name": "SetTextSettings",
 			"authority": "both",
-			"description": "Sets the Text & Font settings for this text render",
-			"parameters": [
+			"name": "GetTextSettings",
+			"description": "Gets the text settings",
+			"description_details": "Returns every setting, with the same keys SetTextSettings takes, so it can be changed and passed back to SetTextSettings",
+			"return": [
 				{
-					"type": "float",
-					"name": "kerning",
-					"default": "0",
-					"description": "Extra spacing between characters"
-				},
-				{
-					"type": "float",
-					"name": "line_spacing",
-					"default": "0",
-					"description": "Extra spacing between lines"
-				},
-				{
-					"type": "float",
-					"name": "word_spacing",
-					"default": "0",
-					"description": "Extra spacing between words"
-				},
-				{
-					"type": "Text3DHorizontalAlignment",
-					"name": "horizontal_alignment",
-					"default": "Text3DHorizontalAlignment.Center",
-					"description": "Horizontal alignment of the text"
-				},
-				{
-					"type": "Text3DVerticalAlignment",
-					"name": "vertical_alignment",
-					"default": "Text3DVerticalAlignment.Center",
-					"description": "Vertical alignment of the text"
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "kerning",
+							"type": "float",
+							"description": "Extra spacing between characters"
+						},
+						{
+							"name": "line_spacing",
+							"type": "float",
+							"description": "Extra spacing between lines"
+						},
+						{
+							"name": "word_spacing",
+							"type": "float",
+							"description": "Extra spacing between words"
+						},
+						{
+							"name": "horizontal_alignment",
+							"type": "Text3DHorizontalAlignment",
+							"description": "Horizontal alignment of the text"
+						},
+						{
+							"name": "vertical_alignment",
+							"type": "Text3DVerticalAlignment",
+							"description": "Vertical alignment of the text"
+						}
+					]
 				}
 			],
 			"efficiency": "fast"
+		},
+		{
+			"name": "SetTextSettings",
+			"authority": "both",
+			"description": "Sets the Text & Font settings for this text render",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
+			"parameters": [
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetTextSettings returns",
+					"table_properties": [
+						{
+							"name": "kerning",
+							"type": "float",
+							"description": "Extra spacing between characters"
+						},
+						{
+							"name": "line_spacing",
+							"type": "float",
+							"description": "Extra spacing between lines"
+						},
+						{
+							"name": "word_spacing",
+							"type": "float",
+							"description": "Extra spacing between words"
+						},
+						{
+							"name": "horizontal_alignment",
+							"type": "Text3DHorizontalAlignment",
+							"description": "Horizontal alignment of the text"
+						},
+						{
+							"name": "vertical_alignment",
+							"type": "Text3DVerticalAlignment",
+							"description": "Vertical alignment of the text"
+						}
+					]
+				}
+			]
 		}
 	]
 }

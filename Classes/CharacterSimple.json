@@ -30,28 +30,36 @@
 					"description": "The Skeletal or Static Mesh asset"
 				},
 				{
-					"type": "BlueprintPath",
-					"name": "custom_animation_blueprint",
-					"default": "",
-					"description": "Animation Blueprint to drive the Skeletal Mesh animations"
-				},
-				{
-					"type": "CollisionType",
-					"name": "collision_type",
-					"default": "CollisionType.Auto",
-					"description": "Collision profile of this Actor"
-				},
-				{
-					"type": "boolean",
-					"name": "gravity_enabled",
-					"default": "true",
-					"description": "Whether gravity affects this Actor"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "custom_animation_blueprint",
+							"type": "BlueprintPath",
+							"default": "",
+							"description": "Animation Blueprint to drive the Skeletal Mesh animations"
+						},
+						{
+							"name": "collision_type",
+							"type": "CollisionType",
+							"default": "CollisionType.Auto",
+							"description": "Collision profile of this Actor"
+						},
+						{
+							"name": "gravity_enabled",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether gravity affects this Actor"
+						},
+						{
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+						}
+					]
 				}
 			]
 		}
@@ -92,6 +100,8 @@
 			"name": "PlayAnimation",
 			"category": "Animation",
 			"description": "Plays an Animation Montage on this character",
+			"last_compatibility_version": "1.177",
+			"efficiency": "slow",
 			"parameters": [
 				{
 					"type": "AnimationPath",
@@ -105,37 +115,44 @@
 					"description": "The Animation Slot to play it on"
 				},
 				{
-					"type": "boolean",
-					"name": "loop_indefinitely",
-					"default": "false",
-					"description": "Whether to keep looping until stopped"
-				},
-				{
-					"type": "float",
-					"name": "blend_in_time",
-					"default": "0.25",
-					"description": "Seconds to blend into the animation"
-				},
-				{
-					"type": "float",
-					"name": "blend_out_time",
-					"default": "0.25",
-					"description": "Pass it -1 to disable auto blend out and keep the animation running in last pose forever"
-				},
-				{
-					"type": "float",
-					"name": "play_rate",
-					"default": "1.0",
-					"description": "Speed multiplier of the animation"
-				},
-				{
-					"type": "boolean",
-					"name": "stop_all_montages",
-					"default": "false",
-					"description": "Stops all running Montages from the same Group"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "loop_indefinitely",
+							"type": "boolean",
+							"default": "false",
+							"description": "Whether to keep looping until stopped"
+						},
+						{
+							"name": "blend_in_time",
+							"type": "float",
+							"default": "0.25",
+							"description": "Seconds to blend into the animation"
+						},
+						{
+							"name": "blend_out_time",
+							"type": "float",
+							"default": "0.25",
+							"description": "Pass it -1 to disable auto blend out and keep the animation running in last pose forever"
+						},
+						{
+							"name": "play_rate",
+							"type": "float",
+							"default": "1.0",
+							"description": "Speed multiplier of the animation"
+						},
+						{
+							"name": "stop_all_montages",
+							"type": "boolean",
+							"default": "false",
+							"description": "Stops all running Montages from the same Group"
+						}
+					]
 				}
-			],
-			"efficiency": "slow"
+			]
 		},
 		{
 			"authority": "authority",
@@ -153,48 +170,97 @@
 		},
 		{
 			"authority": "both",
-			"name": "SetSpringArmSettings",
+			"name": "GetSpringArmSettings",
 			"category": "Movement",
-			"description": "Sets the Spring Arm Settings of this Character",
-			"parameters": [
+			"description": "Gets the spring arm settings",
+			"description_details": "Returns every setting, with the same keys SetSpringArmSettings takes, so it can be changed and passed back to SetSpringArmSettings",
+			"return": [
 				{
-					"type": "Vector",
-					"name": "relative_location",
-					"default": "Vector(0, 0, -1)",
-					"description": "Pass nil to use default as capsule height * 1.8"
-				},
-				{
-					"type": "float",
-					"name": "target_arm_length",
-					"default": "300.0",
-					"description": "Distance from the camera to the Character, in units"
-				},
-				{
-					"type": "Vector",
-					"name": "socket_offset",
-					"default": "Vector(0, 0, 0)",
-					"description": "Offset of the camera at the end of the arm"
-				},
-				{
-					"type": "boolean",
-					"name": "enable_camera_lag",
-					"default": "true",
-					"description": "Whether the camera smoothly lags behind the Character"
-				},
-				{
-					"type": "float",
-					"name": "camera_lag_speed",
-					"default": "15.0",
-					"description": "How fast the camera catches up when lagging"
-				},
-				{
-					"type": "float",
-					"name": "camera_lag_max_distance",
-					"default": "1.0",
-					"description": "Max distance the camera can lag behind"
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "relative_location",
+							"type": "Vector",
+							"description": "Pass nil to use default as capsule height * 1.8"
+						},
+						{
+							"name": "target_arm_length",
+							"type": "float",
+							"description": "Distance from the camera to the Character, in units"
+						},
+						{
+							"name": "socket_offset",
+							"type": "Vector",
+							"description": "Offset of the camera at the end of the arm"
+						},
+						{
+							"name": "enable_camera_lag",
+							"type": "boolean",
+							"description": "Whether the camera smoothly lags behind the Character"
+						},
+						{
+							"name": "camera_lag_speed",
+							"type": "float",
+							"description": "How fast the camera catches up when lagging"
+						},
+						{
+							"name": "camera_lag_max_distance",
+							"type": "float",
+							"description": "Max distance the camera can lag behind"
+						}
+					]
 				}
 			],
 			"efficiency": "fast"
+		},
+		{
+			"authority": "both",
+			"name": "SetSpringArmSettings",
+			"category": "Movement",
+			"description": "Sets the Spring Arm Settings of this Character",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
+			"parameters": [
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetSpringArmSettings returns",
+					"table_properties": [
+						{
+							"name": "relative_location",
+							"type": "Vector",
+							"description": "Pass nil to use default as capsule height * 1.8"
+						},
+						{
+							"name": "target_arm_length",
+							"type": "float",
+							"description": "Distance from the camera to the Character, in units"
+						},
+						{
+							"name": "socket_offset",
+							"type": "Vector",
+							"description": "Offset of the camera at the end of the arm"
+						},
+						{
+							"name": "enable_camera_lag",
+							"type": "boolean",
+							"description": "Whether the camera smoothly lags behind the Character"
+						},
+						{
+							"name": "camera_lag_speed",
+							"type": "float",
+							"description": "How fast the camera catches up when lagging"
+						},
+						{
+							"name": "camera_lag_max_distance",
+							"type": "float",
+							"description": "Max distance the camera can lag behind"
+						}
+					]
+				}
+			]
 		},
 		{
 			"authority": "authority",

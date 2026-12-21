@@ -15,7 +15,13 @@
 			"category": "Attachments",
 			"description": "Attaches a Skeletal Mesh as master pose to this entity",
 			"description_details": "Spawns and attaches a SkeletalMesh to this entity, the SkeletalMesh must have the same skeleton used by this Actor's mesh, and will follow all animations from it. The client loads the mesh in the background if it is not cached. You can use its ID immediately to customize, replace or remove it. <code>GetSocketTransform</code> returns <code>nil</code> until the attachment is ready",
-			"last_compatibility_version": "1.144",
+			"last_compatibility_version": "1.177",
+			"relations": {
+				"functions": [
+					"RemoveSkeletalMeshAttached"
+				]
+			},
+			"efficiency": "slow",
 			"parameters": [
 				{
 					"type": "string",
@@ -34,48 +40,50 @@
 					"description": "Bone socket to attach to. Pass empty string to attach to the root component (i.e. Capsule). Pass 'root' to attach to the root bone of the main skeletal mesh component"
 				},
 				{
-					"type": "Vector",
-					"name": "relative_location",
-					"default": "Vector(0, 0, 0)",
-					"description": "Relative location"
-				},
-				{
-					"type": "Rotator",
-					"name": "relative_rotation",
-					"default": "Rotator(0, 0, 0)",
-					"description": "Relative rotation"
-				},
-				{
-					"type": "boolean",
-					"name": "use_parent_bounds",
-					"description": "If true, this component uses its parents bounds when attached. This can be a significant optimization with many components attached together",
-					"default": "true"
-				},
-				{
-					"type": "boolean",
-					"name": "use_base_leader_pose_component",
-					"description": "If true, this component will use the base leader pose component for copying its animation",
-					"default": "true"
-				},
-				{
-					"type": "AnimationPath",
-					"name": "animation_path",
-					"description": "Path to Animation asset to play on the Skeletal Mesh attached",
-					"default": ""
-				},
-				{
-					"type": "string",
-					"name": "attachable_id",
-					"description": "Optionally attaches this to another attached skeletal mesh (instead of attaching to the root component)",
-					"default": ""
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "relative_location",
+							"type": "Vector",
+							"default": "Vector(0, 0, 0)",
+							"description": "Relative location"
+						},
+						{
+							"name": "relative_rotation",
+							"type": "Rotator",
+							"default": "Rotator(0, 0, 0)",
+							"description": "Relative rotation"
+						},
+						{
+							"name": "use_parent_bounds",
+							"type": "boolean",
+							"default": "true",
+							"description": "If true, this component uses its parents bounds when attached. This can be a significant optimization with many components attached together"
+						},
+						{
+							"name": "use_base_leader_pose_component",
+							"type": "boolean",
+							"default": "true",
+							"description": "If true, this component will use the base leader pose component for copying its animation"
+						},
+						{
+							"name": "animation_path",
+							"type": "AnimationPath",
+							"default": "",
+							"description": "Path to Animation asset to play on the Skeletal Mesh attached"
+						},
+						{
+							"name": "attachable_id",
+							"type": "string",
+							"default": "",
+							"description": "Optionally attaches this to another attached skeletal mesh (instead of attaching to the root component)"
+						}
+					]
 				}
-			],
-			"relations": {
-				"functions": [
-					"RemoveSkeletalMeshAttached"
-				]
-			},
-			"efficiency": "slow"
+			]
 		},
 		{
 			"authority": "both",
@@ -83,6 +91,14 @@
 			"category": "Attachments",
 			"description": "Attaches a Static Mesh to this entity",
 			"description_details": "Spawns and attaches a StaticMesh to this entity in a Socket with a relative location and rotation. The client loads the mesh in the background if it is not cached. You can use its ID immediately to customize, replace or remove it. <code>GetSocketTransform</code> returns <code>nil</code> until the attachment is ready",
+			"last_compatibility_version": "1.177",
+			"relations": {
+				"functions": [
+					"SetStaticMeshAttachedTransform",
+					"RemoveStaticMeshAttached"
+				]
+			},
+			"efficiency": "slow",
 			"parameters": [
 				{
 					"type": "string",
@@ -101,37 +117,38 @@
 					"description": "Bone socket to attach to"
 				},
 				{
-					"type": "Vector",
-					"name": "relative_location",
-					"default": "Vector(0, 0, 0)",
-					"description": "Relative location"
-				},
-				{
-					"type": "Rotator",
-					"name": "relative_rotation",
-					"default": "Rotator(0, 0, 0)",
-					"description": "Relative rotation"
-				},
-				{
-					"type": "boolean",
-					"name": "use_parent_bounds",
-					"description": "If true, this component uses its parents bounds when attached. This can be a significant optimization with many components attached together",
-					"default": "true"
-				},
-				{
-					"type": "string",
-					"name": "attachable_id",
-					"description": "Optionally attaches this to another attached static mesh (instead of attaching to the root component)",
-					"default": ""
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "relative_location",
+							"type": "Vector",
+							"default": "Vector(0, 0, 0)",
+							"description": "Relative location"
+						},
+						{
+							"name": "relative_rotation",
+							"type": "Rotator",
+							"default": "Rotator(0, 0, 0)",
+							"description": "Relative rotation"
+						},
+						{
+							"name": "use_parent_bounds",
+							"type": "boolean",
+							"default": "true",
+							"description": "If true, this component uses its parents bounds when attached. This can be a significant optimization with many components attached together"
+						},
+						{
+							"name": "attachable_id",
+							"type": "string",
+							"default": "",
+							"description": "Optionally attaches this to another attached static mesh (instead of attaching to the root component)"
+						}
+					]
 				}
-			],
-			"relations": {
-				"functions": [
-					"SetStaticMeshAttachedTransform",
-					"RemoveStaticMeshAttached"
-				]
-			},
-			"efficiency": "slow"
+			]
 		},
 		{
 			"authority": "both",
@@ -382,37 +399,7 @@
 			"category": "Movement",
 			"description": "AI: Makes this Pawn follow another actor",
 			"description_details": "Triggers event <a href='/docs/scripting-reference/classes/base-classes/pawn#event-movecomplete'>MoveComplete</a>",
-			"parameters": [
-				{
-					"type": "Actor",
-					"name": "actor",
-					"description": "Actor to follow"
-				},
-				{
-					"type": "float",
-					"name": "acceptance_radius",
-					"default": "50",
-					"description": "Radius to consider success"
-				},
-				{
-					"type": "boolean",
-					"name": "stop_on_succeed",
-					"default": "false",
-					"description": "Whether to stop when reaching the target"
-				},
-				{
-					"type": "boolean",
-					"name": "stop_on_fail",
-					"default": "false",
-					"description": "Whether to stop when failed to reach the target"
-				},
-				{
-					"type": "float",
-					"name": "update_rate",
-					"default": "0.25",
-					"description": "How often to recalculate the AI path"
-				}
-			],
+			"last_compatibility_version": "1.177",
 			"relations": {
 				"functions": [
 					"StopMovement",
@@ -423,7 +410,46 @@
 					"MoveComplete"
 				]
 			},
-			"efficiency": "fast"
+			"efficiency": "fast",
+			"parameters": [
+				{
+					"type": "Actor",
+					"name": "actor",
+					"description": "Actor to follow"
+				},
+				{
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "acceptance_radius",
+							"type": "float",
+							"default": "50",
+							"description": "Radius to consider success"
+						},
+						{
+							"name": "stop_on_succeed",
+							"type": "boolean",
+							"default": "false",
+							"description": "Whether to stop when reaching the target"
+						},
+						{
+							"name": "stop_on_fail",
+							"type": "boolean",
+							"default": "false",
+							"description": "Whether to stop when failed to reach the target"
+						},
+						{
+							"name": "update_rate",
+							"type": "float",
+							"default": "0.25",
+							"description": "How often to recalculate the AI path"
+						}
+					]
+				}
+			]
 		},
 		{
 			"authority": "authority",
@@ -913,48 +939,97 @@
 		},
 		{
 			"authority": "authority",
-			"name": "SetBrakingSettings",
+			"name": "GetBrakingSettings",
 			"category": "Movement",
-			"description": "Sets the Movement Braking Settings of this Pawn",
-			"parameters": [
+			"description": "Gets the braking settings",
+			"description_details": "Returns every setting, with the same keys SetBrakingSettings takes, so it can be changed and passed back to SetBrakingSettings",
+			"return": [
 				{
-					"type": "float",
-					"name": "ground_friction",
-					"default": "2",
-					"description": "Friction applied when walking on the ground"
-				},
-				{
-					"type": "float",
-					"name": "braking_friction_factor",
-					"default": "2",
-					"description": "Multiplier of the friction applied when braking"
-				},
-				{
-					"type": "integer",
-					"name": "braking_walking",
-					"default": "96",
-					"description": "Deceleration when walking without input"
-				},
-				{
-					"type": "integer",
-					"name": "braking_flying",
-					"default": "3000",
-					"description": "Deceleration when flying without input"
-				},
-				{
-					"type": "integer",
-					"name": "braking_swimming",
-					"default": "10",
-					"description": "Deceleration when swimming without input"
-				},
-				{
-					"type": "integer",
-					"name": "braking_falling",
-					"default": "0",
-					"description": "Horizontal deceleration when falling without input"
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "ground_friction",
+							"type": "float",
+							"description": "Friction applied when walking on the ground"
+						},
+						{
+							"name": "braking_friction_factor",
+							"type": "float",
+							"description": "Multiplier of the friction applied when braking"
+						},
+						{
+							"name": "braking_walking",
+							"type": "integer",
+							"description": "Deceleration when walking without input"
+						},
+						{
+							"name": "braking_flying",
+							"type": "integer",
+							"description": "Deceleration when flying without input"
+						},
+						{
+							"name": "braking_swimming",
+							"type": "integer",
+							"description": "Deceleration when swimming without input"
+						},
+						{
+							"name": "braking_falling",
+							"type": "integer",
+							"description": "Horizontal deceleration when falling without input"
+						}
+					]
 				}
 			],
 			"efficiency": "fast"
+		},
+		{
+			"authority": "authority",
+			"name": "SetBrakingSettings",
+			"category": "Movement",
+			"description": "Sets the Movement Braking Settings of this Pawn",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
+			"parameters": [
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetBrakingSettings returns",
+					"table_properties": [
+						{
+							"name": "ground_friction",
+							"type": "float",
+							"description": "Friction applied when walking on the ground"
+						},
+						{
+							"name": "braking_friction_factor",
+							"type": "float",
+							"description": "Multiplier of the friction applied when braking"
+						},
+						{
+							"name": "braking_walking",
+							"type": "integer",
+							"description": "Deceleration when walking without input"
+						},
+						{
+							"name": "braking_flying",
+							"type": "integer",
+							"description": "Deceleration when flying without input"
+						},
+						{
+							"name": "braking_swimming",
+							"type": "integer",
+							"description": "Deceleration when swimming without input"
+						},
+						{
+							"name": "braking_falling",
+							"type": "integer",
+							"description": "Horizontal deceleration when falling without input"
+						}
+					]
+				}
+			]
 		}
 	],
 	"events": [

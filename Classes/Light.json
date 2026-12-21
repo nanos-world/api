@@ -23,76 +23,84 @@
 					"description": "Relevant only for Rect and Spot LightTypes"
 				},
 				{
-					"type": "Color",
-					"name": "color",
-					"default": "Color(1, 1, 1)",
-					"description": "Color of the light"
-				},
-				{
-					"type": "LightType",
-					"name": "light_type",
-					"default": "LightType.Point",
-					"description": "Point, Spot or Rect"
-				},
-				{
-					"type": "float",
-					"name": "intensity",
-					"default": "30",
-					"description": "Brightness of the light"
-				},
-				{
-					"type": "float",
-					"name": "attenuation_radius",
-					"default": "250",
-					"description": "Distance the light reaches"
-				},
-				{
-					"type": "float",
-					"name": "cone_angle",
-					"default": "44",
-					"description": "Relevant only for Spot LightType"
-				},
-				{
-					"type": "float",
-					"name": "inner_cone_angle_percent",
-					"default": "0",
-					"description": "Inner Cone Angle Percent (Relevant only for Spot LightType) (0-1)"
-				},
-				{
-					"type": "float",
-					"name": "max_draw_distance",
-					"default": "10000",
-					"description": "Max Draw Distance (Good for performance) - 0 for infinite"
-				},
-				{
-					"type": "boolean",
-					"name": "use_inverse_squared_falloff",
-					"default": "true",
-					"description": "Whether to use physically based inverse squared distance falloff, where Attenuation Radius is only clamping the light's contribution. (Spot and Point types only)"
-				},
-				{
-					"type": "boolean",
-					"name": "cast_shadows",
-					"default": "true",
-					"description": "Whether the light casts shadows"
-				},
-				{
-					"type": "boolean",
-					"name": "visible",
-					"default": "true",
-					"description": "Whether the light starts visible"
-				},
-				{
-					"type": "float",
-					"name": "source_radius",
-					"default": "2",
-					"description": "Radius of light source shape. (Spot and Point types only)"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "color",
+							"type": "Color",
+							"default": "Color(1, 1, 1)",
+							"description": "Color of the light"
+						},
+						{
+							"name": "light_type",
+							"type": "LightType",
+							"default": "LightType.Point",
+							"description": "Point, Spot or Rect"
+						},
+						{
+							"name": "intensity",
+							"type": "float",
+							"default": "30",
+							"description": "Brightness of the light"
+						},
+						{
+							"name": "attenuation_radius",
+							"type": "float",
+							"default": "250",
+							"description": "Distance the light reaches"
+						},
+						{
+							"name": "cone_angle",
+							"type": "float",
+							"default": "44",
+							"description": "Relevant only for Spot LightType"
+						},
+						{
+							"name": "inner_cone_angle_percent",
+							"type": "float",
+							"default": "0",
+							"description": "Inner Cone Angle Percent (Relevant only for Spot LightType) (0-1)"
+						},
+						{
+							"name": "max_draw_distance",
+							"type": "float",
+							"default": "10000",
+							"description": "Max Draw Distance (Good for performance), 0 for infinite"
+						},
+						{
+							"name": "use_inverse_squared_falloff",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether to use physically based inverse squared distance falloff, where Attenuation Radius is only clamping the light's contribution (Spot and Point types only)"
+						},
+						{
+							"name": "cast_shadows",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether the light casts shadows"
+						},
+						{
+							"name": "visible",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether the light starts visible"
+						},
+						{
+							"name": "source_radius",
+							"type": "float",
+							"default": "2",
+							"description": "Radius of light source shape (Spot and Point types only)"
+						},
+						{
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass SpawnMode.AfterConstructor or SpawnMode.Manual to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call FinishSpawn() after all"
+						}
+					]
 				}
 			]
 		}

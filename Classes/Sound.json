@@ -9,12 +9,68 @@
 	"network_distribution": "none",
 	"constructors": [
 		{
-			"name": "Default Constructor",
+			"name": "2D Constructor",
+			"description": "Spawns a 2D Sound",
+			"parameters": [
+				{
+					"type": "SoundPath",
+					"name": "asset",
+					"description": "The Sound Asset to load"
+				},
+				{
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "auto_destroy",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether to destroy after finished playing"
+						},
+						{
+							"name": "sound_type",
+							"type": "SoundType",
+							"default": "SoundType.SFX",
+							"description": "Used to apply user's volume settings"
+						},
+						{
+							"name": "volume",
+							"type": "float",
+							"default": "1",
+							"description": "Volume multiplier"
+						},
+						{
+							"name": "pitch",
+							"type": "float",
+							"default": "1",
+							"description": "Pitch multiplier"
+						},
+						{
+							"name": "loop_mode",
+							"type": "SoundLoopMode",
+							"default": "SoundLoopMode.Default",
+							"description": "Whether should force sound to loop"
+						},
+						{
+							"name": "auto_play",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether it should immediately play when loaded"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "3D Constructor",
+			"description": "Spawns a 3D Sound at a location",
 			"parameters": [
 				{
 					"type": "Vector",
 					"name": "location",
-					"description": "Only used if 3D sound"
+					"description": "World location to spawn at"
 				},
 				{
 					"type": "SoundPath",
@@ -22,70 +78,72 @@
 					"description": "The Sound asset or file to load asynchronously. You can attach and configure the Sound immediately. With <code>auto_play</code> enabled, playback starts once the audio is ready"
 				},
 				{
-					"type": "boolean",
-					"name": "is_2d_sound",
-					"default": "false",
-					"description": "Whether to spawn it as 2D or 3D"
-				},
-				{
-					"type": "boolean",
-					"name": "auto_destroy",
-					"default": "true",
-					"description": "Whether to destroy after finished playing"
-				},
-				{
-					"type": "SoundType",
-					"name": "sound_type",
-					"default": "SoundType.SFX",
-					"description": "Used to apply user's volume settings"
-				},
-				{
-					"type": "float",
-					"name": "volume",
-					"default": "1",
-					"description": "Volume multiplier"
-				},
-				{
-					"type": "float",
-					"name": "pitch",
-					"default": "1",
-					"description": "Pitch multiplier"
-				},
-				{
-					"type": "float",
-					"name": "inner_radius",
-					"default": "400",
-					"description": "Only used if 3D sound"
-				},
-				{
-					"type": "float",
-					"name": "falloff_distance",
-					"default": "3600",
-					"description": "Only used if 3D sound"
-				},
-				{
-					"type": "AttenuationFunction",
-					"name": "attenuation_function",
-					"default": "AttenuationFunction.Linear",
-					"description": "Only used if 3D sound"
-				},
-				{
-					"type": "boolean",
-					"name": "keep_playing_when_silent",
-					"default": "false",
-					"description": "Only used if 3D sound - Use with caution, it may cause performance issues!"
-				},
-				{
-					"type": "SoundLoopMode",
-					"name": "loop_mode",
-					"default": "SoundLoopMode.Default",
-					"description": "Whether should force sound to loop"
-				},
-				{
-					"type": "boolean",
-					"name": "auto_play",
-					"default": "true",
-					"description": "Whether it should immediately play when loaded"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "auto_destroy",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether to destroy after finished playing"
+						},
+						{
+							"name": "sound_type",
+							"type": "SoundType",
+							"default": "SoundType.SFX",
+							"description": "Used to apply user's volume settings"
+						},
+						{
+							"name": "volume",
+							"type": "float",
+							"default": "1",
+							"description": "Volume multiplier"
+						},
+						{
+							"name": "pitch",
+							"type": "float",
+							"default": "1",
+							"description": "Pitch multiplier"
+						},
+						{
+							"name": "loop_mode",
+							"type": "SoundLoopMode",
+							"default": "SoundLoopMode.Default",
+							"description": "Whether should force sound to loop"
+						},
+						{
+							"name": "auto_play",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether it should immediately play when loaded"
+						},
+						{
+							"name": "inner_radius",
+							"type": "float",
+							"default": "400",
+							"description": "Radius within which the volume is 100%"
+						},
+						{
+							"name": "falloff_distance",
+							"type": "float",
+							"default": "3600",
+							"description": "Distance from the inner radius at which the sound becomes inaudible"
+						},
+						{
+							"name": "attenuation_function",
+							"type": "AttenuationFunction",
+							"default": "AttenuationFunction.Linear",
+							"description": "How the volume fades between the inner radius and the falloff distance"
+						},
+						{
+							"name": "keep_playing_when_silent",
+							"type": "boolean",
+							"default": "false",
+							"description": "Keeps the sound playing while out of range, so it does not restart when the listener comes back. Use with caution, it may cause performance issues!"
+						}
+					]
 				}
 			]
 		}
@@ -332,7 +390,7 @@
 		{
 			"return": [
 				{
-					"name": "is_2d_sound",
+					"name": "is_2d",
 					"type": "boolean",
 					"description": "Whether the sound is 2D"
 				}

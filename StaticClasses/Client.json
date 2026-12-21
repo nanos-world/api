@@ -130,7 +130,40 @@
 			"name": "PlayCameraShake",
 			"description": "Shakes the local camera with a procedural noise or wave, optionally attenuated by the distance from the camera to a location",
 			"description_details": "<code>CameraShakeType.Noise</code> is a smooth random tremor, different every time, good for explosions and rumble. <code>CameraShakeType.Wave</code> moves each axis back and forth in a regular wave, and as it starts from zero by default it always kicks the camera to the same side first, good for recoil and impacts.<br/><br/>Without a <code>location</code> the shake plays at full strength. With one, it is at full strength inside <code>inner_radius</code> and fades to nothing at <code>outer_radius</code>, measured once when the shake starts. Use a <code>duration</code> of 0 to shake until <code>StopCameraShakes</code> is called.",
+			"last_compatibility_version": "1.177",
 			"authority": "client",
+			"examples": [
+				{
+					"title": "A tremor near an explosion",
+					"content": [
+						"-- Shakes for 1 second, at full strength within 5 meters of the explosion and fading up to 30 meters",
+						"Client.PlayCameraShake(CameraShakeType.Noise, 1, {",
+						"    location_amplitude = Vector(5, 5, 10),",
+						"    rotation_amplitude = Rotator(3, 3, 1),",
+						"    location_frequency = Vector(15, 15, 15),",
+						"    rotation_frequency = Rotator(15, 15, 15),",
+						"    blend_in_time = 0.05,",
+						"    blend_out_time = 0.5,",
+						"    location = Vector(0, 0, 100),",
+						"    inner_radius = 500,",
+						"    outer_radius = 3000,",
+						"})"
+					]
+				},
+				{
+					"title": "A kick when taking a hit",
+					"content": [
+						"-- Always pitches the camera to the same side first",
+						"Client.PlayCameraShake(CameraShakeType.Wave, 0.25, {",
+						"    rotation_amplitude = Rotator(5, 1, 2.5),",
+						"    rotation_frequency = Rotator(3, 5, 3),",
+						"    blend_in_time = 0.02,",
+						"    blend_out_time = 0.2,",
+						"})"
+					]
+				}
+			],
+			"efficiency": "moderate",
 			"parameters": [
 				{
 					"type": "CameraShakeType",
@@ -143,99 +176,90 @@
 					"description": "Duration in seconds, 0 or less to shake until stopped"
 				},
 				{
-					"type": "Vector",
-					"name": "location_amplitude",
-					"description": "How much the camera moves on each of its local axes (X is forward)"
-				},
-				{
-					"type": "Rotator",
-					"name": "rotation_amplitude",
-					"description": "How much the camera rotates on each axis, in degrees"
-				},
-				{
-					"type": "Vector",
-					"name": "location_frequency",
-					"default": "Vector(10, 10, 10)",
-					"description": "How fast each location axis moves. Cycles per second for Wave"
-				},
-				{
-					"type": "Rotator",
-					"name": "rotation_frequency",
-					"default": "Rotator(10, 10, 10)",
-					"description": "How fast each rotation axis moves. Cycles per second for Wave"
-				},
-				{
-					"type": "float",
-					"name": "blend_in_time",
-					"default": "0.1",
-					"description": "Time in seconds to reach the full shake"
-				},
-				{
-					"type": "float",
-					"name": "blend_out_time",
-					"default": "0.2",
-					"description": "Time in seconds to fade the shake out at the end"
-				},
-				{
-					"type": "float",
-					"name": "fov_amplitude",
-					"default": "0",
-					"description": "How much the FOV changes, in degrees"
-				},
-				{
-					"type": "float",
-					"name": "fov_frequency",
-					"default": "10",
-					"description": "How fast the FOV changes. Cycles per second for Wave"
-				},
-				{
-					"type": "boolean",
-					"name": "random_start",
-					"default": "false",
-					"description": "Wave only: starts each axis at a random point of the wave instead of zero. Noise always starts random"
-				},
-				{
-					"type": "Vector",
-					"name": "location",
+					"type": "table",
+					"name": "options",
 					"default": "nil",
-					"description": "The epicenter of the shake. Leave it out to shake at full strength"
-				},
-				{
-					"type": "float",
-					"name": "inner_radius",
-					"default": "0",
-					"description": "Cameras inside this radius of the location get the full shake"
-				},
-				{
-					"type": "float",
-					"name": "outer_radius",
-					"default": "2000",
-					"description": "Cameras outside this radius of the location are not affected"
-				},
-				{
-					"type": "float",
-					"name": "falloff",
-					"default": "1",
-					"description": "Exponent of the fade between the inner and outer radius, 1 is linear"
-				}
-			],
-			"examples": [
-				{
-					"title": "A tremor near an explosion",
-					"content": [
-						"-- Shakes for 1 second, at full strength within 5 meters of the explosion and fading up to 30 meters",
-						"Client.PlayCameraShake(CameraShakeType.Noise, 1, Vector(5, 5, 10), Rotator(3, 3, 1), Vector(15, 15, 15), Rotator(15, 15, 15), 0.05, 0.5, nil, nil, nil, Vector(0, 0, 100), 500, 3000)"
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "location_amplitude",
+							"type": "Vector",
+							"description": "How much the camera moves on each of its local axes (X is forward)"
+						},
+						{
+							"name": "rotation_amplitude",
+							"type": "Rotator",
+							"description": "How much the camera rotates on each axis, in degrees"
+						},
+						{
+							"name": "location_frequency",
+							"type": "Vector",
+							"default": "Vector(10, 10, 10)",
+							"description": "How fast each location axis moves. Cycles per second for Wave"
+						},
+						{
+							"name": "rotation_frequency",
+							"type": "Rotator",
+							"default": "Rotator(10, 10, 10)",
+							"description": "How fast each rotation axis moves. Cycles per second for Wave"
+						},
+						{
+							"name": "blend_in_time",
+							"type": "float",
+							"default": "0.1",
+							"description": "Time in seconds to reach the full shake"
+						},
+						{
+							"name": "blend_out_time",
+							"type": "float",
+							"default": "0.2",
+							"description": "Time in seconds to fade the shake out at the end"
+						},
+						{
+							"name": "fov_amplitude",
+							"type": "float",
+							"default": "0",
+							"description": "How much the FOV changes, in degrees"
+						},
+						{
+							"name": "fov_frequency",
+							"type": "float",
+							"default": "10",
+							"description": "How fast the FOV changes. Cycles per second for Wave"
+						},
+						{
+							"name": "random_start",
+							"type": "boolean",
+							"default": "false",
+							"description": "Wave only: starts each axis at a random point of the wave instead of zero. Noise always starts random"
+						},
+						{
+							"name": "location",
+							"type": "Vector",
+							"default": "nil",
+							"description": "The epicenter of the shake. Leave it out to shake at full strength"
+						},
+						{
+							"name": "inner_radius",
+							"type": "float",
+							"default": "0",
+							"description": "Cameras inside this radius of the location get the full shake"
+						},
+						{
+							"name": "outer_radius",
+							"type": "float",
+							"default": "2000",
+							"description": "Cameras outside this radius of the location are not affected"
+						},
+						{
+							"name": "falloff",
+							"type": "float",
+							"default": "1",
+							"description": "Exponent of the fade between the inner and outer radius, 1 is linear"
+						}
 					]
-				},
-				{
-					"title": "A kick when taking a hit",
-					"content": [
-						"-- Always pitches the camera to the same side first",
-						"Client.PlayCameraShake(CameraShakeType.Wave, 0.25, Vector(), Rotator(5, 1, 2.5), nil, Rotator(3, 5, 3), 0.02, 0.2)"
-					]
 				}
-			],
-			"efficiency": "moderate"
+			]
 		},
 		{
 			"name": "StopCameraShakes",

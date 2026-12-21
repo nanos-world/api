@@ -18,16 +18,24 @@
 					"description": "World location to spawn at"
 				},
 				{
-					"type": "boolean",
-					"name": "enable_visuals",
-					"default": "true",
-					"description": "Toggles the cable visuals"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "enable_visuals",
+							"type": "boolean",
+							"default": "true",
+							"description": "Toggles the cable visuals"
+						},
+						{
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+						}
+					]
 				}
 			]
 		}
@@ -189,42 +197,151 @@
 		},
 		{
 			"authority": "server",
+			"name": "GetAngularLimits",
+			"category": "Physics",
+			"description": "Gets the angular limits",
+			"description_details": "Returns every setting, with the same keys SetAngularLimits takes, so it can be changed and passed back to SetAngularLimits",
+			"return": [
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "swing_1_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates whether the Swing1 limit is used"
+						},
+						{
+							"name": "swing_2_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates whether the Swing2 limit is used"
+						},
+						{
+							"name": "twist_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates whether the Twist limit is used"
+						},
+						{
+							"name": "swing_1_limit",
+							"type": "float",
+							"description": "Angle of movement along the XY plane. This defines the first symmetric angle of the cone"
+						},
+						{
+							"name": "swing_2_limit",
+							"type": "float",
+							"description": "Angle of movement along the XZ plane. This defines the second symmetric angle of the cone"
+						},
+						{
+							"name": "twist_limit",
+							"type": "float",
+							"description": "Symmetric angle of roll along the X-axis"
+						}
+					]
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"authority": "server",
 			"name": "SetAngularLimits",
 			"category": "Physics",
 			"description": "Sets the Physics Angular Limits of this cable",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
 			"parameters": [
 				{
-					"type": "ConstraintMotion",
-					"name": "swing_1_motion",
-					"description": "Indicates whether the Swing1 limit is used"
-				},
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetAngularLimits returns",
+					"table_properties": [
+						{
+							"name": "swing_1_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates whether the Swing1 limit is used"
+						},
+						{
+							"name": "swing_2_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates whether the Swing2 limit is used"
+						},
+						{
+							"name": "twist_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates whether the Twist limit is used"
+						},
+						{
+							"name": "swing_1_limit",
+							"type": "float",
+							"description": "Angle of movement along the XY plane. This defines the first symmetric angle of the cone"
+						},
+						{
+							"name": "swing_2_limit",
+							"type": "float",
+							"description": "Angle of movement along the XZ plane. This defines the second symmetric angle of the cone"
+						},
+						{
+							"name": "twist_limit",
+							"type": "float",
+							"description": "Symmetric angle of roll along the X-axis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"authority": "server",
+			"name": "GetLinearLimits",
+			"category": "Physics",
+			"description": "Gets the linear limits",
+			"description_details": "Returns every setting, with the same keys SetLinearLimits takes, so it can be changed and passed back to SetLinearLimits",
+			"return": [
 				{
-					"type": "ConstraintMotion",
-					"name": "swing_2_motion",
-					"description": "Indicates whether the Swing2 limit is used"
-				},
-				{
-					"type": "ConstraintMotion",
-					"name": "twist_motion",
-					"description": "Indicates whether the Twist limit is used"
-				},
-				{
-					"type": "float",
-					"name": "swing_1_limit",
-					"default": "0",
-					"description": "Angle of movement along the XY plane. This defines the first symmetric angle of the cone"
-				},
-				{
-					"type": "float",
-					"name": "swing_2_limit",
-					"default": "0",
-					"description": "Angle of movement along the XZ plane. This defines the second symmetric angle of the cone"
-				},
-				{
-					"type": "float",
-					"name": "twist_limit",
-					"default": "0",
-					"description": "Symmetric angle of roll along the X-axis"
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "x_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates the linear constraint applied along the X-axis. Free implies no constraint at all. Locked implies no movement along X is allowed. Limited implies the distance in the joint along all active axes must be less than the Distance provided"
+						},
+						{
+							"name": "y_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates the linear constraint applied along the Y-axis. Free implies no constraint at all. Locked implies no movement along Y is allowed. Limited implies the distance in the joint along all active axes must be less than the Distance provided"
+						},
+						{
+							"name": "z_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates the linear constraint applied along theZX-axis. Free implies no constraint at all. Locked implies no movement along Z is allowed. Limited implies the distance in the joint along all active axes must be less than the Distance provided"
+						},
+						{
+							"name": "limit",
+							"type": "float",
+							"description": "The distance allowed between the two joint reference frames. Distance applies on all axes enabled (one axis means line, two axes implies circle, three axes implies sphere)"
+						},
+						{
+							"name": "restitution",
+							"type": "float",
+							"description": "Controls the amount of bounce when the constraint is violated. A restitution value of 1 will bounce back with the same velocity the limit was hit. A value of 0 will stop dead"
+						},
+						{
+							"name": "use_soft_constraint",
+							"type": "boolean",
+							"description": "Whether we want to use a soft constraint (spring)"
+						},
+						{
+							"name": "stiffness",
+							"type": "float",
+							"description": "Stiffness of the soft constraint. Only used when Soft Constraint is on"
+						},
+						{
+							"name": "damping",
+							"type": "float",
+							"description": "Damping of the soft constraint. Only used when Soft Constraint is on"
+						}
+					]
 				}
 			],
 			"efficiency": "fast"
@@ -235,51 +352,96 @@
 			"category": "Physics",
 			"description": "Sets the Physics Linear Limits of this cable",
 			"description_details": "If use_soft_constraint is enabled, then stiffness and damping will be used, otherwise restitution will be used.<br/><br/>Note: this method must be called before attaching any cable end",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
 			"parameters": [
 				{
-					"type": "ConstraintMotion",
-					"name": "x_motion",
-					"description": "Indicates the linear constraint applied along the X-axis. Free implies no constraint at all. Locked implies no movement along X is allowed. Limited implies the distance in the joint along all active axes must be less than the Distance provided"
-				},
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetLinearLimits returns",
+					"table_properties": [
+						{
+							"name": "x_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates the linear constraint applied along the X-axis. Free implies no constraint at all. Locked implies no movement along X is allowed. Limited implies the distance in the joint along all active axes must be less than the Distance provided"
+						},
+						{
+							"name": "y_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates the linear constraint applied along the Y-axis. Free implies no constraint at all. Locked implies no movement along Y is allowed. Limited implies the distance in the joint along all active axes must be less than the Distance provided"
+						},
+						{
+							"name": "z_motion",
+							"type": "ConstraintMotion",
+							"description": "Indicates the linear constraint applied along theZX-axis. Free implies no constraint at all. Locked implies no movement along Z is allowed. Limited implies the distance in the joint along all active axes must be less than the Distance provided"
+						},
+						{
+							"name": "limit",
+							"type": "float",
+							"description": "The distance allowed between the two joint reference frames. Distance applies on all axes enabled (one axis means line, two axes implies circle, three axes implies sphere)"
+						},
+						{
+							"name": "restitution",
+							"type": "float",
+							"description": "Controls the amount of bounce when the constraint is violated. A restitution value of 1 will bounce back with the same velocity the limit was hit. A value of 0 will stop dead"
+						},
+						{
+							"name": "use_soft_constraint",
+							"type": "boolean",
+							"description": "Whether we want to use a soft constraint (spring)"
+						},
+						{
+							"name": "stiffness",
+							"type": "float",
+							"description": "Stiffness of the soft constraint. Only used when Soft Constraint is on"
+						},
+						{
+							"name": "damping",
+							"type": "float",
+							"description": "Damping of the soft constraint. Only used when Soft Constraint is on"
+						}
+					]
+				}
+			]
+		},
+		{
+			"authority": "server",
+			"name": "GetLinearMotorPositionSettings",
+			"category": "Motors",
+			"description": "Gets the linear motor position settings",
+			"description_details": "Returns every setting, with the same keys SetLinearMotorPositionSettings takes, so it can be changed and passed back to SetLinearMotorPositionSettings",
+			"return": [
 				{
-					"type": "ConstraintMotion",
-					"name": "y_motion",
-					"description": "Indicates the linear constraint applied along the Y-axis. Free implies no constraint at all. Locked implies no movement along Y is allowed. Limited implies the distance in the joint along all active axes must be less than the Distance provided"
-				},
-				{
-					"type": "ConstraintMotion",
-					"name": "z_motion",
-					"description": "Indicates the linear constraint applied along theZX-axis. Free implies no constraint at all. Locked implies no movement along Z is allowed. Limited implies the distance in the joint along all active axes must be less than the Distance provided"
-				},
-				{
-					"type": "float",
-					"name": "limit",
-					"default": "0",
-					"description": "The distance allowed between the two joint reference frames. Distance applies on all axes enabled (one axis means line, two axes implies circle, three axes implies sphere)"
-				},
-				{
-					"type": "float",
-					"name": "restitution",
-					"default": "0",
-					"description": "Controls the amount of bounce when the constraint is violated. A restitution value of 1 will bounce back with the same velocity the limit was hit. A value of 0 will stop dead"
-				},
-				{
-					"type": "boolean",
-					"name": "use_soft_constraint",
-					"default": "false",
-					"description": "Whether we want to use a soft constraint (spring)"
-				},
-				{
-					"type": "float",
-					"name": "stiffness",
-					"default": "0",
-					"description": "Stiffness of the soft constraint. Only used when Soft Constraint is on"
-				},
-				{
-					"type": "float",
-					"name": "damping",
-					"default": "0",
-					"description": "Damping of the soft constraint. Only used when Soft Constraint is on"
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "enable_drive_x",
+							"type": "boolean",
+							"description": "Enable the linear position drive on X"
+						},
+						{
+							"name": "enable_drive_y",
+							"type": "boolean",
+							"description": "Enable the linear position drive on Y"
+						},
+						{
+							"name": "enable_drive_z",
+							"type": "boolean",
+							"description": "Enable the linear position drive on Z"
+						},
+						{
+							"name": "strength",
+							"type": "float",
+							"description": "Positional strength for the drive (stiffness)"
+						},
+						{
+							"name": "target",
+							"type": "Vector",
+							"description": "Target position"
+						}
+					]
 				}
 			],
 			"efficiency": "fast"
@@ -289,36 +451,81 @@
 			"name": "SetLinearMotorPositionSettings",
 			"category": "Motors",
 			"description": "Sets which linear position drives are enabled and the target position",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
 			"parameters": [
 				{
-					"type": "boolean",
-					"name": "enable_drive_x",
-					"default": "false",
-					"description": "Enable the linear position drive on X"
-				},
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetLinearMotorPositionSettings returns",
+					"table_properties": [
+						{
+							"name": "enable_drive_x",
+							"type": "boolean",
+							"description": "Enable the linear position drive on X"
+						},
+						{
+							"name": "enable_drive_y",
+							"type": "boolean",
+							"description": "Enable the linear position drive on Y"
+						},
+						{
+							"name": "enable_drive_z",
+							"type": "boolean",
+							"description": "Enable the linear position drive on Z"
+						},
+						{
+							"name": "strength",
+							"type": "float",
+							"description": "Positional strength for the drive (stiffness)"
+						},
+						{
+							"name": "target",
+							"type": "Vector",
+							"description": "Target position"
+						}
+					]
+				}
+			]
+		},
+		{
+			"authority": "server",
+			"name": "GetLinearMotorVelocitySettings",
+			"category": "Motors",
+			"description": "Gets the linear motor velocity settings",
+			"description_details": "Returns every setting, with the same keys SetLinearMotorVelocitySettings takes, so it can be changed and passed back to SetLinearMotorVelocitySettings",
+			"return": [
 				{
-					"type": "boolean",
-					"name": "enable_drive_y",
-					"default": "false",
-					"description": "Enable the linear position drive on Y"
-				},
-				{
-					"type": "boolean",
-					"name": "enable_drive_z",
-					"default": "false",
-					"description": "Enable the linear position drive on Z"
-				},
-				{
-					"type": "float",
-					"name": "strength",
-					"default": "0",
-					"description": "Positional strength for the drive (stiffness)"
-				},
-				{
-					"type": "Vector",
-					"name": "target",
-					"default": "Vector(0, 0, 0)",
-					"description": "Target position"
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "enable_drive_x",
+							"type": "boolean",
+							"description": "Enable the linear velocity drive on X"
+						},
+						{
+							"name": "enable_drive_y",
+							"type": "boolean",
+							"description": "Enable the linear velocity drive on Y"
+						},
+						{
+							"name": "enable_drive_z",
+							"type": "boolean",
+							"description": "Enable the linear velocity drive on Z"
+						},
+						{
+							"name": "strength",
+							"type": "float",
+							"description": "Velocity strength of the drive (damping)"
+						},
+						{
+							"name": "target",
+							"type": "Vector",
+							"description": "Target velocity"
+						}
+					]
 				}
 			],
 			"efficiency": "fast"
@@ -328,39 +535,42 @@
 			"name": "SetLinearMotorVelocitySettings",
 			"category": "Motors",
 			"description": "Sets which linear velocity drives are enabled and the target velocity",
+			"last_compatibility_version": "1.177",
+			"efficiency": "fast",
 			"parameters": [
 				{
-					"type": "boolean",
-					"name": "enable_drive_x",
-					"default": "false",
-					"description": "Enable the linear velocity drive on X"
-				},
-				{
-					"type": "boolean",
-					"name": "enable_drive_y",
-					"default": "false",
-					"description": "Enable the linear velocity drive on Y"
-				},
-				{
-					"type": "boolean",
-					"name": "enable_drive_z",
-					"default": "false",
-					"description": "Enable the linear velocity drive on Z"
-				},
-				{
-					"type": "float",
-					"name": "strength",
-					"default": "0",
-					"description": "Velocity strength of the drive (damping)"
-				},
-				{
-					"type": "Vector",
-					"name": "target",
-					"default": "Vector(0, 0, 0)",
-					"description": "Target velocity"
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetLinearMotorVelocitySettings returns",
+					"table_properties": [
+						{
+							"name": "enable_drive_x",
+							"type": "boolean",
+							"description": "Enable the linear velocity drive on X"
+						},
+						{
+							"name": "enable_drive_y",
+							"type": "boolean",
+							"description": "Enable the linear velocity drive on Y"
+						},
+						{
+							"name": "enable_drive_z",
+							"type": "boolean",
+							"description": "Enable the linear velocity drive on Z"
+						},
+						{
+							"name": "strength",
+							"type": "float",
+							"description": "Velocity strength of the drive (damping)"
+						},
+						{
+							"name": "target",
+							"type": "Vector",
+							"description": "Target velocity"
+						}
+					]
 				}
-			],
-			"efficiency": "fast"
+			]
 		},
 		{
 			"authority": "server",

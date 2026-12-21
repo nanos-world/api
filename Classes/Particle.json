@@ -27,22 +27,30 @@
 					"description": "The Niagara or Cascade system to load asynchronously on the client"
 				},
 				{
-					"type": "boolean",
-					"name": "auto_destroy",
-					"default": "true",
-					"description": "Releases the entity after spawning and lets the effect finish independently. Set to <code>false</code> to keep the entity and receive <code>AssetLoad</code> reliably"
-				},
-				{
-					"type": "boolean",
-					"name": "auto_activate",
-					"default": "true",
-					"description": "Whether to start playing as soon as the system and its initial material parameters are ready"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "auto_destroy",
+							"type": "boolean",
+							"default": "true",
+							"description": "Releases the entity after spawning and lets the effect finish independently. Set to <code>false</code> to keep the entity and receive <code>AssetLoad</code> reliably"
+						},
+						{
+							"name": "auto_activate",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether to start playing as soon as the system and its initial material parameters are ready"
+						},
+						{
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+						}
+					]
 				}
 			]
 		}

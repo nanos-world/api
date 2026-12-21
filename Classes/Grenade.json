@@ -30,34 +30,42 @@
 					"description": "The Static Mesh asset to use"
 				},
 				{
-					"type": "ParticlePath",
-					"name": "explosion_particles",
-					"default": "nanos-world::P_Grenade_Special",
-					"description": "Particle spawned when exploding"
-				},
-				{
-					"type": "SoundPath",
-					"name": "explosion_sound",
-					"default": "nanos-world::A_Explosion_Large",
-					"description": "Sound played when exploding"
-				},
-				{
-					"type": "CollisionType",
-					"name": "collision_type",
-					"default": "CollisionType.Auto",
-					"description": "Collision profile of this Actor"
-				},
-				{
-					"type": "boolean",
-					"name": "gravity_enabled",
-					"default": "true",
-					"description": "Whether gravity affects this Actor"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "explosion_particles",
+							"type": "ParticlePath",
+							"default": "nanos-world::P_Grenade_Special",
+							"description": "Particle spawned when exploding"
+						},
+						{
+							"name": "explosion_sound",
+							"type": "SoundPath",
+							"default": "nanos-world::A_Explosion_Large",
+							"description": "Sound played when exploding"
+						},
+						{
+							"name": "collision_type",
+							"type": "CollisionType",
+							"default": "CollisionType.Auto",
+							"description": "Collision profile of this Actor"
+						},
+						{
+							"name": "gravity_enabled",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether gravity affects this Actor"
+						},
+						{
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+						}
+					]
 				}
 			]
 		}
@@ -85,40 +93,50 @@
 		},
 		{
 			"authority": "server",
-			"name": "SetDamage",
-			"description": "Sets Damage parameters of this Grenade",
-			"parameters": [
+			"name": "GetDamage",
+			"description": "Gets the damage settings",
+			"description_details": "Returns every setting, with the same keys SetDamage takes, so it can be changed and passed back to SetDamage",
+			"return": [
 				{
-					"type": "integer",
-					"name": "base_damage",
-					"default": "90",
-					"description": "Max damage when inner radius"
-				},
-				{
-					"type": "integer",
-					"name": "minimum_damage",
-					"default": "0",
-					"description": "Min damage when outer radius"
-				},
-				{
-					"type": "integer",
-					"name": "damage_inner_radius",
-					"default": "200",
-					"description": "Radius which damage will be 100%"
-				},
-				{
-					"type": "integer",
-					"name": "damage_outer_radius",
-					"default": "1000",
-					"description": "Radius which damage will be interpolated through falloff"
-				},
-				{
-					"type": "float",
-					"name": "damage_falloff",
-					"default": "1",
-					"description": "Lerp function between Max and Min damage"
+					"type": "table",
+					"name": "settings",
+					"description": "Every setting",
+					"table_properties": [
+						{
+							"name": "base_damage",
+							"type": "integer",
+							"description": "Max damage when inner radius"
+						},
+						{
+							"name": "minimum_damage",
+							"type": "integer",
+							"description": "Min damage when outer radius"
+						},
+						{
+							"name": "damage_inner_radius",
+							"type": "integer",
+							"description": "Radius which damage will be 100%"
+						},
+						{
+							"name": "damage_outer_radius",
+							"type": "integer",
+							"description": "Radius which damage will be interpolated through falloff"
+						},
+						{
+							"name": "damage_falloff",
+							"type": "float",
+							"description": "Lerp function between Max and Min damage"
+						}
+					]
 				}
 			],
+			"efficiency": "fast"
+		},
+		{
+			"authority": "server",
+			"name": "SetDamage",
+			"description": "Sets Damage parameters of this Grenade",
+			"last_compatibility_version": "1.177",
 			"relations": {
 				"functions": [
 					"GetBaseDamage",
@@ -128,7 +146,41 @@
 					"GetMinimumDamage"
 				]
 			},
-			"efficiency": "fast"
+			"efficiency": "fast",
+			"parameters": [
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value. The same keys GetDamage returns",
+					"table_properties": [
+						{
+							"name": "base_damage",
+							"type": "integer",
+							"description": "Max damage when inner radius"
+						},
+						{
+							"name": "minimum_damage",
+							"type": "integer",
+							"description": "Min damage when outer radius"
+						},
+						{
+							"name": "damage_inner_radius",
+							"type": "integer",
+							"description": "Radius which damage will be 100%"
+						},
+						{
+							"name": "damage_outer_radius",
+							"type": "integer",
+							"description": "Radius which damage will be interpolated through falloff"
+						},
+						{
+							"name": "damage_falloff",
+							"type": "float",
+							"description": "Lerp function between Max and Min damage"
+						}
+					]
+				}
+			]
 		},
 		{
 			"authority": "server",

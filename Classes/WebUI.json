@@ -20,34 +20,42 @@
 					"description": "Web URL or <a href='#html-path-searchers'>HTML File Path</a> as <code>file://my_file.html</code>"
 				},
 				{
-					"type": "WidgetVisibility",
-					"name": "visibility",
-					"default": "WidgetVisibility.Visible",
-					"description": "if WebUI is visible on screen"
-				},
-				{
-					"type": "boolean",
-					"name": "is_transparent",
-					"default": "true",
-					"description": "if WebUI background is transparent"
-				},
-				{
-					"type": "boolean",
-					"name": "auto_resize",
-					"default": "true",
-					"description": "if should auto resize when screen changes its size (useful OFF when you are painting meshes with WebUI)"
-				},
-				{
-					"type": "integer",
-					"name": "width",
-					"default": "0",
-					"description": "size of the WebUI width when you are not using auto_resize"
-				},
-				{
-					"type": "integer",
-					"name": "height",
-					"default": "0",
-					"description": "size of the WebUI height when you are not using auto_resize"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "visibility",
+							"type": "WidgetVisibility",
+							"default": "WidgetVisibility.Visible",
+							"description": "if WebUI is visible on screen"
+						},
+						{
+							"name": "is_transparent",
+							"type": "boolean",
+							"default": "true",
+							"description": "if WebUI background is transparent"
+						},
+						{
+							"name": "auto_resize",
+							"type": "boolean",
+							"default": "true",
+							"description": "if should auto resize when screen changes its size (useful OFF when you are painting meshes with WebUI)"
+						},
+						{
+							"name": "width",
+							"type": "integer",
+							"default": "0",
+							"description": "size of the WebUI width when you are not using auto_resize"
+						},
+						{
+							"name": "height",
+							"type": "integer",
+							"default": "0",
+							"description": "size of the WebUI height when you are not using auto_resize"
+						}
+					]
 				}
 			]
 		}
