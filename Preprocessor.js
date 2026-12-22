@@ -132,7 +132,9 @@ function AddUsedEnum(type, table, version_key, class_key, class_type, name, is_b
 		label = `${class_key} ${name}`;
 	}
 
-	_enum.relations.etc.push({ url, label });
+	// The same member can use the Enum more than once (e.g. old_state and new_state)
+	if (!_enum.relations.etc.some((relation) => relation.url == url))
+		_enum.relations.etc.push({ url, label });
 }
 
 function CheckUsedEnum(func, name, table, version_key, class_key, class_type, is_base_class) {
@@ -159,7 +161,7 @@ function CheckUsedEnum(func, name, table, version_key, class_key, class_type, is
 }
 
 // Finds relations automatically
-function FindsGetSetRelationsAutomatically(functions, table, version_key, class_key, class_type, is_base_class) {
+function FindsGetSetRelationsAutomatically(functions, events, table, version_key, class_key, class_type, is_base_class) {
 	// TODO: This algorithm is O(n²) BOOM
 	// Which doesn't matter as the page build is static, I guess
 	for (const functionKey in functions) {
@@ -191,6 +193,20 @@ function FindsGetSetRelationsAutomatically(functions, table, version_key, class_
 						_function.relations[table].push(_function2.name);
 				}
 			}
+
+			// Relates to the matching Change event (e.g. GetGaitMode and SetGaitMode to GaitModeChange)
+			const change_event_name = _function.name.slice(pattern.length) + "Change";
+
+			if (events && events.some((event) => event.name == change_event_name)) {
+				if (!_function.relations)
+					_function.relations = {};
+
+				if (!_function.relations.events)
+					_function.relations.events = [];
+
+				if (!_function.relations.events.includes(change_event_name))
+					_function.relations.events.push(change_event_name);
+			}
 		}
 	}
 }
@@ -199,12 +215,12 @@ function FindsGetSetRelationsAutomatically(functions, table, version_key, class_
 function ProcessClass(class_data, version_key, class_key, class_type) {
 	if (class_data.functions) {
 		class_data.functions.sort((a, b) => a.name.localeCompare(b.name));
-		FindsGetSetRelationsAutomatically(class_data.functions, "functions", version_key, class_key, class_type, class_data.is_base);
+		FindsGetSetRelationsAutomatically(class_data.functions, class_data.events, "functions", version_key, class_key, class_type, class_data.is_base);
 	}
 
 	if (class_data.static_functions) {
 		class_data.static_functions.sort((a, b) => a.name.localeCompare(b.name));
-		FindsGetSetRelationsAutomatically(class_data.static_functions, "static_functions", version_key, class_key, class_type, class_data.is_base);
+		FindsGetSetRelationsAutomatically(class_data.static_functions, class_data.events, "static_functions", version_key, class_key, class_type, class_data.is_base);
 	}
 
 	// Check for constructors

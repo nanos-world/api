@@ -104,7 +104,7 @@
 					"function_parameters": [
 						{
 							"name": "params",
-							"type": "any..."
+							"type": "string..."
 						}
 					]
 				},
