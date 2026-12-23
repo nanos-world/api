@@ -189,6 +189,45 @@
 			"efficiency": "fast"
 		},
 		{
+			"name": "Lerp",
+			"description": "Linearly interpolates between two values, with the factor clamped between 0 and 1",
+			"description_details": "Accepts numbers, Vectors, Vector2Ds, Colors, Rotators and Quats. Rotators and Quats turn through the shortest path",
+			"return": [
+				{
+					"type": "any",
+					"description": "The interpolated value, with the same type as the base"
+				}
+			],
+			"parameters": [
+				{
+					"type": "any",
+					"name": "base",
+					"description": "The value returned when the factor is 0"
+				},
+				{
+					"type": "any",
+					"name": "target",
+					"description": "The value returned when the factor is 1, must have the same type as the base"
+				},
+				{
+					"type": "float",
+					"name": "factor",
+					"description": "How far to go from the base to the target, from 0 to 1"
+				}
+			],
+			"examples": [
+				{
+					"title": "Getting the value halfway between two numbers, Vectors and Rotators",
+					"content": [
+						"local number = NanosMath.Lerp(0, 100, 0.5) -- 50",
+						"local location = NanosMath.Lerp(Vector(0, 0, 0), Vector(100, 200, 0), 0.5) -- Vector(50, 100, 0)",
+						"local rotation = NanosMath.Lerp(Rotator(0, 170, 0), Rotator(0, -170, 0), 0.5) -- Rotator(0, 180, 0)"
+					]
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
 			"name": "FInterpTo",
 			"description": "Interpolate number from Current to Target",
 			"return": [
