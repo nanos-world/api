@@ -375,6 +375,36 @@
 					"output": "{'h', 'e', 'l', 'l', 'o'}"
 				}
 			]
+		},
+		{
+			"name": "Split",
+			"is_native": false,
+			"description": "Splits this string into a table of strings, cutting it at each delimiter",
+			"description_details": "The delimiter is plain text, not a Lua pattern (use <code>gmatch</code> for patterns). Two delimiters in a row give an empty string",
+			"return": [
+				{
+					"type": "string[]",
+					"description": "Table with the pieces, without the delimiters"
+				}
+			],
+			"parameters": [
+				{
+					"type": "string",
+					"name": "delimiter",
+					"default": "\"\"",
+					"description": "The text between the pieces, if empty it splits into single characters"
+				}
+			],
+			"examples": [
+				{
+					"title": "Splits a list separated by commas",
+					"content": [
+						"local str = \"apple,banana,orange\"",
+						"local fruits = str:Split(\",\")"
+					],
+					"output": "{'apple', 'banana', 'orange'}"
+				}
+			]
 		}
 	],
 	"static_functions": [
