@@ -450,7 +450,7 @@
 							"name": "loop_indefinitely",
 							"type": "boolean",
 							"default": "false",
-							"description": "This parameter is only used if the Vehicle has an Animation Blueprint"
+							"description": "Whether to keep looping until stopped"
 						},
 						{
 							"name": "blend_in_time",
@@ -468,7 +468,7 @@
 							"name": "play_rate",
 							"type": "float",
 							"default": "1.0",
-							"description": "This parameter is only used if the Vehicle has an Animation Blueprint"
+							"description": "Speed multiplier of the animation"
 						},
 						{
 							"name": "stop_all_montages",

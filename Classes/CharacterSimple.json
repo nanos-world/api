@@ -112,7 +112,7 @@
 					"type": "string",
 					"name": "slot_name",
 					"default": "",
-					"description": "The Animation Slot to play it on"
+					"description": "The Animation Slot to play it on. This parameter is only used if the Character has an Animation Blueprint"
 				},
 				{
 					"type": "table",
@@ -130,13 +130,13 @@
 							"name": "blend_in_time",
 							"type": "float",
 							"default": "0.25",
-							"description": "Seconds to blend into the animation"
+							"description": "Seconds to blend into the animation. This parameter is only used if the Character has an Animation Blueprint"
 						},
 						{
 							"name": "blend_out_time",
 							"type": "float",
 							"default": "0.25",
-							"description": "Pass it -1 to disable auto blend out and keep the animation running in last pose forever"
+							"description": "Pass it -1 to disable auto blend out and keep the animation running in last pose forever. This parameter is only used if the Character has an Animation Blueprint"
 						},
 						{
 							"name": "play_rate",
@@ -148,7 +148,7 @@
 							"name": "stop_all_montages",
 							"type": "boolean",
 							"default": "false",
-							"description": "Stops all running Montages from the same Group"
+							"description": "Stops all running Montages from the same Group. This parameter is only used if the Character has an Animation Blueprint"
 						}
 					]
 				}
