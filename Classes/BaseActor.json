@@ -51,6 +51,12 @@
 					"name": "velocity_change",
 					"default": "false",
 					"description": "Whether to ignore mass"
+				},
+				{
+					"type": "string",
+					"name": "bone",
+					"default": "",
+					"description": "Bone to apply the impulse to, which must be simulating physics (e.g. in ragdoll or with Physical Animation). Leave it empty to apply to the whole Actor"
 				}
 			]
 		},
@@ -58,6 +64,7 @@
 			"name": "AddAngularImpulse",
 			"category": "Physics",
 			"description": "Add an angular impulse to this Actor. Good for one time instant burst",
+			"description_details": "On Pawns it only has effect in ragdoll or on a <code>bone</code> simulating physics",
 			"authority": "network-authority",
 			"efficiency": "fast",
 			"parameters": [
@@ -71,6 +78,12 @@
 					"name": "velocity_change",
 					"default": "false",
 					"description": "Whether to ignore mass"
+				},
+				{
+					"type": "string",
+					"name": "bone",
+					"default": "",
+					"description": "Bone to apply the impulse to, which must be simulating physics (e.g. in ragdoll or with Physical Animation). Leave it empty to apply to the whole Actor"
 				}
 			]
 		},
