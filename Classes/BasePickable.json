@@ -164,6 +164,96 @@
 		},
 		{
 			"authority": "both",
+			"name": "GetStaticMeshAttached",
+			"category": "Attachments",
+			"description": "Gets the settings of a Static Mesh attached to this entity",
+			"description_details": "Returns what AddStaticMeshAttached takes, so it can be attached to another entity by passing <code>path</code>, <code>socket</code> and <code>options</code> to it",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "id",
+					"description": "Unique ID of the StaticMesh set with AddStaticMeshAttached"
+				}
+			],
+			"return": [
+				{
+					"type": "table?",
+					"name": "settings",
+					"description": "Its settings, or nil if there is none with this ID",
+					"table_properties": [
+						{
+							"name": "path",
+							"type": "StaticMeshPath",
+							"description": "The Static Mesh asset"
+						},
+						{
+							"name": "socket",
+							"type": "string",
+							"description": "Bone socket it is attached to"
+						},
+						{
+							"name": "options",
+							"type": "table",
+							"description": "Every option, with the same keys AddStaticMeshAttached takes"
+						}
+					]
+				}
+			],
+			"relations": {
+				"functions": [
+					"AddStaticMeshAttached",
+					"GetAllStaticMeshAttached"
+				]
+			},
+			"efficiency": "fast"
+		},
+		{
+			"authority": "both",
+			"name": "GetSkeletalMeshAttached",
+			"category": "Attachments",
+			"description": "Gets the settings of a Skeletal Mesh attached to this entity",
+			"description_details": "Returns what AddSkeletalMeshAttached takes, so it can be attached to another entity by passing <code>path</code>, <code>socket</code> and <code>options</code> to it",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "id",
+					"description": "Unique ID of the SkeletalMesh set with AddSkeletalMeshAttached"
+				}
+			],
+			"return": [
+				{
+					"type": "table?",
+					"name": "settings",
+					"description": "Its settings, or nil if there is none with this ID",
+					"table_properties": [
+						{
+							"name": "path",
+							"type": "SkeletalMeshPath",
+							"description": "The Skeletal Mesh asset"
+						},
+						{
+							"name": "socket",
+							"type": "string",
+							"description": "Bone socket it is attached to"
+						},
+						{
+							"name": "options",
+							"type": "table",
+							"description": "Every option, with the same keys AddSkeletalMeshAttached takes"
+						}
+					]
+				}
+			],
+			"relations": {
+				"functions": [
+					"AddSkeletalMeshAttached",
+					"GetAllSkeletalMeshAttached"
+				]
+			},
+			"efficiency": "fast"
+		},
+		{
+			"authority": "both",
 			"name": "GetAllSkeletalMeshAttached",
 			"category": "Attachments",
 			"description": "Gets all Skeletal Meshes attached to this entity",
