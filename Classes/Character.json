@@ -1565,6 +1565,11 @@
 					"type": "boolean",
 					"name": "triggered_by_player",
 					"description": "Whether the Player dropped it by input, instead of by scripting"
+				},
+				{
+					"type": "boolean",
+					"name": "is_picking_up",
+					"description": "Whether it was dropped because the Character is picking up another Pickable"
 				}
 			]
 		},

@@ -560,6 +560,11 @@
 					"type": "boolean",
 					"name": "was_triggered_by_player",
 					"description": "If the Player actively pressed the Drop binding to drop"
+				},
+				{
+					"type": "boolean",
+					"name": "is_picking_up",
+					"description": "If it was dropped because the Character is picking up another Pickable"
 				}
 			]
 		},
