@@ -11,6 +11,14 @@
 			"efficiency": "slow"
 		},
 		{
+			"name": "Quit",
+			"category": "Session",
+			"description": "Opens the escape menu with a popup asking the player to confirm closing the game",
+			"description_details": "The game only closes if the player confirms it. Calls are ignored while the escape menu is already open<br/><br/>. To only leave the server, use <code>Client.Disconnect</code>",
+			"authority": "client",
+			"efficiency": "slow"
+		},
+		{
 			"name": "CopyToClipboard",
 			"category": "Interface",
 			"description": "Copies a text to Clipboard",
