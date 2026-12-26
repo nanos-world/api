@@ -167,12 +167,17 @@
 					"description": "Callback that was passed (useful for unsubscribing later if your callback is an anonymous function)"
 				}
 			],
+			"relations": {
+				"static_functions": [
+					"Unsubscribe"
+				]
+			},
 			"efficiency": "fast"
 		},
 		{
 			"name": "SubscribeRemote",
 			"category": "Network",
-			"description": "Subscribes to a custom event called from server",
+			"description": "Subscribes to a custom event called from the other side, for all entities of this Class",
 			"authority": "both",
 			"parameters": [
 				{
@@ -192,12 +197,17 @@
 					"description": "Callback that was passed (useful for unsubscribing later if your callback is an anonymous function)"
 				}
 			],
+			"relations": {
+				"static_functions": [
+					"UnsubscribeRemote"
+				]
+			},
 			"efficiency": "fast"
 		},
 		{
 			"name": "Unsubscribe",
 			"category": "Events",
-			"description": "Unsubscribes all callbacks from this <a href='/docs/core-concepts/scripting/events-guide'>Event</a> in this Class within this Package, or only the callback passed",
+			"description": "Unsubscribes all callbacks subscribed with <code>Subscribe</code> to this <a href='/docs/core-concepts/scripting/events-guide'>Event</a> in this Class within this Package, or only the callback passed",
 			"authority": "both",
 			"parameters": [
 				{
@@ -212,6 +222,36 @@
 					"description": "Optional callback to unsubscribe"
 				}
 			],
+			"relations": {
+				"static_functions": [
+					"Subscribe"
+				]
+			},
+			"efficiency": "fast"
+		},
+		{
+			"name": "UnsubscribeRemote",
+			"category": "Network",
+			"description": "Unsubscribes all callbacks subscribed with <code>SubscribeRemote</code> to this event in this Class within this Package, or only the callback passed",
+			"authority": "both",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "event_name",
+					"description": "Name of the event to unsubscribe from"
+				},
+				{
+					"type": "function",
+					"name": "callback",
+					"default": "nil",
+					"description": "Optional callback to unsubscribe"
+				}
+			],
+			"relations": {
+				"static_functions": [
+					"SubscribeRemote"
+				]
+			},
 			"efficiency": "fast"
 		}
 	],
@@ -351,12 +391,17 @@
 					"description": "Callback that was passed (useful for unsubscribing later if your callback is an anonymous function)"
 				}
 			],
+			"relations": {
+				"functions": [
+					"Unsubscribe"
+				]
+			},
 			"efficiency": "fast"
 		},
 		{
 			"name": "SubscribeRemote",
 			"category": "Network",
-			"description": "Subscribes to a custom event called from server on this specific entity",
+			"description": "Subscribes to a custom event called from the other side on this specific entity",
 			"authority": "both",
 			"parameters": [
 				{
@@ -376,12 +421,17 @@
 					"description": "Callback that was passed (useful for unsubscribing later if your callback is an anonymous function)"
 				}
 			],
+			"relations": {
+				"functions": [
+					"UnsubscribeRemote"
+				]
+			},
 			"efficiency": "fast"
 		},
 		{
 			"name": "Unsubscribe",
 			"category": "Events",
-			"description": "Unsubscribes all callbacks from this <a href='/docs/core-concepts/scripting/events-guide'>Event</a> in this Entity within this Package, or only the callback passed",
+			"description": "Unsubscribes all callbacks subscribed with <code>Subscribe</code> to this <a href='/docs/core-concepts/scripting/events-guide'>Event</a> in this Entity within this Package, or only the callback passed",
 			"authority": "both",
 			"parameters": [
 				{
@@ -396,6 +446,36 @@
 					"description": "Optional callback to unsubscribe"
 				}
 			],
+			"relations": {
+				"functions": [
+					"Subscribe"
+				]
+			},
+			"efficiency": "fast"
+		},
+		{
+			"name": "UnsubscribeRemote",
+			"category": "Network",
+			"description": "Unsubscribes all callbacks subscribed with <code>SubscribeRemote</code> to this event in this Entity within this Package, or only the callback passed",
+			"authority": "both",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "event_name",
+					"description": "Name of the event to unsubscribe from"
+				},
+				{
+					"type": "function",
+					"name": "callback",
+					"default": "nil",
+					"description": "Optional callback to unsubscribe"
+				}
+			],
+			"relations": {
+				"functions": [
+					"SubscribeRemote"
+				]
+			},
 			"efficiency": "fast"
 		},
 		{
@@ -531,6 +611,11 @@
 					"description": "Arguments to pass to the event"
 				}
 			],
+			"relations": {
+				"functions": [
+					"SubscribeRemote"
+				]
+			},
 			"efficiency": "moderate"
 		},
 		{
@@ -562,6 +647,11 @@
 					"description": "Arguments to pass to the event"
 				}
 			],
+			"relations": {
+				"functions": [
+					"SubscribeRemote"
+				]
+			},
 			"efficiency": "moderate"
 		},
 		{
@@ -589,6 +679,11 @@
 					"description": "Arguments to pass to the event"
 				}
 			],
+			"relations": {
+				"functions": [
+					"SubscribeRemote"
+				]
+			},
 			"efficiency": "moderate"
 		},
 		{
@@ -616,6 +711,11 @@
 					"description": "Arguments to pass to the event"
 				}
 			],
+			"relations": {
+				"functions": [
+					"SubscribeRemote"
+				]
+			},
 			"efficiency": "moderate"
 		},
 		{
@@ -647,6 +747,11 @@
 					"description": "Arguments to pass to the event"
 				}
 			],
+			"relations": {
+				"functions": [
+					"SubscribeRemote"
+				]
+			},
 			"efficiency": "moderate"
 		}
 	],

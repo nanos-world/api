@@ -318,7 +318,12 @@
 					"description": "The callback function to execute"
 				}
 			],
-			"efficiency": "fast"
+			"efficiency": "fast",
+			"relations": {
+				"static_functions": [
+					"Unsubscribe"
+				]
+			}
 		},
 		{
 			"name": "SubscribeRemote",
@@ -343,7 +348,12 @@
 					"description": "The callback function to execute"
 				}
 			],
-			"efficiency": "fast"
+			"efficiency": "fast",
+			"relations": {
+				"static_functions": [
+					"UnsubscribeRemote"
+				]
+			}
 		},
 		{
 			"name": "Unsubscribe",
@@ -363,7 +373,12 @@
 					"description": "The callback function to unsubscribe"
 				}
 			],
-			"efficiency": "fast"
+			"efficiency": "fast",
+			"relations": {
+				"static_functions": [
+					"Subscribe"
+				]
+			}
 		},
 		{
 			"name": "UnsubscribeRemote",
@@ -383,7 +398,12 @@
 					"description": "The callback function to unsubscribe"
 				}
 			],
-			"efficiency": "fast"
+			"efficiency": "fast",
+			"relations": {
+				"static_functions": [
+					"SubscribeRemote"
+				]
+			}
 		}
 	]
 }
