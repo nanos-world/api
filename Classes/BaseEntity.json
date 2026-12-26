@@ -656,6 +656,7 @@
 		},
 		{
 			"name": "CallRemoteEvent",
+			"anchor": "callremoteevent-client",
 			"category": "Network",
 			"description": "Calls a custom remote event directly on this entity",
 			"authority": "client",

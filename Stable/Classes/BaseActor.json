@@ -1115,6 +1115,7 @@
 		{
 			"authority": "client",
 			"name": "NetworkAuthorityChange",
+			"anchor": "networkauthoritychange-client",
 			"description": "Triggered when the local Player gets/loses network authority over this actor",
 			"arguments": [
 				{

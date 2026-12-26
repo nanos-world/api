@@ -68,6 +68,7 @@
 		},
 		{
 			"name": "CallRemote",
+			"anchor": "callremote-server",
 			"authority": "server",
 			"description": "Triggers a remote custom Event from the Server to the Client (Server ➔ Client)",
 			"description_details": "Must be caught using <code>Events.SubscribeRemote()</code>",
