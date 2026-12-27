@@ -290,9 +290,9 @@
 					"description": "Direction of the damage relative to the damaged actor"
 				},
 				{
-					"type": "Player",
+					"type": "Player?",
 					"name": "instigator",
-					"description": "The player which caused the damage"
+					"description": "The Player responsible for the damage, if any"
 				},
 				{
 					"type": "any",

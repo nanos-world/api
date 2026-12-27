@@ -79,6 +79,7 @@
 		{
 			"name": "GetViewportSize",
 			"description": "Gets the size of viewport",
+			"description_details": "It is always the whole window, even if <code>Viewport.SetRenderArea</code> draws the world in a part of it. To know where the player is aiming, use <code>Player:GetCameraLocation()</code> and <code>Player:GetCameraRotation()</code> instead of the center of the viewport",
 			"authority": "client",
 			"return": [
 				{
@@ -96,6 +97,25 @@
 				{
 					"type": "float",
 					"description": "The scale of viewport"
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"name": "SetRenderArea",
+			"description": "Sets the area of the window where the world is drawn, for example to leave space for the panels of an editor",
+			"description_details": "Both values go from <code>0</code> to <code>1</code> of the window, so the area follows its size. The rest of the window is black, and WebUIs, Widgets and Canvases still use the whole window<br/><br/>The center of the camera is the center of the area, not of the window. To know where the player is aiming, use <code>Player:GetCameraLocation()</code> and <code>Player:GetCameraRotation()</code><br/><br/>Use <code>Vector2D(0, 0)</code> and <code>Vector2D(1, 1)</code> to fill the window again. It is also reset when leaving the server, but not when the Package is unloaded",
+			"authority": "client",
+			"parameters": [
+				{
+					"type": "Vector2D",
+					"name": "position",
+					"description": "Top left corner of the area, from <code>0</code> to <code>1</code>"
+				},
+				{
+					"type": "Vector2D",
+					"name": "size",
+					"description": "Size of the area, from <code>0</code> to <code>1</code>. Must be greater than <code>0</code> and fit in the window"
 				}
 			],
 			"efficiency": "fast"

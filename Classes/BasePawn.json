@@ -799,6 +799,95 @@
 			"efficiency": "fast"
 		},
 		{
+			"authority": "client",
+			"name": "GetBoneVelocity",
+			"category": "Physics",
+			"description": "Gets the current velocity of a bone, in world space",
+			"description_details": "Meant for bones simulating physics (e.g. in ragdoll). Each client simulates the bones on its own, so the value may differ a bit between players",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "bone",
+					"description": "Name of the bone, it must have a body in the Physics Asset"
+				}
+			],
+			"return": [
+				{
+					"type": "Vector",
+					"name": "velocity",
+					"description": "Velocity of the bone, or zero if the bone is not found or has no physics body"
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"authority": "client",
+			"name": "SetJointSettings",
+			"category": "Physics",
+			"description": "Changes the motor and the angle limits of a ragdoll joint, over the values of the Physics Asset",
+			"description_details": "The motor works like a muscle: it pulls the bone to a target rotation while the physics keeps running. It needs <code>motor_stiffness</code> above 0 to pull<br/><br/>It only has effect while the bone is simulating physics (e.g. in ragdoll), but can be set at any time and is kept until <code>ResetJointSettings</code> is called, even if the mesh or the Physics Asset changes<br/><br/>It is not synced: each client simulates its own ragdoll, so call it on every client which should see it",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "bone",
+					"description": "Name of the child bone of the joint (e.g. <code>lowerarm_r</code> for the right elbow), it must have a joint in the Physics Asset"
+				},
+				{
+					"type": "table",
+					"name": "settings",
+					"description": "Settings to change, any key left out keeps its current value",
+					"table_properties": [
+						{
+							"name": "motor_target",
+							"type": "Rotator",
+							"description": "Rotation the motor pulls the bone to, relative to the parent physics body, which may not be the parent bone if that one has no body"
+						},
+						{
+							"name": "motor_stiffness",
+							"type": "float",
+							"description": "How strong the motor pulls to the target, 0 turns it off"
+						},
+						{
+							"name": "motor_damping",
+							"type": "float",
+							"description": "How much the motor slows the joint down, 0 turns it off"
+						},
+						{
+							"name": "swing1_limit",
+							"type": "float",
+							"description": "Max angle of the first swing axis, in degrees. 0 locks it and 180 frees it"
+						},
+						{
+							"name": "swing2_limit",
+							"type": "float",
+							"description": "Max angle of the second swing axis, in degrees. 0 locks it and 180 frees it"
+						},
+						{
+							"name": "twist_limit",
+							"type": "float",
+							"description": "Max angle of the twist axis, in degrees. 0 locks it and 180 frees it"
+						}
+					]
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
+			"authority": "client",
+			"name": "ResetJointSettings",
+			"category": "Physics",
+			"description": "Resets what was changed with <code>SetJointSettings</code>, back to the values of the Physics Asset",
+			"parameters": [
+				{
+					"type": "string",
+					"name": "bone",
+					"default": "",
+					"description": "Name of the child bone of the joint, or empty to reset all of them"
+				}
+			],
+			"efficiency": "fast"
+		},
+		{
 			"authority": "authority",
 			"name": "SetMeshSettings",
 			"category": "Appearance",
