@@ -387,6 +387,7 @@
 			"name": "SetLocation",
 			"category": "Transform",
 			"description": "Sets this Actor's location in the game world",
+			"description_details": "On maps with World Partition, moving a Player's Character (or the Vehicle it is in) more than 100 meters freezes the game of that Player until the destination is loaded. Use <code>Level.AddStreamingSource</code> to load it before and avoid the freeze",
 			"authority": "authority",
 			"efficiency": "moderate",
 			"parameters": [

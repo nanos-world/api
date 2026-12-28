@@ -7,6 +7,7 @@
 			"authority": "client",
 			"name": "LoadStreamLevel",
 			"description": "Loads a Level in runtime",
+			"description_details": "Only for the Stream Levels (sub-levels) added to the map in Unreal. World Partition cells are ignored with a warning, as the engine loads them by itself: use <code>Level.AddStreamingSource</code> to load an area of those maps",
 			"parameters": [
 				{
 					"type": "string",
@@ -32,6 +33,7 @@
 			"authority": "client",
 			"name": "UnloadStreamLevel",
 			"description": "Unloads a Level in runtime",
+			"description_details": "Only for the Stream Levels (sub-levels) added to the map in Unreal. World Partition cells are ignored with a warning, as the engine unloads them by itself",
 			"parameters": [
 				{
 					"type": "string",
@@ -51,6 +53,7 @@
 			"authority": "client",
 			"name": "SetStreamLevelVisibility",
 			"description": "Sets a Stream Level visibility",
+			"description_details": "Only for the Stream Levels (sub-levels) added to the map in Unreal. World Partition cells are ignored with a warning, as the engine shows and hides them by itself",
 			"parameters": [
 				{
 					"type": "string",
@@ -61,6 +64,41 @@
 					"type": "boolean",
 					"name": "visibility",
 					"description": "If this level should be visible"
+				}
+			],
+			"efficiency": "moderate"
+		},
+		{
+			"authority": "client",
+			"name": "AddStreamingSource",
+			"description": "Loads the area around a location for some seconds, on maps with World Partition",
+			"description_details": "The area loads in the background, besides the one around the Player, and is unloaded when the time is over if the Player is not there. Use it before teleporting a Player far away, or ahead of a fast vehicle<br/><br/>It does nothing on maps without World Partition. Loading big or many areas at the same time uses more memory and may cause stutters",
+			"parameters": [
+				{
+					"type": "Vector",
+					"name": "location",
+					"description": "The center of the area to load"
+				},
+				{
+					"type": "float",
+					"name": "duration",
+					"description": "Time in seconds to keep the area loaded, must be greater than 0"
+				},
+				{
+					"type": "float",
+					"name": "radius",
+					"default": "0",
+					"description": "Radius of the area to load. Pass 0 to use the loading range configured in the map"
+				}
+			],
+			"examples": [
+				{
+					"title": "Loads the destination before teleporting a Player",
+					"content": "-- Server\nlocal function TeleportPlayer(player, location)\n\tEvents.CallRemote(\"LoadDestination\", player, Reliability.Reliable, location)\n\n\t-- Gives it some time to load\n\tTimer.SetTimeout(function()\n\t\tif (not player:IsValid()) then return end\n\n\t\tlocal character = player:GetControlledCharacter()\n\t\tif (character) then\n\t\t\tcharacter:SetLocation(location)\n\t\tend\n\tend, 3000)\nend\n\n-- Client\nEvents.SubscribeRemote(\"LoadDestination\", function(location)\n\tLevel.AddStreamingSource(location, 10)\nend)"
+				},
+				{
+					"title": "Loads the map ahead of a fast vehicle",
+					"content": "Timer.SetInterval(function()\n\tif (not vehicle:IsValid()) then return false end\n\n\t-- Where the vehicle will be in 5 seconds\n\tLevel.AddStreamingSource(vehicle:GetLocation() + vehicle:GetVelocity() * 5, 2)\nend, 1000)"
 				}
 			],
 			"efficiency": "moderate"
