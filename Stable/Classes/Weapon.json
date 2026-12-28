@@ -29,22 +29,30 @@
 					"description": "The asset to use"
 				},
 				{
-					"name": "collision_type",
-					"type": "CollisionType",
-					"default": "CollisionType.Auto",
-					"description": "Collision profile of this Actor"
-				},
-				{
-					"name": "gravity_enabled",
-					"type": "boolean",
-					"default": "true",
-					"description": "Whether gravity affects this Actor"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "collision_type",
+							"type": "CollisionType",
+							"default": "CollisionType.Auto",
+							"description": "Collision profile of this Actor"
+						},
+						{
+							"name": "gravity_enabled",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether gravity affects this Actor"
+						},
+						{
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+						}
+					]
 				}
 			]
 		}
@@ -359,6 +367,8 @@
 			"name": "PlayAnimation",
 			"category": "Animation",
 			"description": "Plays an Animation on this Weapon",
+			"last_compatibility_version": "1.177",
+			"efficiency": "slow",
 			"parameters": [
 				{
 					"type": "AnimationPath",
@@ -372,37 +382,44 @@
 					"description": "The Animation Slot to play it on"
 				},
 				{
-					"type": "boolean",
-					"name": "loop_indefinitely",
-					"default": "false",
-					"description": "This parameter is only used if the Weapon has an Animation Blueprint"
-				},
-				{
-					"type": "float",
-					"name": "blend_in_time",
-					"default": "0.25",
-					"description": "This parameter is only used if the Weapon has an Animation Blueprint"
-				},
-				{
-					"type": "float",
-					"name": "blend_out_time",
-					"default": "0.25",
-					"description": "This parameter is only used if the Weapon has an Animation Blueprint"
-				},
-				{
-					"type": "float",
-					"name": "play_rate",
-					"default": "1.0",
-					"description": "This parameter is only used if the Weapon has an Animation Blueprint"
-				},
-				{
-					"type": "boolean",
-					"name": "stop_all_montages",
-					"default": "false",
-					"description": "Stops all running Montages from the same Group. This parameter is only used if the Weapon has an Animation Blueprint"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "loop_indefinitely",
+							"type": "boolean",
+							"default": "false",
+							"description": "This parameter is only used if the Weapon has an Animation Blueprint"
+						},
+						{
+							"name": "blend_in_time",
+							"type": "float",
+							"default": "0.25",
+							"description": "This parameter is only used if the Weapon has an Animation Blueprint"
+						},
+						{
+							"name": "blend_out_time",
+							"type": "float",
+							"default": "0.25",
+							"description": "This parameter is only used if the Weapon has an Animation Blueprint"
+						},
+						{
+							"name": "play_rate",
+							"type": "float",
+							"default": "1.0",
+							"description": "This parameter is only used if the Weapon has an Animation Blueprint"
+						},
+						{
+							"name": "stop_all_montages",
+							"type": "boolean",
+							"default": "false",
+							"description": "Stops all running Montages from the same Group. This parameter is only used if the Weapon has an Animation Blueprint"
+						}
+					]
 				}
-			],
-			"efficiency": "slow"
+			]
 		},
 		{
 			"authority": "both",

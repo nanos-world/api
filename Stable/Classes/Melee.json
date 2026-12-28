@@ -29,40 +29,48 @@
 					"description": "The asset to use"
 				},
 				{
-					"type": "CollisionType",
-					"name": "collision_type",
-					"default": "CollisionType.Auto",
-					"description": "Collision profile of this Actor"
-				},
-				{
-					"type": "boolean",
-					"name": "gravity_enabled",
-					"default": "true",
-					"description": "Whether gravity affects this Actor"
-				},
-				{
-					"type": "HandlingMode",
-					"name": "handling_mode",
-					"default": "HandlingMode.Torch",
-					"description": "How the Character holds it"
-				},
-				{
-					"type": "MaterialPath",
-					"name": "crosshair_material",
-					"default": "",
-					"description": "Material of the crosshair"
-				},
-				{
-					"type": "boolean",
-					"name": "can_use",
-					"default": "true",
-					"description": "Whether it can be used (attack) when picked up"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "collision_type",
+							"type": "CollisionType",
+							"default": "CollisionType.Auto",
+							"description": "Collision profile of this Actor"
+						},
+						{
+							"name": "gravity_enabled",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether gravity affects this Actor"
+						},
+						{
+							"name": "handling_mode",
+							"type": "HandlingMode",
+							"default": "HandlingMode.Torch",
+							"description": "How the Character holds it"
+						},
+						{
+							"name": "crosshair_material",
+							"type": "MaterialPath",
+							"default": "",
+							"description": "Material of the crosshair"
+						},
+						{
+							"name": "can_use",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether it can be used (attack) when picked up"
+						},
+						{
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+						}
+					]
 				}
 			]
 		}

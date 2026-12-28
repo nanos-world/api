@@ -28,39 +28,47 @@
 					"description": "The Static Mesh asset to use"
 				},
 				{
-					"type": "CollisionType",
-					"name": "collision_type",
-					"default": "CollisionType.Auto",
-					"description": "Collision profile of this Actor"
-				},
-				{
 					"type": "table",
-					"name": "instances",
-					"description": "Array with initial instances",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
 					"table_properties": [
 						{
-							"name": "Location",
-							"type": "Vector",
-							"description": "Relative location"
+							"name": "collision_type",
+							"type": "CollisionType",
+							"default": "CollisionType.Auto",
+							"description": "Collision profile of this Actor"
 						},
 						{
-							"name": "Rotation",
-							"type": "Rotator",
-							"description": "Relative rotation (optional)"
+							"name": "instances",
+							"type": "table",
+							"default": "{}",
+							"description": "Array with initial instances",
+							"table_properties": [
+								{
+									"name": "Location",
+									"type": "Vector",
+									"description": "Relative location"
+								},
+								{
+									"name": "Rotation",
+									"type": "Rotator",
+									"description": "Relative rotation (optional)"
+								},
+								{
+									"name": "Scale",
+									"type": "Vector",
+									"description": "Relative scale (optional)"
+								}
+							]
 						},
 						{
-							"name": "Scale",
-							"type": "Vector",
-							"description": "Relative scale (optional)"
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
 						}
-					],
-					"default": "{}"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					]
 				}
 			]
 		}

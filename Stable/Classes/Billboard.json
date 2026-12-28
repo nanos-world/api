@@ -28,10 +28,18 @@
 					"description": "Half size of the Billboard, X is the width and Y the height (before 1.166.0 they were swapped). In units, or in screen space if size_in_screen_space is true"
 				},
 				{
-					"type": "boolean",
-					"name": "size_in_screen_space",
-					"default": "false",
-					"description": "Size is in Screen or World Space"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "size_in_screen_space",
+							"type": "boolean",
+							"default": "false",
+							"description": "Size is in Screen or World Space"
+						}
+					]
 				}
 			]
 		}

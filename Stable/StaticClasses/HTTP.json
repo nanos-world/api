@@ -7,7 +7,24 @@
 			"name": "RequestAsync",
 			"description": "Makes an asynchronous HTTP Request",
 			"description_details": "The request will be made asynchronously and returned safely in the same thread in the callback provided when it's done.<br/><br/><b>Note:</b> If a request is still running when unloading packages, the server will freeze until it's finished, then the package will unload",
+			"last_compatibility_version": "1.177",
 			"authority": "both",
+			"examples": [
+				{
+					"title": "Makes an asynchronous HTTP Request",
+					"content": [
+						"HTTP.RequestAsync(\"127.0.0.1:7777\", \"/\", HTTPMethod.GET, \"\", nil, function(status, data, headers)",
+						"    Console.Log(status) -- 200",
+						"    Console.Log(data) -- \"{\"players_count\":0,\"server_name\":\"nanos world server\"}\"",
+						"    Console.Log(headers[\"Content-Type\"]) -- \"application/json\"",
+						"",
+						"    -- TIP: You can parse it if it's a json return as well",
+						"    local json_ret = JSON.parse(data)",
+						"end)"
+					]
+				}
+			],
+			"efficiency": "fast",
 			"parameters": [
 				{
 					"type": "string",
@@ -33,22 +50,30 @@
 					"description": "Payload"
 				},
 				{
-					"type": "string",
-					"name": "content_type",
-					"default": "application/json",
-					"description": "The <a href='https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types'>Content Type</a> to be used"
-				},
-				{
-					"type": "boolean",
-					"name": "compress",
-					"default": "false",
-					"description": "Whether or not to compress the content with gzip"
-				},
-				{
 					"type": "table",
-					"name": "headers",
-					"default": "{}",
-					"description": "The <a href='https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers'>Headers</a> to be used"
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "content_type",
+							"type": "string",
+							"default": "application/json",
+							"description": "The <a href='https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types'>Content Type</a> to be used"
+						},
+						{
+							"name": "compress",
+							"type": "boolean",
+							"default": "false",
+							"description": "Whether or not to compress the content with gzip"
+						},
+						{
+							"name": "headers",
+							"type": "table",
+							"default": "{}",
+							"description": "The <a href='https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers'>Headers</a> to be used"
+						}
+					]
 				},
 				{
 					"type": "function",
@@ -73,23 +98,7 @@
 						}
 					]
 				}
-			],
-			"examples": [
-				{
-					"title": "Makes an asynchronous HTTP Request",
-					"content": [
-						"HTTP.RequestAsync(\"127.0.0.1:7777\", \"/\", HTTPMethod.GET, \"\", \"application/json\", false, {}, function(status, data, headers)",
-						"    Console.Log(status) -- 200",
-						"    Console.Log(data) -- \"{\"players_count\":0,\"server_name\":\"nanos world server\"}\"",
-						"    Console.Log(headers[\"Content-Type\"]) -- \"application/json\"",
-						"",
-						"    -- TIP: You can parse it if it's a json return as well",
-						"    local json_ret = JSON.parse(data)",
-						"end)"
-					]
-				}
-			],
-			"efficiency": "fast"
+			]
 		},
 		{
 			"name": "Request",
@@ -115,7 +124,21 @@
 			],
 			"description": "Makes a synchronous HTTP Request",
 			"description_details": "The request will be made synchronously and will freeze the server until it's done",
+			"last_compatibility_version": "1.177",
 			"authority": "server",
+			"examples": [
+				{
+					"title": "Makes a synchronous HTTP Request",
+					"content": [
+						"local ret = HTTP.Request(\"127.0.0.1:7777\", \"/\", HTTPMethod.GET)",
+						"",
+						"Console.Log(ret.Status) -- 200",
+						"Console.Log(ret.Data) -- \"{\"players_count\":0,\"server_name\":\"nanos world server\"}\"",
+						"Console.Log(ret.Headers[\"Content-Type\"]) -- \"application/json\""
+					]
+				}
+			],
+			"efficiency": "blocking",
 			"parameters": [
 				{
 					"type": "string",
@@ -141,37 +164,32 @@
 					"description": "Payload"
 				},
 				{
-					"type": "string",
-					"name": "content_type",
-					"default": "application/json",
-					"description": "The <a href='https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types'>Content Type</a> to be used"
-				},
-				{
-					"type": "boolean",
-					"name": "compress",
-					"default": "false",
-					"description": "Whether or not to compress the content with gzip"
-				},
-				{
 					"type": "table",
-					"name": "headers",
-					"default": "{}",
-					"description": "The <a href='https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers'>Headers</a> to be used"
-				}
-			],
-			"examples": [
-				{
-					"title": "Makes a synchronous HTTP Request",
-					"content": [
-						"local ret = HTTP.Request(\"127.0.0.1:7777\", \"/\", HTTPMethod.GET, \"\", \"application/json\", false, {})",
-						"",
-						"Console.Log(ret.Status) -- 200",
-						"Console.Log(ret.Data) -- \"{\"players_count\":0,\"server_name\":\"nanos world server\"}\"",
-						"Console.Log(ret.Headers[\"Content-Type\"]) -- \"application/json\""
+					"name": "options",
+					"default": "nil",
+					"description": "Options, any key left out uses its default value",
+					"table_properties": [
+						{
+							"name": "content_type",
+							"type": "string",
+							"default": "application/json",
+							"description": "The <a href='https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types'>Content Type</a> to be used"
+						},
+						{
+							"name": "compress",
+							"type": "boolean",
+							"default": "false",
+							"description": "Whether or not to compress the content with gzip"
+						},
+						{
+							"name": "headers",
+							"type": "table",
+							"default": "{}",
+							"description": "The <a href='https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers'>Headers</a> to be used"
+						}
 					]
 				}
-			],
-			"efficiency": "blocking"
+			]
 		},
 		{
 			"name": "SetConnectionTimeout",

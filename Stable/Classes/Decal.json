@@ -33,16 +33,24 @@
 					"description": "Size of the Decal"
 				},
 				{
-					"type": "float",
-					"name": "lifespan",
-					"default": "60",
-					"description": "Time until automatically destroyed in seconds"
-				},
-				{
-					"type": "float",
-					"name": "fade_screen_size",
-					"default": "0.01",
-					"description": "Size percentage in screen to fade out"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "lifespan",
+							"type": "float",
+							"default": "60",
+							"description": "Time until automatically destroyed in seconds"
+						},
+						{
+							"name": "fade_screen_size",
+							"type": "float",
+							"default": "0.01",
+							"description": "Size percentage in screen to fade out"
+						}
+					]
 				}
 			]
 		}

@@ -28,16 +28,24 @@
 					"description": "The Static Mesh asset to use"
 				},
 				{
-					"type": "CollisionType",
-					"name": "collision_type",
-					"default": "CollisionType.Auto",
-					"description": "Collision profile of this Actor"
-				},
-				{
-					"type": "SpawnMode",
-					"name": "spawn_mode",
-					"default": "SpawnMode.Immediate",
-					"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "collision_type",
+							"type": "CollisionType",
+							"default": "CollisionType.Auto",
+							"description": "Collision profile of this Actor"
+						},
+						{
+							"name": "spawn_mode",
+							"type": "SpawnMode",
+							"default": "SpawnMode.Immediate",
+							"description": "Pass <code>SpawnMode.AfterConstructor</code> or <code>SpawnMode.Manual</code> to avoid immediately sending the entity to clients and improve performance when you want to configure it by setting several configs. Must call <code>FinishSpawn()</code> after all"
+						}
+					]
 				}
 			]
 		}
@@ -55,6 +63,19 @@
 			],
 			"authority": "authority",
 			"efficiency": "slow"
+		},
+		{
+			"return": [
+				{
+					"type": "boolean",
+					"name": "loaded",
+					"description": "Whether the requested mesh is ready"
+				}
+			],
+			"name": "IsAssetLoaded",
+			"authority": "client",
+			"description": "Checks whether the current mesh has loaded successfully. Returns false while loading and when the error mesh is displayed",
+			"efficiency": "fast"
 		},
 		{
 			"name": "GetMesh",
@@ -81,6 +102,25 @@
 			],
 			"authority": "client",
 			"efficiency": "fast"
+		}
+	],
+	"events": [
+		{
+			"name": "AssetLoad",
+			"authority": "client",
+			"description": "Triggered on the first tick after the initial mesh or a replacement requested with <code>SetMesh()</code> finishes loading, including cached meshes. Replacing the mesh before the event fires discards the previous result",
+			"arguments": [
+				{
+					"type": "StaticMesh",
+					"name": "self",
+					"description": "The StaticMesh whose mesh finished loading"
+				},
+				{
+					"type": "boolean",
+					"name": "success",
+					"description": "Whether the requested mesh loaded successfully. Returns false if the error mesh was applied"
+				}
+			]
 		}
 	]
 }

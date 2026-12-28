@@ -10,52 +10,60 @@
 			"name": "Default Constructor",
 			"parameters": [
 				{
-					"type": "boolean",
-					"name": "is_visible",
-					"default": "true",
-					"description": "Whether to draw it on screen"
-				},
-				{
-					"type": "Color",
-					"name": "clear_color",
-					"default": "Color.TRANSPARENT",
-					"description": "Color to clear with (background color)"
-				},
-				{
-					"type": "float",
-					"name": "auto_repaint_rate",
-					"default": "-1",
-					"description": "Rate to auto repaint (call Update event), pass 0 for every frame, -1 to disable"
-				},
-				{
-					"type": "boolean",
-					"name": "should_clear_before_update",
-					"default": "true",
-					"description": "Whether to clear with Clear Color before updates"
-				},
-				{
-					"type": "boolean",
-					"name": "auto_resize",
-					"default": "true",
-					"description": "Auto resize with screen's size"
-				},
-				{
-					"type": "integer",
-					"name": "width",
-					"default": "0",
-					"description": "If not using auto_resize"
-				},
-				{
-					"type": "integer",
-					"name": "height",
-					"default": "0",
-					"description": "If not using auto_resize"
-				},
-				{
-					"type": "Vector2D",
-					"name": "screen_position",
-					"default": "Vector2D(0, 0)",
-					"description": "If not using auto_resize, offset when drawing to screen"
+					"type": "table",
+					"name": "options",
+					"default": "nil",
+					"description": "Spawn options",
+					"table_properties": [
+						{
+							"name": "is_visible",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether to draw it on screen"
+						},
+						{
+							"name": "clear_color",
+							"type": "Color",
+							"default": "Color.TRANSPARENT",
+							"description": "Color to clear with (background color)"
+						},
+						{
+							"name": "auto_repaint_rate",
+							"type": "float",
+							"default": "-1",
+							"description": "Rate to auto repaint (call Update event), pass 0 for every frame, -1 to disable"
+						},
+						{
+							"name": "should_clear_before_update",
+							"type": "boolean",
+							"default": "true",
+							"description": "Whether to clear with Clear Color before updates"
+						},
+						{
+							"name": "auto_resize",
+							"type": "boolean",
+							"default": "true",
+							"description": "Auto resize with screen's size"
+						},
+						{
+							"name": "width",
+							"type": "integer",
+							"default": "0",
+							"description": "If not using auto_resize"
+						},
+						{
+							"name": "height",
+							"type": "integer",
+							"default": "0",
+							"description": "If not using auto_resize"
+						},
+						{
+							"name": "screen_position",
+							"type": "Vector2D",
+							"default": "Vector2D(0, 0)",
+							"description": "If not using auto_resize, offset when drawing to screen"
+						}
+					]
 				}
 			]
 		}
