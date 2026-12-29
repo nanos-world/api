@@ -17,6 +17,12 @@
 					"type": "table",
 					"name": "value",
 					"description": "the table that will become JSON"
+				},
+				{
+					"type": "boolean",
+					"name": "pretty",
+					"default": "false",
+					"description": "whether to format the JSON with line breaks and tab indentation, easier to read"
 				}
 			],
 			"examples": [
@@ -24,6 +30,10 @@
 					"title": "Stringifies a Lua table",
 					"content": "local encoded_value = JSON.stringify({ 1, 2, 3, { x = 10, y = Vector(1, 2, 3) }, \"he\" })",
 					"output": "[1,2,3,{\"x\":10,\"y\":\"Vector(1.0, 2.0, 3.0)\"},\"he\"]"
+				},
+				{
+					"title": "Stringifies a Lua table in a readable format",
+					"content": "local encoded_value = JSON.stringify({ name = \"nanos\", scores = { 10, 20 } }, true)\n\n-- {\n-- \t\"name\": \"nanos\",\n-- \t\"scores\": [\n-- \t\t10,\n-- \t\t20\n-- \t]\n-- }"
 				}
 			],
 			"efficiency": "moderate"

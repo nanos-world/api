@@ -4,20 +4,6 @@
 	"authority": "server",
 	"static_functions": [
 		{
-			"name": "ChangeMap",
-			"category": "World",
-			"description": "Restarts the server in a new Map, restarts all packages and reconnects all players",
-			"authority": "server",
-			"parameters": [
-				{
-					"type": "string",
-					"name": "map_path",
-					"description": "The new map to load"
-				}
-			],
-			"efficiency": "slow"
-		},
-		{
 			"name": "LoadPackage",
 			"category": "Packages",
 			"description": "Loads a Package",
@@ -653,7 +639,49 @@
 			"name": "Restart",
 			"category": "Lifecycle",
 			"description": "Restarts the server, reloading all Packages and reconnecting all Players",
+			"description_details": "The options change what the server runs after it, and are not saved to <code>Config.toml</code>. Without them, it runs the same Map, game-mode and Packages again<br/><br/>Note: the restart effectively happens at the end of the server tick. If the Map, game-mode or any Package in the options is invalid, it is cancelled with an error in the log and no Player is disconnected",
 			"authority": "server",
+			"parameters": [
+				{
+					"type": "table",
+					"name": "options",
+					"default": "{}",
+					"description": "What to change, any key left out stays as it is running",
+					"table_properties": [
+						{
+							"name": "map",
+							"type": "string",
+							"description": "The new Map Package"
+						},
+						{
+							"name": "game_mode",
+							"type": "string",
+							"description": "The new game-mode Package"
+						},
+						{
+							"name": "packages",
+							"type": "string[]",
+							"description": "The script Packages to load, replacing the current ones. The requirements of each one are loaded automatically"
+						},
+						{
+							"name": "assets",
+							"type": "string[]",
+							"description": "The additional Asset Packs to load, replacing the current ones"
+						},
+						{
+							"name": "custom_settings",
+							"type": "table",
+							"description": "The new Custom Settings (strings, numbers or booleans), replacing the current ones. The ones left out use the default of the game-mode"
+						},
+						{
+							"name": "reload_config",
+							"type": "boolean",
+							"default": "false",
+							"description": "Reads the options above from <code>Config.toml</code> again instead of keeping what is running. What was passed in the command line still wins over the file, and the other options here win over both"
+						}
+					]
+				}
+			],
 			"efficiency": "slow"
 		},
 		{

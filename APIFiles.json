@@ -74,6 +74,8 @@
 		"Vector2D": "Vector2D.json"
 	},
 	"UtilityClasses": {
+		"Crypto": "Crypto.json",
+		"Encoding": "Encoding.json",
 		"JSON": "JSON.json",
 		"NanosMath": "NanosMath.json",
 		"NanosUtils": "NanosUtils.json",

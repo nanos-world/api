@@ -1,0 +1,170 @@
+{
+	"name": "Encoding",
+	"description": "Convert data to Base64, hexadecimal or URL text and back",
+	"static_functions": [
+		{
+			"name": "Base64Encode",
+			"description": "Encodes bytes with the standard Base64 alphabet, including padding and no line breaks",
+			"return": [
+				{
+					"type": "string",
+					"description": "Base64 text"
+				}
+			],
+			"parameters": [
+				{
+					"type": "string",
+					"name": "data",
+					"description": "Bytes to process, including any embedded zeros"
+				}
+			],
+			"examples": [
+				{
+					"title": "Encode a string containing a zero byte",
+					"content": "local text = Encoding.Base64Encode(\"a\\0b\")",
+					"output": "YQBi"
+				}
+			],
+			"efficiency": "moderate"
+		},
+		{
+			"name": "Base64Decode",
+			"description": "Decodes standard Base64 text, returning <code>nil</code> for invalid input",
+			"description_details": "The length must be a multiple of four. Include any required <code>=</code> padding at the end. Unused bits must be zero. Whitespace, data URL prefixes and the URL-safe alphabet are invalid. An empty string decodes to an empty string",
+			"return": [
+				{
+					"type": "string?",
+					"description": "Decoded bytes or <code>nil</code>"
+				}
+			],
+			"parameters": [
+				{
+					"type": "string",
+					"name": "text",
+					"description": "Base64 text"
+				}
+			],
+			"examples": [
+				{
+					"title": "Decode padded Base64",
+					"content": "local data = Encoding.Base64Decode(\"Zm8=\")",
+					"output": "fo"
+				},
+				{
+					"title": "Decodes the image of a SceneCapture, removing its data URL prefix first",
+					"content": [
+						"local base64 = scene_capture:EncodeToBase64():gsub(\"^data:.-;base64,\", \"\")",
+						"local image_bytes = Encoding.Base64Decode(base64)"
+					]
+				}
+			],
+			"efficiency": "moderate"
+		},
+		{
+			"name": "HexEncode",
+			"description": "Encodes bytes as lowercase hexadecimal text, two characters per byte",
+			"return": [
+				{
+					"type": "string",
+					"description": "Hexadecimal text"
+				}
+			],
+			"parameters": [
+				{
+					"type": "string",
+					"name": "data",
+					"description": "Bytes to process, including any embedded zeros"
+				}
+			],
+			"examples": [
+				{
+					"title": "Encode a string as hexadecimal",
+					"content": "local text = Encoding.HexEncode(\"abc\")",
+					"output": "616263"
+				}
+			],
+			"efficiency": "moderate"
+		},
+		{
+			"name": "HexDecode",
+			"description": "Decodes hexadecimal text, returning <code>nil</code> for invalid input",
+			"description_details": "Lowercase and uppercase are accepted. Whitespace and the <code>0x</code> prefix are invalid",
+			"return": [
+				{
+					"type": "string?",
+					"description": "Decoded bytes or <code>nil</code>"
+				}
+			],
+			"parameters": [
+				{
+					"type": "string",
+					"name": "text",
+					"description": "Hexadecimal text"
+				}
+			],
+			"examples": [
+				{
+					"title": "Decode hexadecimal text",
+					"content": "local data = Encoding.HexDecode(\"616263\")",
+					"output": "abc"
+				}
+			],
+			"efficiency": "moderate"
+		},
+		{
+			"name": "URLEncode",
+			"description": "Encodes a value to be used inside a URL, so characters like <code>&</code>, <code>=</code> and <code>#</code> don't break it",
+			"description_details": "Encode each value and not the whole URL. Letters without accents, numbers and <code>-._~</code> are kept, every other byte becomes <code>%XX</code> (a space is <code>%20</code> and <code>é</code> is <code>%C3%A9</code>)",
+			"return": [
+				{
+					"type": "string",
+					"description": "Encoded text"
+				}
+			],
+			"parameters": [
+				{
+					"type": "string",
+					"name": "text",
+					"description": "The value to encode"
+				}
+			],
+			"examples": [
+				{
+					"title": "Sends the name of a Player in a URL",
+					"content": [
+						"local endpoint = \"/players?name=\" .. Encoding.URLEncode(player:GetName())",
+						"",
+						"HTTP.RequestAsync(\"https://api.example.com\", endpoint)"
+					]
+				}
+			],
+			"efficiency": "moderate"
+		},
+		{
+			"name": "URLDecode",
+			"description": "Decodes a value encoded for a URL, returning <code>nil</code> for an invalid <code>%</code> sequence",
+			"description_details": "A <code>+</code> is kept as it is and not converted to a space",
+			"return": [
+				{
+					"type": "string?",
+					"description": "Decoded text or <code>nil</code>"
+				}
+			],
+			"parameters": [
+				{
+					"type": "string",
+					"name": "text",
+					"description": "Encoded text"
+				}
+			],
+			"examples": [
+				{
+					"title": "Decode a URL value",
+					"content": "local text = Encoding.URLDecode(\"a%26b\")",
+					"output": "a&b"
+				}
+			],
+			"efficiency": "moderate"
+		}
+	]
+}
