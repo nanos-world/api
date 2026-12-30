@@ -47,8 +47,8 @@
 					"description": "The function to call"
 				},
 				{
-					"type": "any",
-					"name": "args...",
+					"type": "any...",
+					"name": "args",
 					"description": "The arguments of the function to call"
 				}
 			],

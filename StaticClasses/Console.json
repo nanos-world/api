@@ -15,9 +15,8 @@
 					"description": "Message to print"
 				},
 				{
-					"type": "any",
-					"name": "args...",
-					"default": "nil",
+					"type": "any...",
+					"name": "args",
 					"description": "Other arguments to format with the message using string.format"
 				}
 			],
@@ -59,9 +58,8 @@
 					"description": "Message to print"
 				},
 				{
-					"type": "any",
-					"name": "args...",
-					"default": "nil",
+					"type": "any...",
+					"name": "args",
 					"description": "Other arguments to format with the message using string.format"
 				}
 			],
@@ -79,9 +77,8 @@
 					"description": "Message to print"
 				},
 				{
-					"type": "any",
-					"name": "args...",
-					"default": "nil",
+					"type": "any...",
+					"name": "args",
 					"description": "Other arguments to format with the message using string.format"
 				}
 			],
@@ -164,9 +161,8 @@
 					"description": "Message to print"
 				},
 				{
-					"type": "any",
-					"name": "args...",
-					"default": "nil",
+					"type": "any...",
+					"name": "args",
 					"description": "Other arguments to format with the message using string.format"
 				}
 			],

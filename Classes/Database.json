@@ -61,9 +61,8 @@
 					]
 				},
 				{
-					"type": "any",
-					"name": "parameters...",
-					"default": "nil",
+					"type": "any...",
+					"name": "parameters",
 					"description": "Sequence of parameters to escape into the Query"
 				}
 			],
@@ -80,9 +79,8 @@
 					"description": "Query to execute"
 				},
 				{
-					"type": "any",
-					"name": "parameters...",
-					"default": "nil",
+					"type": "any...",
+					"name": "parameters",
 					"description": "Sequence of parameters to escape into the Query"
 				}
 			],
@@ -135,9 +133,8 @@
 					]
 				},
 				{
-					"type": "any",
-					"name": "parameters...",
-					"default": "nil",
+					"type": "any...",
+					"name": "parameters",
 					"description": "Sequence of parameters to escape into the Query"
 				}
 			],
@@ -160,9 +157,8 @@
 					"description": "Query to execute"
 				},
 				{
-					"type": "any",
-					"name": "parameters...",
-					"default": "nil",
+					"type": "any...",
+					"name": "parameters",
 					"description": "Sequence of parameters to escape into the Query"
 				}
 			],

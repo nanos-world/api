@@ -80,8 +80,8 @@
 					"description": "The Event Name to trigger the event"
 				},
 				{
-					"type": "any",
-					"name": "args...",
+					"type": "any...",
+					"name": "args",
 					"description": "Arguments to pass to the event"
 				}
 			],

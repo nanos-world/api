@@ -20,9 +20,8 @@
 					"description": "The time in milliseconds to wait before executing the function"
 				},
 				{
-					"type": "any",
-					"name": "parameters...",
-					"default": "nil",
+					"type": "any...",
+					"name": "parameters",
 					"description": "Additional parameters to pass to the function"
 				}
 			],
@@ -51,9 +50,8 @@
 					"description": "The time in milliseconds the timer should delay in between executions of the specified function"
 				},
 				{
-					"type": "any",
-					"name": "parameters...",
-					"default": "nil",
+					"type": "any...",
+					"name": "parameters",
 					"description": "Additional parameters to pass to the function"
 				}
 			],

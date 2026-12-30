@@ -241,9 +241,8 @@
 					"description": "Event or Function name"
 				},
 				{
-					"type": "any",
-					"name": "arguments...",
-					"default": "nil",
+					"type": "any...",
+					"name": "arguments",
 					"description": "Sequence of arguments to pass to the event"
 				}
 			],
