@@ -1,0 +1,20 @@
+name: Update Annotations
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "Stable/**"
+      - "**.md"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      # The default token can't start a workflow in another repository, so this one needs "Actions: write" on vscode-extension
+      - name: Start the annotations build
+        run: gh api --method POST repos/nanos-world/vscode-extension/actions/workflows/build-docs.yml/dispatches -f ref=docgen
+        env:
+          GH_TOKEN: ${{ secrets.VSCODE_EXTENSION_TOKEN }}
